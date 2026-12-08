@@ -1,0 +1,123 @@
+{
+  "pageUrl": "https://hianime.fm/watch/attack-on-titan-240?ep=4402",
+  "iframes": [
+    {
+      "id": "",
+      "src": "https://zokoanime.video/stream/mal/16498/1/sub?autostart=true&asi=0&autonext=0"
+    }
+  ],
+  "detectedGrids": [
+    {
+      "containerSelector": "div.ss-list > a.ssl-item",
+      "matchedEpisodeSelector": ".ss-list a.ep-item",
+      "itemCount": 25,
+      "jsoupSelectors": {
+        "container": "div.ss-list > a.ssl-item",
+        "link": "a.ssl-item",
+        "title": ".ep-name, .e-dynamic-name, [title]",
+        "number": "[data-number]"
+      },
+      "linkSelector": "a.ep-item, a[href*='?ep=']",
+      "titleSelector": ".ep-name, .e-dynamic-name, [title], a",
+      "image": {
+        "selector": null,
+        "attribute": null,
+        "sampleUrl": null
+      },
+      "visibleTagsSelector": null,
+      "samples": [
+        {
+          "title": "To You Two Thousand Years Later",
+          "href": "https://hianime.fm/watch/attack-on-titan-240?ep=4402",
+          "thumbnail": null,
+          "visibleTags": []
+        },
+        {
+          "title": "That Day",
+          "href": "https://hianime.fm/watch/attack-on-titan-240?ep=4403",
+          "thumbnail": null,
+          "visibleTags": []
+        },
+        {
+          "title": "Shining Dimly in the Midst of Despair",
+          "href": "https://hianime.fm/watch/attack-on-titan-240?ep=4404",
+          "thumbnail": null,
+          "visibleTags": []
+        },
+        {
+          "title": "Night of the Disbanding",
+          "href": "https://hianime.fm/watch/attack-on-titan-240?ep=4405",
+          "thumbnail": null,
+          "visibleTags": []
+        },
+        {
+          "title": "First Battle",
+          "href": "https://hianime.fm/watch/attack-on-titan-240?ep=4406",
+          "thumbnail": null,
+          "visibleTags": []
+        },
+        {
+          "title": "The World She Saw",
+          "href": "https://hianime.fm/watch/attack-on-titan-240?ep=4407",
+          "thumbnail": null,
+          "visibleTags": []
+        },
+        {
+          "title": "The Small Blade",
+          "href": "https://hianime.fm/watch/attack-on-titan-240?ep=4408",
+          "thumbnail": null,
+          "visibleTags": []
+        },
+        {
+          "title": "Hearing the Heartbeat",
+          "href": "https://hianime.fm/watch/attack-on-titan-240?ep=4409",
+          "thumbnail": null,
+          "visibleTags": []
+        },
+        {
+          "title": "The Left Arm's Trace",
+          "href": "https://hianime.fm/watch/attack-on-titan-240?ep=4410",
+          "thumbnail": null,
+          "visibleTags": []
+        },
+        {
+          "title": "Answer",
+          "href": "https://hianime.fm/watch/attack-on-titan-240?ep=4411",
+          "thumbnail": null,
+          "visibleTags": []
+        },
+        {
+          "title": "Idol",
+          "href": "https://hianime.fm/watch/attack-on-titan-240?ep=4412",
+          "thumbnail": null,
+          "visibleTags": []
+        },
+        {
+          "title": "Wound",
+          "href": "https://hianime.fm/watch/attack-on-titan-240?ep=4413",
+          "thumbnail": null,
+          "visibleTags": []
+        },
+        {
+          "title": "Primordial Desire",
+          "href": "https://hianime.fm/watch/attack-on-titan-240?ep=4414",
+          "thumbnail": null,
+          "visibleTags": []
+        },
+        {
+          "title": "Can't Look Into His Eyes",
+          "href": "https://hianime.fm/watch/attack-on-titan-240?ep=4415",
+          "thumbnail": null,
+          "visibleTags": []
+        },
+        {
+          "title": "Special Operations Squad",
+          "href": "https://hianime.fm/watch/attack-on-titan-240?ep=4416",
+          "thumbnail": null,
+          "visibleTags": []
+        }
+      ]
+    }
+  ],
+  "pagination": null
+}

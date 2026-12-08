@@ -1,0 +1,79 @@
+{
+  "capturedApis": [
+    {
+      "method": "GET",
+      "url": "https://hianime.fm/api/theme/auth/state",
+      "requestBody": null,
+      "topLevelKeys": [
+        "authenticated",
+        "user",
+        "settings"
+      ],
+      "samplePreview": "{\"authenticated\":false,\"user\":null,\"settings\":{}}"
+    },
+    {
+      "method": "GET",
+      "url": "https://hianime.fm/api/theme/auth/state?anime_id=240",
+      "requestBody": null,
+      "topLevelKeys": [
+        "authenticated",
+        "user",
+        "settings"
+      ],
+      "samplePreview": "{\"authenticated\":false,\"user\":null,\"settings\":{}}"
+    },
+    {
+      "method": "GET",
+      "url": "https://hianime.fm/api/theme/episode/list/240",
+      "requestBody": null,
+      "topLevelKeys": [
+        "status",
+        "totalItems",
+        "html"
+      ],
+      "samplePreview": "{\"status\":true,\"totalItems\":1,\"html\":\"<div class=\\\"seasons-block \\\">\\n    <div id=\\\"detail-ss-list\\\" class=\\\"detail-seasons\\\">\\n        <div class=\\\"detail-infor-content\\\">\\n            <div class=\\\"ss-choice\\\">\\n                <div class=\\\"ssc-list\\\">\\n                    <div id=\\\"ssc-list\\\" class=\\\"ssc-button\\\">\\n                        <div class=\\\"ssc-label\\\">List of episodes:</div>\\n                                            </div>\\n                </div>\\n                <div class=\\\"ssc-quick\\\">\\n                    <div class=\\\"sscq-icon\\\"><i class=\\\"fas fa-search\\\"></i></div>\\n    "
+    },
+    {
+      "method": "GET",
+      "url": "https://hianime.fm/api/theme/episode/servers?episodeId=4402",
+      "requestBody": null,
+      "topLevelKeys": [
+        "status",
+        "html"
+      ],
+      "samplePreview": "{\"status\":true,\"html\":\"<div class=\\\"ps_-status\\\">\\n    <div class=\\\"content\\\">\\n        <div class=\\\"server-notice\\\">\\n            <strong>You are watching <b>Episode 1</b></strong>\\n            If current server doesn't work please try other servers beside.\\n        </div>\\n    </div>\\n</div>\\n\\n<div class=\\\"ps_-block ps_-block-sub servers-sub\\\">\\n    <div class=\\\"ps__-title\\\"><i class=\\\"fas fa-closed-captioning mr-2\\\"></i>SUB:</div>\\n    <div class=\\\"ps__-list\\\">\\n                        <div class=\\\"item server-item\\\" data-type=\\\"sub\\\"\\n            data-server-name=\\\"ZokoAnime\\\"\\n          "
+    },
+    {
+      "method": "GET",
+      "url": "https://hianime.fm/api/theme/episode/downloads?episodeId=4402",
+      "requestBody": null,
+      "topLevelKeys": [
+        "status",
+        "html"
+      ],
+      "samplePreview": "{\"status\":true,\"html\":\"<div class=\\\"ps_-block ps_-block-dl servers-dl\\\">\\n    <div class=\\\"ps__-title\\\"><i class=\\\"fas fa-download mr-2\\\"></i>DL:</div>\\n    <div class=\\\"ps__-list dl-list\\\">\\n                        <div class=\\\"item dl-item dl-grp\\\">\\n            <a href=\\\"javascript:;\\\" class=\\\"btn dl-chip dl-grp-toggle\\\" onclick=\\\"dlGroupToggle(this); return false;\\\" aria-haspopup=\\\"true\\\" aria-expanded=\\\"false\\\">\\n                <i class=\\\"fas fa-download mr-1\\\"></i>Kiwi Sub<i class=\\\"fas fa-chevron-up dl-caret\\\"></i>\\n            </a>\\n            <div class=\\\"dl-grp-items\\\" role=\\\"menu\\"
+    },
+    {
+      "method": "GET",
+      "url": "https://entitlements.jwplayer.com/gz_FBsVMEeWiQBKCk4Wcgw.json",
+      "requestBody": null,
+      "topLevelKeys": [
+        "canPlayAds",
+        "canPlayOutstreamAds",
+        "canUseIdentityScript",
+        "canUseVPB",
+        "overrideAdConfig"
+      ],
+      "samplePreview": "{\"canPlayAds\":true,\"canPlayOutstreamAds\":true,\"canUseIdentityScript\":true,\"canUseVPB\":true,\"overrideAdConfig\":false}"
+    },
+    {
+      "method": "POST",
+      "url": "https://vinnyvower.cfd/cuid/?f=https%3A%2F%2Fzokoanime.video",
+      "requestBody": "{\"key\":\"\"}",
+      "topLevelKeys": [
+        "key"
+      ],
+      "samplePreview": "{\"key\":\"678a347ff2266e8f613c10\"}"
+    }
+  ]
+}

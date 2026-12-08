@@ -21,6 +21,29 @@
         "streams": "sites/miruro/4_streams.json",
         "spaApis": "sites/miruro/5_spa_apis.json"
       }
+    },
+    {
+      "id": "hianime",
+      "name": "HiAnime",
+      "baseUrl": "https://hianime.fm",
+      "mirrors": [
+        "https://hianime.at",
+        "https://hianimes.se",
+        "https://hianime.ro",
+        "https://aniwatchtv.to"
+      ],
+      "category": "anime",
+      "language": "en",
+      "version": 1,
+      "enabled": true,
+      "iconUrl": "https://hianime.fm/favicon.ico",
+      "files": {
+        "searchDom": "sites/hianime/1_search_dom.json",
+        "filters": "sites/hianime/2_filters.json",
+        "watchDom": "sites/hianime/3_watch_dom.json",
+        "streams": "sites/hianime/4_streams.json",
+        "spaApis": "sites/hianime/5_spa_apis.json"
+      }
     }
   ]
 }

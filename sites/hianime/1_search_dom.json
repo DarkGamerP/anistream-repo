@@ -1,0 +1,201 @@
+{
+  "pageUrl": "https://hianime.fm/filter?sort=default",
+  "iframes": [],
+  "detectedGrids": [
+    {
+      "containerSelector": "div.flw-item",
+      "itemCount": 30,
+      "linkSelector": "h3.film-name a, .film-name a, a.film-poster-ahref, h3 a, a[href]",
+      "titleSelector": "h3.film-name a, .film-name a, .dynamic-name, h3, a[href]",
+      "image": {
+        "selector": "img.film-poster-img, img",
+        "attribute": "src",
+        "sampleUrl": "https://cdn.anipixcdn.co/thumbnail/7f6ffaa6bb0b408017b62254211691b5.jpg"
+      },
+      "visibleTagsSelector": ".tick-sub, .tick-dub, .tick-eps, .fdi-item, .tick-item",
+      "samples": [
+        {
+          "title": "Attack on Titan",
+          "href": "https://hianime.fm/attack-on-titan-240",
+          "thumbnail": "https://cdn.anipixcdn.co/thumbnail/7f6ffaa6bb0b408017b62254211691b5.jpg",
+          "visibleTags": [
+            "25",
+            "25",
+            "25",
+            "TV",
+            "24m"
+          ]
+        },
+        {
+          "title": "Death Note",
+          "href": "https://hianime.fm/death-note-1064",
+          "thumbnail": "https://cdn.anipixcdn.co/thumbnail/072b030ba126b2f4b2374f342be9ed44.jpg",
+          "visibleTags": [
+            "37",
+            "37",
+            "37",
+            "TV",
+            "23m"
+          ]
+        },
+        {
+          "title": "Fullmetal Alchemist: Brotherhood",
+          "href": "https://hianime.fm/fullmetal-alchemist-brotherhood-1140",
+          "thumbnail": "https://cdn.anipixcdn.co/thumbnail/c4ca4238a0b923820dcc509a6f75849b.jpeg",
+          "visibleTags": [
+            "64",
+            "64",
+            "64",
+            "TV",
+            "24m"
+          ]
+        },
+        {
+          "title": "One Punch Man",
+          "href": "https://hianime.fm/one-punch-man-1386",
+          "thumbnail": "https://cdn.anipixcdn.co/thumbnail/03afdbd66e7929b125f8597834fa83a4.jpg",
+          "visibleTags": [
+            "12",
+            "12",
+            "12",
+            "TV",
+            "24m"
+          ]
+        },
+        {
+          "title": "Demon Slayer: Kimetsu no Yaiba",
+          "href": "https://hianime.fm/demon-slayer-kimetsu-no-yaiba-843",
+          "thumbnail": "https://cdn.anipixcdn.co/thumbnail/67c6a1e7ce56d3d6fa748ab6d9af3fd7.jpg",
+          "visibleTags": [
+            "26",
+            "26",
+            "26",
+            "TV",
+            "23m"
+          ]
+        },
+        {
+          "title": "My Hero Academia",
+          "href": "https://hianime.fm/my-hero-academia-1395",
+          "thumbnail": "https://cdn.anipixcdn.co/thumbnail/5737c6ec2e0716f3d8a7a5c4e0de0d9a.jpg",
+          "visibleTags": [
+            "13",
+            "13",
+            "13",
+            "TV",
+            "24m"
+          ]
+        },
+        {
+          "title": "Sword Art Online",
+          "href": "https://hianime.fm/sword-art-online-874",
+          "thumbnail": "https://cdn.anipixcdn.co/thumbnail/95f8d9901ca8878e291552f001f67692.jpg",
+          "visibleTags": [
+            "25",
+            "25",
+            "25",
+            "TV",
+            "23m"
+          ]
+        },
+        {
+          "title": "Hunter x Hunter",
+          "href": "https://hianime.fm/hunter-x-hunter-1-1393",
+          "thumbnail": "https://cdn.anipixcdn.co/thumbnail/c81e728d9d4c2f636f067f89cc14862c.jpg",
+          "visibleTags": [
+            "148",
+            "148",
+            "148",
+            "TV",
+            "23m"
+          ]
+        },
+        {
+          "title": "Naruto",
+          "href": "https://hianime.fm/naruto-1335",
+          "thumbnail": "https://cdn.anipixcdn.co/thumbnail/71a3cb155f8dc89bf3d0365288219936.jpg",
+          "visibleTags": [
+            "220",
+            "220",
+            "220",
+            "TV",
+            "23m"
+          ]
+        },
+        {
+          "title": "Jujutsu Kaisen (TV)",
+          "href": "https://hianime.fm/jujutsu-kaisen-237",
+          "thumbnail": "https://cdn.anipixcdn.co/thumbnail/c399862d3b9d6b76c8436e924a68c45b.jpg",
+          "visibleTags": [
+            "24",
+            "24",
+            "24",
+            "TV",
+            "23m"
+          ]
+        },
+        {
+          "title": "Tokyo Ghoul",
+          "href": "https://hianime.fm/tokyo-ghoul-890",
+          "thumbnail": "https://cdn.anipixcdn.co/thumbnail/2dace78f80bc92e6d7493423d729448e.jpg",
+          "visibleTags": [
+            "12",
+            "12",
+            "12",
+            "TV",
+            "24m"
+          ]
+        },
+        {
+          "title": "Your Name",
+          "href": "https://hianime.fm/your-name-765",
+          "thumbnail": "https://cdn.anipixcdn.co/thumbnail/d3d9446802a44259755d38e6d163e820.jpg",
+          "visibleTags": [
+            "1",
+            "1",
+            "1",
+            "MOVIE",
+            "106m"
+          ]
+        },
+        {
+          "title": "Attack on Titan Season 2",
+          "href": "https://hianime.fm/attack-on-titan-season-2-865",
+          "thumbnail": "https://cdn.anipixcdn.co/thumbnail/7ef605fc8dba5425d6965fbd4c8fbe1f.jpg",
+          "visibleTags": [
+            "12",
+            "12",
+            "12",
+            "TV",
+            "24m"
+          ]
+        },
+        {
+          "title": "Steins;Gate",
+          "href": "https://hianime.fm/steinsgate-872",
+          "thumbnail": "https://cdn.anipixcdn.co/thumbnail/eccbc87e4b5ce2fe28308fd9f2a7baf3.jpg",
+          "visibleTags": [
+            "24",
+            "24",
+            "24",
+            "TV",
+            "24m"
+          ]
+        },
+        {
+          "title": "Naruto: Shippuden",
+          "href": "https://hianime.fm/naruto-shippuden-600",
+          "thumbnail": "https://cdn.anipixcdn.co/thumbnail/82cec96096d4281b7c95cd7e74623496.jpg",
+          "visibleTags": [
+            "500",
+            "500",
+            "500",
+            "TV",
+            "23m"
+          ]
+        }
+      ]
+    }
+  ],
+  "pagination": "https://hianime.fm/filter?sort=default&page=2"
+}

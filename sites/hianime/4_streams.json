@@ -1,0 +1,97 @@
+{
+  "pageUrl": "https://hianime.fm/watch/attack-on-titan-240?ep=4402",
+  "origin": "https://zokoanime.video",
+  "referer": "https://zokoanime.video/",
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:134.0) Gecko/20100101 Firefox/134.0",
+  "cookies": "GL_UI4=eJw9jctOhTAYBrmDF0i%2BhAfwEVqkpFs3voJL0tKfYxXoSakcfXuJC3ezmMlEUZS0NeKjaJB%2BKYEnzuUge9FJ1k9SdVrLYRBMC8l4J%2BZZ4M7uY1B6oZCh2lflwxiODLn2ajM18tUZWmqU2rvbTr5NkW1qJZSv1tPsvk9DfTiPlD%2F3J9vt5JghcXubNhXKN7uZs2zukXDWPBYRHq6LCrPz62hNESO%2FeGUI8QuqSQW6OP%2BD0tD%2BGdwVcIsZ%2F%2F2%2FcXrjDIWhw06E3IV38r%2BjPUIY; a97fa794a0f9=678a347ff2266e8f613c10; _ga_XVTQQ4SCVG=GS2.1.s1796719061$o1$g1$t1796719072$j49$l0$h0; _ga=GA1.1.841742241.1796719061; XSRF-TOKEN=eyJpdiI6Im1HUm1GOXc1M3lXRG1PT1plNVVvc2c9PSIsInZhbHVlIjoiZjEzWm1YQ2M0TEVaeGpwOWpldStiUmN0Vnk1L2hnTGxIdkY0dGQrRTd0MDdtNmV4bkpWQzFQMTg3bFdBNVBmUmMwYVRZWUk4VzU4VnVTWERtTitqRm1idEczT3dpb0IxM0J0dGorOWR2Q29IaGJXV0ZLZ1g0RHAzZDhUM3FjaU4iLCJtYWMiOiJhZjgxNGU1NDJmMzMwZjc1YmViOWRhZTY5MjM1M2M1NmUxMTBmMmQ0ZDM3NTlkOWFjM2I3YzZmNTZmZjJhM2ZiIiwidGFnIjoiIn0%3D; hianime-session=eyJpdiI6Im1Lc0JOYll5VisxQ2xreVgxbFp4dlE9PSIsInZhbHVlIjoiSlFYV1pVZUJuSjlsa0FyZ3dUR29KWmc5VWpSRzc5V2EyV3hpVGNvZk03ZE05cCswQ25DZ2lXcUZEaVdSQXZiV3VaWWwwcmlJNkF0Y1lpQnFYaklKcVN4MVJ5dXpHK1VDdERvMWVhMDMwOVRGZExCNHRqQTNpS0dqRzJWMEEzcGwiLCJtYWMiOiJjMDBlNzY2OGI4NmU4NzBhYmFhNjRiYTQ4MTAxNzFhMWY2MmVmNThkMmNjNTg3M2FhZjFjOWFmZTU5OTE4MjU4IiwidGFnIjoiIn0%3D; __PPU_ppucnt=1; UGVyc2lzdFN0b3JhZ2U=%7B%7D; cart=1; cart_p=2; UID=2612080337e9fddab3f3c04f85a6977d342b; auth=v=current&id=c55c1defba4d63db8cd257ace49beab6; CHCK=1; PTS=",
+  "streams": [
+    {
+      "url": "https://hls.dramahot.top/p/scxqicy/me0srwfivs/ibe6onw2kd/sr5zlp1810dncn/master.m3u8?v=743966f4b8",
+      "type": "m3u8",
+      "deliveryType": "HLS_MASTER",
+      "variants": [
+        {
+          "resolution": "1920x1080",
+          "bandwidth": 5300000,
+          "url": "https://hls.dramahot.top/p/scxqicy/me0srwfivs/ibe6onw2kd/sr5zlp1810dncn/1080/index.m3u8"
+        }
+      ],
+      "frameUrl": "https://zokoanime.video/stream/mal/16498/1/sub?autostart=true&asi=0&autonext=0",
+      "headers": {
+        "referer": "https://zokoanime.video/",
+        "origin": "https://zokoanime.video",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:134.0) Gecko/20100101 Firefox/134.0"
+      }
+    }
+  ],
+  "playerControls": {
+    "audioOptions": [
+      "Sub",
+      "Dub"
+    ],
+    "servers": [
+      {
+        "name": "ZokoAnime",
+        "id": "",
+        "audio": "Sub"
+      },
+      {
+        "name": "HD-1",
+        "id": "",
+        "audio": "Sub"
+      },
+      {
+        "name": "ZokoStream",
+        "id": "",
+        "audio": "Sub"
+      },
+      {
+        "name": "ZokoAnime",
+        "id": "",
+        "audio": "Dub"
+      },
+      {
+        "name": "HD-1",
+        "id": "",
+        "audio": "Dub"
+      },
+      {
+        "name": "ZokoStream",
+        "id": "",
+        "audio": "Dub"
+      }
+    ],
+    "qualities": [
+      "360p",
+      "720p",
+      "1080p"
+    ]
+  },
+  "streamRequirements": {
+    "supportsMultipleStreams": false,
+    "requiresCookies": true,
+    "cookieNames": [
+      "GL_UI4",
+      "a97fa794a0f9",
+      "_ga_XVTQQ4SCVG",
+      "_ga",
+      "XSRF-TOKEN",
+      "hianime-session",
+      "__PPU_ppucnt",
+      "UGVyc2lzdFN0b3JhZ2U",
+      "cart",
+      "cart_p",
+      "UID",
+      "auth",
+      "CHCK",
+      "PTS"
+    ],
+    "requiresReferer": true,
+    "referer": "https://zokoanime.video/",
+    "origin": "https://zokoanime.video",
+    "requiresAuthHeader": false,
+    "authHeaders": {},
+    "hasExpiringUrlTokens": false,
+    "storageAuthKeys": []
+  }
+}

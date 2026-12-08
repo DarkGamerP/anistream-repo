@@ -1,0 +1,15 @@
+[
+  {
+    "id": "hianime",
+    "name": "HiAnime",
+    "baseUrl": "https://hianime.fm",
+    "mirrors": [
+      "https://hianime.at",
+      "https://hianimes.se",
+      "https://hianime.ro",
+      "https://aniwatchtv.to"
+    ],
+    "searchPath": "/filter?sort=default",
+    "sampleWatchUrl": ""
+  }
+]
