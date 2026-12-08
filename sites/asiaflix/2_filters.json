@@ -5,11 +5,13 @@
     "country",
     "tags"
   ],
+  "filterFormAction": null,
+  "filterParamMap": {},
   "forms": [],
   "dropdowns": [],
   "inputGroups": [],
   "customDataFilters": [],
-  "totalTagsFound": 9,
+  "totalTagsFound": 8,
   "tagsAndCategories": [
     "South Korea",
     "China",
@@ -18,52 +20,51 @@
     "Hong Kong",
     "Taiwan",
     "Philippines",
-    "Ongoing",
-    "2026"
+    "Ongoing"
   ],
   "filterGroups": {
     "Country": [
       {
         "label": "South Korea",
-        "value": "South Korea"
+        "value": "South Korea",
+        "url": "https://asiaflix.in/shows?country=South%20Korea"
       },
       {
         "label": "China",
-        "value": "China"
+        "value": "China",
+        "url": "https://asiaflix.in/shows?country=China"
       },
       {
         "label": "Japan",
-        "value": "Japan"
+        "value": "Japan",
+        "url": "https://asiaflix.in/shows?country=Japan"
       },
       {
         "label": "Thailand",
-        "value": "Thailand"
+        "value": "Thailand",
+        "url": "https://asiaflix.in/shows?country=Thailand"
       },
       {
         "label": "Hong Kong",
-        "value": "Hong Kong"
+        "value": "Hong Kong",
+        "url": "https://asiaflix.in/shows?country=Hong%20Kong"
       },
       {
         "label": "Taiwan",
-        "value": "Taiwan"
+        "value": "Taiwan",
+        "url": "https://asiaflix.in/shows?country=Taiwan"
       },
       {
         "label": "Philippines",
-        "value": "Philippines"
+        "value": "Philippines",
+        "url": "https://asiaflix.in/shows?country=Philippines"
       }
     ],
     "Tags": [
       {
         "label": "Ongoing",
-        "value": "shows"
-      },
-      {
-        "label": "2026",
-        "value": "shows"
-      },
-      {
-        "label": "South Korea",
-        "value": "shows"
+        "value": "shows",
+        "url": "https://asiaflix.in/shows?status=Ongoing"
       }
     ]
   }

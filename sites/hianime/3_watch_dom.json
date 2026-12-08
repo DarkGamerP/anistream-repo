@@ -1,12 +1,31 @@
 {
-  "pageUrl": "https://hianimes.se/watch/episode-1-episode-1-780g9t",
-  "singleVideoMode": true,
-  "iframes": [
+  "pageUrl": "https://hianime.fm/attack-on-titan-240",
+  "singleVideoMode": false,
+  "requiresJsEpisodes": false,
+  "iframes": [],
+  "detectedGrids": [
     {
-      "id": "",
-      "src": "https://zokoanime.video/stream/mal/39576/1/sub?autostart=true&asi=0&autonext=0"
+      "containerSelector": "a[href*=\"?ep=\"], a[href*=\"&ep=\"]",
+      "itemCount": 1,
+      "jsoupSelectors": {
+        "linkSelector": "a.btn, a[href*='?ep=']",
+        "titleSelector": ".ep-name, .e-dynamic-name, [title]",
+        "image": {
+          "selector": null,
+          "attribute": null,
+          "sampleUrl": null
+        },
+        "visibleTagsSelector": null
+      },
+      "samples": [
+        {
+          "title": "Watch now",
+          "href": "https://hianime.fm/watch/attack-on-titan-240?ep=4402",
+          "thumbnail": null,
+          "visibleTags": []
+        }
+      ]
     }
   ],
-  "detectedGrids": [],
   "pagination": null
 }

@@ -2,6 +2,8 @@
   "siteOrigin": "https://hydrahd.org",
   "searchUrlPattern": "https://hydrahd.org/search?keyword={query}",
   "filterParamKeys": [],
+  "filterFormAction": null,
+  "filterParamMap": {},
   "forms": [
     {
       "action": "mailto:contact@hydrahd.org",

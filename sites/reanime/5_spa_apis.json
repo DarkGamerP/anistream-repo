@@ -11,7 +11,7 @@
     },
     {
       "method": "GET",
-      "url": "https://reanime.cz/api/v1/anime/comments/one-piece-xamk74/1?page=1&sort=new",
+      "url": "https://reanime.cz/api/v1/anime/comments/attack-on-titan-p9y2p9/1?page=1&sort=new",
       "requestBody": null,
       "topLevelKeys": [
         "comments",
@@ -22,21 +22,21 @@
         "total_comments",
         "total_root_comments"
       ],
-      "samplePreview": "{\"comments\":[{\"id\":\"6b1804f7f7b709442be3\",\"author\":\"xueh\",\"authorId\":\"6a5c05710a9e9a16b9ef\",\"authorPfp\":\"\",\"author_level\":15,\"author_role\":\"User\",\"time\":\"Recently\",\"created_at\":\"2026-12-08T13:24:07Z\",\"content\":\"Come let's find the one piece together\",\"parentCommentId\":\"\",\"reply_count\":0,\"replies\":[],\"likes\":0,\"dislikes\":0,\"isLiked\":false,\"isUnliked\":false,\"highlight\":false,\"edited\":false},{\"id\":\"6b17c1a89158a44e436e\",\"author\":\"juelx\",\"author_display_name\":\"Juel\",\"authorId\":\"6b1309baa41fcbb853be\",\"authorPfp\":\"\",\"author_level\":1,\"author_role\":\"User\",\"time\":\"Recently\",\"created_at\":\"2026-12-08T08:"
+      "samplePreview": "{\"comments\":[{\"id\":\"6b18064e605232173d23\",\"author\":\"t3ras0ul\",\"author_display_name\":\"Lebah S70\",\"authorId\":\"6af5d6809f254b80d0bb\",\"authorPfp\":\"\",\"author_level\":31,\"author_role\":\"User\",\"time\":\"Recently\",\"created_at\":\"2026-12-08T13:29:50Z\",\"content\":\"rewatching it for 100x. To You, 2,000 Years From Now and From You, 2,000 Years Ago\",\"parentCommentId\":\"\",\"reply_count\":0,\"replies\":[],\"likes\":0,\"dislikes\":0,\"isLiked\":false,\"isUnliked\":false,\"highlight\":false,\"edited\":false},{\"id\":\"6b17f5dce672546a7854\",\"author\":\"OmBhau23\",\"author_display_name\":\"Om Patil\",\"authorId\":\"6b04534cc661170dda00\",\"authorPfp"
     },
     {
       "method": "GET",
-      "url": "https://reanime.cz/api/flix/21/1?mal=21",
+      "url": "https://reanime.cz/api/flix/16498/1?mal=16498",
       "requestBody": null,
       "topLevelKeys": [
         "success",
         "servers"
       ],
-      "samplePreview": "{\"success\":true,\"servers\":[{\"$id\":\"hd1-t1l0mvvm0a03-sub\",\"serverName\":\"HD-1\",\"dataLink\":\"https://flixcloud.cc/e/t1l0mvvm0a03?v=1\",\"dataType\":\"sub\",\"continue\":false,\"softsub\":false,\"hardsub\":false},{\"$id\":\"hd1-t1l0mvvm0a03-dub\",\"serverName\":\"HD-1\",\"dataLink\":\"https://flixcloud.cc/e/t1l0mvvm0a03?v=1\",\"dataType\":\"dub\",\"continue\":false,\"softsub\":false,\"hardsub\":false},{\"$id\":\"hd2-t1l0mvvm0a03-sub\",\"serverName\":\"HD-2\",\"dataLink\":\"https://flixcloud.cc/e/t1l0mvvm0a03?v=2\",\"dataType\":\"sub\",\"continue\":false,\"softsub\":false,\"hardsub\":false},{\"$id\":\"hd2-t1l0mvvm0a03-dub\",\"serverName\":\"HD-2\",\"dataLink\":\"h"
+      "samplePreview": "{\"success\":true,\"servers\":[{\"$id\":\"hd1-ffsvue5k3lb3-sub\",\"serverName\":\"HD-1\",\"dataLink\":\"https://flixcloud.cc/e/ffsvue5k3lb3?v=1\",\"dataType\":\"sub\",\"continue\":false,\"softsub\":false,\"hardsub\":false},{\"$id\":\"hd1-ffsvue5k3lb3-dub\",\"serverName\":\"HD-1\",\"dataLink\":\"https://flixcloud.cc/e/ffsvue5k3lb3?v=1\",\"dataType\":\"dub\",\"continue\":false,\"softsub\":false,\"hardsub\":false},{\"$id\":\"hd2-ffsvue5k3lb3-sub\",\"serverName\":\"HD-2\",\"dataLink\":\"https://flixcloud.cc/e/ffsvue5k3lb3?v=2\",\"dataType\":\"sub\",\"continue\":false,\"softsub\":false,\"hardsub\":false},{\"$id\":\"hd2-ffsvue5k3lb3-dub\",\"serverName\":\"HD-2\",\"dataLink\":\"h"
     },
     {
       "method": "GET",
-      "url": "https://reanime.cz/api/v1/anime/one-piece-xamk74/rating",
+      "url": "https://reanime.cz/api/v1/anime/attack-on-titan-p9y2p9/rating",
       "requestBody": null,
       "topLevelKeys": [
         "animeId",
@@ -44,42 +44,28 @@
         "count",
         "userScore"
       ],
-      "samplePreview": "{\"animeId\":\"xamk74\",\"average\":9.6,\"count\":6972,\"userScore\":0}"
+      "samplePreview": "{\"animeId\":\"p9y2p9\",\"average\":9.7,\"count\":1835,\"userScore\":0}"
     },
     {
       "method": "GET",
-      "url": "https://reanime.cz/api/v1/anime/one-piece-xamk74/recommendations",
-      "requestBody": null,
-      "topLevelKeys": [
-        "recommendations",
-        "success"
-      ],
-      "samplePreview": "{\"recommendations\":[{\"id\":\"98jbak\",\"title\":{\"english\":\"Digimon: Digital Monsters\",\"romaji\":\"Digimon Adventure\"},\"cover_image\":{\"color\":\"#e4bb43\",\"extra_large\":\"https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx552-zad0ts5hylQJ.jpg\",\"large\":\"https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx552-zad0ts5hylQJ.jpg\",\"medium\":\"https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx552-zad0ts5hylQJ.jpg\"},\"format\":\"TV\",\"year\":1999,\"status\":\"Finished\",\"episodeCount\":54,\"genres\":[\"Action\",\"Adventure\",\"Comedy\",\"Drama\",\"Fantasy\",\"Sci-Fi\"],\"average_score\":75,\"rating\":\""
-    },
-    {
-      "method": "GET",
-      "url": "https://reanime.cz/api/thumbnails/21?mal=21",
+      "url": "https://reanime.cz/api/thumbnails/16498?mal=16498",
       "requestBody": null,
       "topLevelKeys": [
         "success",
         "thumbnails",
         "episode_count"
       ],
-      "samplePreview": "{\"success\":true,\"thumbnails\":{\"3\":\"https://fetch8.flixcloud.cc/thumbnail/d1fdd91b-13dc-4fec-bd3b-4e9a1dce107e\",\"4\":\"https://fetch8.flixcloud.cc/thumbnail/b0c5f837-9e75-47d9-a303-7c84f17e8db8\",\"5\":\"https://fetch8.flixcloud.cc/thumbnail/782fa699-bdad-460e-a0c6-a6a266f49e93\",\"6\":\"https://fetch8.flixcloud.cc/thumbnail/54c23b9d-0c47-4b02-8744-92bb365555e3\",\"7\":\"https://fetch8.flixcloud.cc/thumbnail/310bc202-f993-4bd9-9e29-1cf687c7b657\",\"8\":\"https://fetch8.flixcloud.cc/thumbnail/3cd0849d-cbca-46d4-a6a7-1680492e79d4\",\"9\":\"https://fetch8.flixcloud.cc/thumbnail/9285ddad-2f46-4163-bd5d-21147e51bb1e\",\"10"
+      "samplePreview": "{\"success\":true,\"thumbnails\":{\"1\":\"https://fetch8.flixcloud.cc/thumbnail/46964815-8f2e-4ead-893f-aa0a77996921\",\"2\":\"https://fetch8.flixcloud.cc/thumbnail/8ad9ab8e-2c70-48bf-adb9-f6d5b4c36ca7\",\"3\":\"https://fetch8.flixcloud.cc/thumbnail/b4a53137-2e2f-4ed6-a509-a90bc56c346c\",\"4\":\"https://fetch8.flixcloud.cc/thumbnail/e286b546-b576-44a4-ba96-0bb335ce067f\",\"5\":\"https://fetch8.flixcloud.cc/thumbnail/8d2e6bb2-50df-4322-b890-b305e5c1f09b\",\"6\":\"https://fetch8.flixcloud.cc/thumbnail/fd4d7f54-4225-4700-b7f1-e1ceda9430ee\",\"7\":\"https://fetch8.flixcloud.cc/thumbnail/99252301-3351-4ada-a555-059a7e406b81\",\"8\""
     },
     {
       "method": "GET",
-      "url": "https://flixcloud.cc/api/m3u8/1ef82033265f102f934dacea",
+      "url": "https://reanime.cz/api/v1/anime/attack-on-titan-p9y2p9/recommendations",
       "requestBody": null,
       "topLevelKeys": [
-        "cb7a50c184",
-        "8a72a9fc73",
-        "hbgcvodou6o",
-        "kanb1wuz2ik",
-        "qhnt6yarzap",
-        "metadata"
+        "recommendations",
+        "success"
       ],
-      "samplePreview": "{\"cb7a50c184\":\"j3fvLXHdldaqJjYyrz2LrAw07jb6R9Qrob1953JhZ5ewQ2CoacIPe0tQkNgWYZGOifiap7RCZw5aFpnPW1u4KoBt29gYX3jEeWwYDMoFaXtrg5Vv4/RovJd5WzebRI0Nuq+7p72eg/ouve62nNQ3NQ==\",\"8a72a9fc73\":\"X7ZXgmZvgsJp69flXR/lH5E1oJydTvZ773cXxGenIQc=\",\"hbgcvodou6o\":\"0.tninmws7j6b\",\"kanb1wuz2ik\":\"1796743343079\",\"qhnt6yarzap\":\"dsl3j9cqq9r\",\"metadata\":{\"timestamp\":1796743343079,\"version\":\"2.1\"}}"
+      "samplePreview": "{\"recommendations\":[{\"id\":\"sascpv\",\"title\":{\"english\":\"Seraph of the End: Vampire Reign\",\"romaji\":\"Owari no Seraph\"},\"cover_image\":{\"color\":\"#e4a15d\",\"extra_large\":\"https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx20829-pgsXVjrfyI5V.png\",\"large\":\"https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx20829-pgsXVjrfyI5V.png\",\"medium\":\"https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx20829-pgsXVjrfyI5V.png\"},\"format\":\"TV\",\"year\":2015,\"status\":\"Finished\",\"episodeCount\":12,\"genres\":[\"Action\",\"Drama\",\"Fantasy\",\"Mystery\",\"Supernatural\"],\"average_score\":73,\"dur"
     }
   ]
 }

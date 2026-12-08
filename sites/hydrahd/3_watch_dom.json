@@ -1,6 +1,7 @@
 {
   "pageUrl": "",
   "singleVideoMode": true,
+  "requiresJsEpisodes": false,
   "iframes": [],
   "detectedGrids": [],
   "pagination": null

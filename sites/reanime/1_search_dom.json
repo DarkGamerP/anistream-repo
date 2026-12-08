@@ -1,23 +1,77 @@
 {
-  "pageUrl": "https://reanime.cz/search?q=One%20Piece",
+  "pageUrl": "https://reanime.cz/search",
   "requiresJsRender": false,
   "iframes": [],
   "detectedGrids": [
     {
-      "containerSelector": "div.c-1lw77zl > div.c-1lw77zl",
+      "containerSelector": "div.c-1lw77zl",
       "itemCount": 36,
       "strategy": 6,
       "jsoupSelectors": {
-        "linkSelector": "a.c-yufc76[href]",
+        "linkSelector": "a[href*='/anime/']",
         "titleSelector": "h3",
         "image": {
-          "selector": "img.object-cover, img",
+          "selector": "img.c-yufc76, img",
           "attribute": "src",
-          "sampleUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx21-ELSYx3yMPcKM.jpg"
+          "sampleUrl": "https://image.tmdb.org/t/p/w780/hqRb1wyIVsaMukZElPBUXoJPqrR.jpg"
         },
         "visibleTagsSelector": "[class*='badge']"
       },
       "samples": [
+        {
+          "title": "Attack on Titan",
+          "href": "https://reanime.cz/anime/attack-on-titan-p9y2p9",
+          "thumbnail": "https://image.tmdb.org/t/p/w780/hqRb1wyIVsaMukZElPBUXoJPqrR.jpg",
+          "visibleTags": [
+            "8.5 R-17+",
+            "25 / 25 / 25"
+          ]
+        },
+        {
+          "title": "Demon Slayer: Kimetsu no Yaiba",
+          "href": "https://reanime.cz/anime/demon-slayer-kimetsu-no-yaiba-wvu9v4",
+          "thumbnail": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx101922-WBsBl0ClmgYL.jpg",
+          "visibleTags": [
+            "8.3 R-17+",
+            "26 / 26 / 26"
+          ]
+        },
+        {
+          "title": "Death Note",
+          "href": "https://reanime.cz/anime/death-note-vyvvna",
+          "thumbnail": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx1535-kUgkcrfOrkUM.jpg",
+          "visibleTags": [
+            "8.4 R-17+",
+            "37 / 37 / 37"
+          ]
+        },
+        {
+          "title": "JUJUTSU KAISEN",
+          "href": "https://reanime.cz/anime/jujutsu-kaisen-zz5yzt",
+          "thumbnail": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx113415-LHBAeoZDIsnF.jpg",
+          "visibleTags": [
+            "8.4 R-17+",
+            "24 / 24 / 24"
+          ]
+        },
+        {
+          "title": "My Hero Academia",
+          "href": "https://reanime.cz/anime/my-hero-academia-kf4zyh",
+          "thumbnail": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx21459-nYh85uj2Fuwr.jpg",
+          "visibleTags": [
+            "7.7 PG-13",
+            "13 / 13 / 13"
+          ]
+        },
+        {
+          "title": "Hunter x Hunter (2011)",
+          "href": "https://reanime.cz/anime/hunter-x-hunter-2011-gu2sfj",
+          "thumbnail": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx11061-y5gsT1hoHuHw.png",
+          "visibleTags": [
+            "8.9 PG-13",
+            "148 / 148 / 148"
+          ]
+        },
         {
           "title": "ONE PIECE",
           "href": "https://reanime.cz/anime/one-piece-xamk74",
@@ -28,128 +82,74 @@
           ]
         },
         {
-          "title": "One Piece Film: Red",
-          "href": "https://reanime.cz/anime/one-piece-film-red-yuq2kp",
-          "thumbnail": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx141902-fTyoTk8F8qOl.jpg",
+          "title": "One-Punch Man",
+          "href": "https://reanime.cz/anime/one-punch-man-8kre9h",
+          "thumbnail": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx21087-B5DHjqZ3kW4b.jpg",
           "visibleTags": [
-            "7.8 PG-13",
-            "1 / 1 / 1"
+            "8.3 R-17+",
+            "12 / 12 / 12"
           ]
         },
         {
-          "title": "One Piece Film: Z",
-          "href": "https://reanime.cz/anime/one-piece-film-z-svppag",
-          "thumbnail": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx12859-uQFENDPzMWz6.jpg",
+          "title": "Attack on Titan Season 2",
+          "href": "https://reanime.cz/anime/attack-on-titan-season-2-nn7gs9",
+          "thumbnail": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx20958-HuFJyr54Mmir.jpg",
           "visibleTags": [
-            "7.9 PG-13",
-            "1 / 1 / 1"
+            "8.5 R-17+",
+            "12 / 12 / 12"
           ]
         },
         {
-          "title": "One Piece: Stampede",
-          "href": "https://reanime.cz/anime/one-piece-stampede-9f3gz3",
-          "thumbnail": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx105143-5uBDmhvMr6At.png",
+          "title": "Naruto",
+          "href": "https://reanime.cz/anime/naruto-bjfend",
+          "thumbnail": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx20-dE6UHbFFg1A5.jpg",
           "visibleTags": [
             "8.0 PG-13",
+            "220 / 220 / 220"
+          ]
+        },
+        {
+          "title": "Tokyo Ghoul",
+          "href": "https://reanime.cz/anime/tokyo-ghoul-vvqm58",
+          "thumbnail": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b20605-k665mVkSug8D.jpg",
+          "visibleTags": [
+            "7.6 R-17+",
+            "12 / 12 / 12"
+          ]
+        },
+        {
+          "title": "A Silent Voice",
+          "href": "https://reanime.cz/anime/a-silent-voice-ukhwzy",
+          "thumbnail": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx20954-sYRfE5jQRtSB.jpg",
+          "visibleTags": [
+            "8.8 PG-13",
             "1 / 1 / 1"
           ]
         },
         {
-          "title": "One Piece Film: Gold",
-          "href": "https://reanime.cz/anime/one-piece-film-gold-ndgrt8",
-          "thumbnail": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/nx21335-XsXdE0AeOkkZ.jpg",
+          "title": "Fullmetal Alchemist: Brotherhood",
+          "href": "https://reanime.cz/anime/fullmetal-alchemist-brotherhood-w6bp8d",
+          "thumbnail": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx5114-nSWCgQlmOMtj.jpg",
           "visibleTags": [
-            "7.7 PG-13",
-            "1 / 1 / 1"
+            "9.0 R-17+",
+            "64 / 64 / 64"
           ]
         },
         {
-          "title": "ONE PIECE FAN LETTER",
-          "href": "https://reanime.cz/anime/one-piece-fan-letter-jwheg7",
-          "thumbnail": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx182469-JQ808NBPxmgn.jpg",
+          "title": "Sword Art Online",
+          "href": "https://reanime.cz/anime/sword-art-online-ymnbj5",
+          "thumbnail": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx11757-SxYDUzdr9rh2.jpg",
           "visibleTags": [
-            "9.0 PG-13",
-            "1 / 0 / 1"
+            "7.0 PG-13",
+            "25 / 25 / 25"
           ]
         },
         {
-          "title": "One Piece Film: Strong World",
-          "href": "https://reanime.cz/anime/one-piece-film-strong-world-8pvcjx",
-          "thumbnail": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx4155-P5TDf6t6qFwX.png",
+          "title": "Your Name.",
+          "href": "https://reanime.cz/anime/your-name-jzs7uw",
+          "thumbnail": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx21519-SUo3ZQuCbYhJ.png",
           "visibleTags": [
-            "7.8 PG-13",
-            "1 / 1 / 1"
-          ]
-        },
-        {
-          "title": "ONE PIECE: The Movie",
-          "href": "https://reanime.cz/anime/one-piece-the-movie-uf7rkv",
-          "thumbnail": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx459-Ivw65mUXackh.png",
-          "visibleTags": [
-            "6.8 PG-13",
-            "1 / 0 / 1"
-          ]
-        },
-        {
-          "title": "One Piece: Baron Omatsuri and the Secret Island",
-          "href": "https://reanime.cz/anime/one-piece-baron-omatsuri-and-the-secret-island-eh3wkd",
-          "thumbnail": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx464-g4wcZPjbhY5j.png",
-          "visibleTags": [
-            "7.8 PG-13",
-            "1 / 0 / 1"
-          ]
-        },
-        {
-          "title": "THE ONE PIECE",
-          "href": "https://reanime.cz/anime/the-one-piece-a6s2me",
-          "thumbnail": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx171630-2U7Y5OIWwXJJ.jpg",
-          "visibleTags": [
-            "0.0 PG-13",
-            "0 / 0 / 7"
-          ]
-        },
-        {
-          "title": "Toriko",
-          "href": "https://reanime.cz/anime/toriko-t5qrtk",
-          "thumbnail": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/nx10033-V7xnlgAVtaVR.jpg",
-          "visibleTags": [
-            "6.9 PG-13",
-            "147 / 0 / 147"
-          ]
-        },
-        {
-          "title": "One Piece: Clockwork Island Adventure",
-          "href": "https://reanime.cz/anime/one-piece-clockwork-island-adventure-t5rh3f",
-          "thumbnail": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx460-p9HObfGUhWn0.jpg",
-          "visibleTags": [
-            "6.7 PG-13",
-            "1 / 0 / 1"
-          ]
-        },
-        {
-          "title": "One Piece The Movie: The Dead End Adventure",
-          "href": "https://reanime.cz/anime/one-piece-the-movie-the-dead-end-adventure-7cqd7s",
-          "thumbnail": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx462-Ig8zfdsFWcql.png",
-          "visibleTags": [
-            "7.2 PG-13",
-            "1 / 0 / 1"
-          ]
-        },
-        {
-          "title": "One Piece 3D2Y: Overcome Ace’s Death! Luffy’s Vow to his Friends",
-          "href": "https://reanime.cz/anime/one-piece-3d2y-overcome-ace-s-death-luffy-s-vow-to-his-friends-qjuw8g",
-          "thumbnail": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx20835-QVV6LpJlqe1A.jpg",
-          "visibleTags": [
-            "7.6 PG-13",
-            "1 / 1 / 1"
-          ]
-        },
-        {
-          "title": "One Piece: Heart of Gold",
-          "href": "https://reanime.cz/anime/one-piece-heart-of-gold-a94nqa",
-          "thumbnail": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx21831-qj5IKYiPOupF.jpg",
-          "visibleTags": [
-            "7.2 PG-13",
+            "8.6 PG-13",
             "1 / 1 / 1"
           ]
         }

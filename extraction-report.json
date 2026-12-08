@@ -1,22 +1,22 @@
 {
-  "generatedAt": "2026-12-08T15:27:21.862Z",
+  "generatedAt": "2026-12-08T16:04:08.284Z",
   "summary": {
     "total": 6,
-    "working": 4,
+    "working": 3,
     "catalogOnly": 0,
-    "broken": 2
+    "broken": 3
   },
   "results": [
     {
       "id": "hianime",
       "name": "HiAnime",
       "status": "WORKING",
-      "resolvedUrl": "https://hianimes.se",
+      "resolvedUrl": "https://hianime.at",
       "cardsCount": 15,
-      "filterGroupsCount": 8,
-      "episodesCount": 0,
+      "filterGroupsCount": 14,
+      "episodesCount": 1,
       "streamsCount": 0,
-      "apisCount": 11,
+      "apisCount": 2,
       "error": null
     },
     {
@@ -26,22 +26,22 @@
       "resolvedUrl": "https://reanime.to",
       "cardsCount": 15,
       "filterGroupsCount": 8,
-      "episodesCount": 100,
-      "streamsCount": 1,
-      "apisCount": 7,
+      "episodesCount": 25,
+      "streamsCount": 0,
+      "apisCount": 6,
       "error": null
     },
     {
       "id": "hanime",
       "name": "Hanime",
-      "status": "WORKING",
+      "status": "BROKEN",
       "resolvedUrl": "https://hanime.tv",
-      "cardsCount": 15,
+      "cardsCount": 0,
       "filterGroupsCount": 2,
       "episodesCount": 0,
-      "streamsCount": 2,
-      "apisCount": 50,
-      "error": null
+      "streamsCount": 0,
+      "apisCount": 1,
+      "error": "insufficient cards (<4)"
     },
     {
       "id": "asiaflix",
@@ -50,7 +50,7 @@
       "resolvedUrl": "https://asiaflix.in",
       "cardsCount": 15,
       "filterGroupsCount": 2,
-      "episodesCount": 0,
+      "episodesCount": 4,
       "streamsCount": 0,
       "apisCount": 6,
       "error": null
@@ -59,9 +59,9 @@
       "id": "kisskh",
       "name": "KissKH",
       "status": "BROKEN",
-      "resolvedUrl": "https://kisskh.co",
+      "resolvedUrl": "https://kisskh.do",
       "cardsCount": 0,
-      "filterGroupsCount": 2,
+      "filterGroupsCount": 1,
       "episodesCount": 0,
       "streamsCount": 0,
       "apisCount": 10,

@@ -2,9 +2,12 @@
   "siteOrigin": "https://kisskh.is",
   "searchUrlPattern": "https://kisskh.is/search?keyword={query}",
   "filterParamKeys": [
-    "carousel-list",
-    "tags"
+    "carousel-list"
   ],
+  "filterFormAction": null,
+  "filterParamMap": {
+    "carousel-list": "carousel-list"
+  },
   "forms": [],
   "dropdowns": [],
   "inputGroups": [],
@@ -14,95 +17,77 @@
       "options": [
         {
           "label": "Yunchu's Vengeance (2026)",
-          "value": "Yunchu's Vengeance (2026)"
+          "value": "Yunchu's Vengeance (2026)",
+          "url": null
         },
         {
           "label": "The Melody of Love (2026)",
-          "value": "The Melody of Love (2026)"
+          "value": "The Melody of Love (2026)",
+          "url": null
         },
         {
           "label": "The Remarried Empress",
-          "value": "The Remarried Empress"
+          "value": "The Remarried Empress",
+          "url": null
         },
         {
-          "label": "Hook Your Heart (2026)",
-          "value": "Hook Your Heart (2026)"
+          "label": "The Last Lock of Love (2026)",
+          "value": "The Last Lock of Love (2026)",
+          "url": null
         },
         {
-          "label": "kiDnap GAME (2026)",
-          "value": "kiDnap GAME (2026)"
+          "label": "Signal: Part 2",
+          "value": "Signal: Part 2",
+          "url": null
         },
         {
-          "label": "Shrouding The Heavens",
-          "value": "Shrouding The Heavens"
+          "label": "Crash Season 2: Fury Road",
+          "value": "Crash Season 2: Fury Road",
+          "url": null
         }
       ]
     }
   ],
-  "totalTagsFound": 10,
+  "totalTagsFound": 6,
   "tagsAndCategories": [
     "Yunchu's Vengeance (2026)",
     "The Melody of Love (2026)",
     "The Remarried Empress",
-    "Hook Your Heart (2026)",
-    "kiDnap GAME (2026)",
-    "Shrouding The Heavens",
-    "Yunchu's Vengeance",
-    "The Melody of Love",
-    "Hook Your Heart",
-    "kiDnap GAME"
+    "The Last Lock of Love (2026)",
+    "Signal: Part 2",
+    "Crash Season 2: Fury Road"
   ],
   "filterGroups": {
     "carousel-list": [
       {
         "label": "Yunchu's Vengeance (2026)",
-        "value": "Yunchu's Vengeance (2026)"
+        "value": "Yunchu's Vengeance (2026)",
+        "url": null
       },
       {
         "label": "The Melody of Love (2026)",
-        "value": "The Melody of Love (2026)"
+        "value": "The Melody of Love (2026)",
+        "url": null
       },
       {
         "label": "The Remarried Empress",
-        "value": "The Remarried Empress"
+        "value": "The Remarried Empress",
+        "url": null
       },
       {
-        "label": "Hook Your Heart (2026)",
-        "value": "Hook Your Heart (2026)"
+        "label": "The Last Lock of Love (2026)",
+        "value": "The Last Lock of Love (2026)",
+        "url": null
       },
       {
-        "label": "kiDnap GAME (2026)",
-        "value": "kiDnap GAME (2026)"
+        "label": "Signal: Part 2",
+        "value": "Signal: Part 2",
+        "url": null
       },
       {
-        "label": "Shrouding The Heavens",
-        "value": "Shrouding The Heavens"
-      }
-    ],
-    "Tags": [
-      {
-        "label": "Yunchu's Vengeance",
-        "value": "yunchu's-vengeance"
-      },
-      {
-        "label": "The Melody of Love",
-        "value": "the-melody-of-love"
-      },
-      {
-        "label": "The Remarried Empress",
-        "value": "the-remarried-empress"
-      },
-      {
-        "label": "Hook Your Heart",
-        "value": "hook-your-heart"
-      },
-      {
-        "label": "kiDnap GAME",
-        "value": "kidnap-game"
-      },
-      {
-        "label": "Shrouding The Heavens",
-        "value": "shrouding-the-heavens"
+        "label": "Crash Season 2: Fury Road",
+        "value": "Crash Season 2: Fury Road",
+        "url": null
       }
     ]
   }

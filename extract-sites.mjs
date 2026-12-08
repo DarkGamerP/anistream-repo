@@ -4,6 +4,7 @@ import path from 'node:path';
 
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:134.0) Gecko/20100101 Firefox/134.0';
 const AD_HOSTS = [
+  'imasdk.googleapis.com', 'trialhd.com',
   'doubleclick.net', 'googlesyndication.com', 'adservice.google', 'acscdn.com',
   'popads.net', 'popcash.net', 'exoclick.com', 'trafficjunky', 'propellerads',
   'monetag', 'propush', 'notix', 'adsterra', 'hilltopads', 'onclicka',
@@ -17,7 +18,8 @@ const DISPOSABLE_TLD_RE = /\.(cfd|cyou|click|buzz|monster|rest|bar|cam|icu)$/i;
 const SAFE_CDN = ['cloudflare', 'jsdelivr', 'unpkg', 'googleapis', 'gstatic', 'jquery', 'jwplayer', 'hls', 'vidsrc', 'megacloud', 'zokoanime', 'strm.cx'];
 const ADBLOCK_LIST_URL = 'https://pgl.yoyo.org/adservers/serverlist.php?hostformat=plain&showintro=0&mimetype=plaintext';
 const ADBLOCK_CACHE_PATH = path.resolve('.adblock-hosts.txt');
-const FATAL = ['Target page, context or browser has been closed', 'NS_ERROR_CONNECTION_RESET'];
+const CLOSED_TARGET = /browser has been closed|target closed|target page, context or browser has been closed/i;
+const stripHash = (u) => u.split('#')[0];
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 let AD_HOST_SET = new Set();
 
@@ -91,8 +93,9 @@ const repo = fs.existsSync(repoPath)
   ? JSON.parse(fs.readFileSync(repoPath, 'utf8'))
   : { repoId: 'anistream-personal-repo', name: 'AniStream Personal Sites', author: 'your-github-username', version: 1, updatedAt: '', sites: [] };
 
-async function newContext(browser, siteHost = '') {
+async function createSession(browser) {
   const context = await browser.newContext({ userAgent: UA, viewport: { width: 1366, height: 900 }, permissions: [] });
+  const session = { browser, context, siteHost: '', capture: null };
   await context.addInitScript(() => {
     window.open = () => null;
     if (window.Notification) {
@@ -105,53 +108,65 @@ async function newContext(browser, siteHost = '') {
   });
   await context.route('**/*', (route) => {
     const req = route.request();
-    if (isAd(req.url(), req.resourceType(), siteHost)) return route.abort().catch(() => {});
+    if (isAd(req.url(), req.resourceType(), session.siteHost)) return route.abort().catch(() => {});
     return route.continue().catch(() => {});
   });
-  return context;
+  session.page = await context.newPage();
+  session.page.on('popup', (popup) => popup.close().catch(() => {}));
+  if (interactive) await installInteractiveCapture(session);
+  return session;
+}
+
+function checkBrowserOpen({ browser, page }, error) {
+  if (browser.isConnected() && !page?.isClosed() && !CLOSED_TARGET.test(String(error?.message || error || ''))) return;
+  const e = error instanceof Error ? error : new Error('Firefox window closed');
+  e.userClosed = true;
+  throw e;
 }
 
 async function navigate(page, url, checkStatic = false) {
-  const response = await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 25000 });
+  const response = await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 12000 });
   if (response && response.status() >= 400) throw new Error(`HTTP ${response.status()}`);
   if (!checkStatic || !response) return false;
   const html = await response.text();
   return page.evaluate(checkInitialStaticSpa, html);
 }
 
-async function openWithMirrorFallback(browser, site, onPage) {
+async function openWithMirrorFallback(session, site) {
+  const { context, page } = session;
   const bases = [site.baseUrl, ...(site.mirrors || [])];
-  let unknownHostFailures = 0;
   for (const base of bases) {
     const clean = base.replace(/\/$/, '');
     const url = clean + (interactive ? '' : site.searchPath || '');
     let siteHost = '';
     try { siteHost = new URL(clean).hostname.toLowerCase(); } catch { /* ignore */ }
-    let context;
     try {
-      context = await newContext(browser, siteHost);
-      const page = await context.newPage();
-      page.on('popup', (popup) => popup.close().catch(() => {}));
-      const capture = await onPage(page);
+      checkBrowserOpen(session);
+      if (page.url() !== 'about:blank') await navigate(page, 'about:blank');
+      await context.clearCookies();
+      session.siteHost = siteHost;
+      const capture = session.capture = captureTraffic(page);
+      capture.watch = interactive;
       const requiresJsRender = await navigate(page, url, true);
-      if (!interactive) await waitForCatalog(page);
+      checkBrowserOpen(session);
       console.log(`  OK ${url}`);
-      return { context, page, baseUrl: clean, requiresJsRender, capture };
+      return { baseUrl: clean, requiresJsRender, capture };
     } catch (e) {
+      session.capture?.stop();
+      session.capture = null;
+      checkBrowserOpen(session, e);
       const msg = String(e.message || e).split('\n')[0];
-      if (msg.includes('NS_ERROR_UNKNOWN_HOST')) unknownHostFailures++;
-      console.log(`  FAIL ${url} (${FATAL.some((f) => msg.includes(f)) ? 'crash/reset' : 'error'}: ${msg}) -> next mirror`);
-      if (context) await context.close().catch(() => {});
+      console.log(`  FAIL ${url} (${msg}) -> next mirror`);
     }
   }
-  const err = new Error('all mirrors failed');
-  err.allUnknownHost = bases.length > 0 && unknownHostFailures === bases.length;
-  throw err;
+  throw new Error('all mirrors failed');
 }
 
 async function waitForCatalog(page) {
-  await page.waitForLoadState('networkidle', { timeout: 8000 }).catch(() => {});
-  await page.waitForSelector('mat-card, img[src*="http"]', { state: 'attached', timeout: 5000 }).catch(() => {});
+  await Promise.allSettled([
+    page.waitForLoadState('networkidle', { timeout: 3500 }),
+    page.waitForSelector('mat-card, img[src*="http"]', { state: 'attached', timeout: 2500 })
+  ]);
 }
 
 function checkInitialStaticSpa(source) {
@@ -205,39 +220,38 @@ async function clearAdOverlays(page) {
 }
 
 async function lazyScroll(page) {
-  await page.waitForSelector('img', { timeout: 8000 }).catch(() => {});
   for (let i = 0; i < 3; i++) {
-    await page.evaluate(() => window.scrollBy(0, 1500)).catch(() => {});
-    await sleep(600);
+    await page.evaluate(() => window.scrollBy(0, 1200)).catch(() => {});
+    await page.waitForTimeout(350);
   }
-  await sleep(3500);
+  await page.waitForTimeout(1200);
   await page.evaluate(() => window.scrollTo(0, 0)).catch(() => {});
   await clearAdOverlays(page);
 }
 
 // ---------- in-page analyzers ----------
 function discoverCatalogLinks() {
-  const BAD = /\/(w2g|watch2gether|random|news|community|discord|contact|login|register|signup|dmca|terms|privacy|donate|android-app|ios-app|faq|about)(\/|$|\?)/i;
-  const rules = [
-    [/\/filter(\/|\?|$)/i, 10], [/\/browse(\/|\?|$)/i, 9], [/\/explore(\/|\?|$)/i, 8],
-    [/\/catalog(\/|\?|$)/i, 7], [/\/list(\/|\?|$)/i, 7],
-    [/\/drama(\/|\?|$)/i, 6], [/\/series(\/|\?|$)/i, 6], [/\/shows?(\/|\?|$)/i, 6],
-    [/\/movies?(\/|\?|$)/i, 5], [/\/anime(\/|\?|$)/i, 5], [/\/tv(\/|\?|$)/i, 5],
-    [/\/search(\/|\?|$)/i, 3], [/\/az-list(\/|\?|$)/i, 2]
-  ];
+  const stripHash = (u) => u.split('#')[0];
+  const scores = new Map([
+    ['/filter', 10], ['/browse', 9], ['/catalog', 9], ['/anime', 8], ['/drama', 8],
+    ['/movies', 8], ['/series', 8], ['/explore', 7], ['/list', 7],
+    ['/show', 6], ['/shows', 6], ['/movie', 6], ['/tv', 5], ['/search', 3], ['/az-list', 2]
+  ]);
   const best = new Map();
-  document.querySelectorAll('a[href]').forEach((a) => {
+  for (const href of [location.href, ...[...document.links].map((a) => a.href)]) {
     let u;
-    try { u = new URL(a.getAttribute('href'), location.href); } catch { return; }
-    if (u.origin !== location.origin || BAD.test(u.pathname)) return;
-    let score = 0;
-    for (const [re, s] of rules) if (re.test(u.pathname + u.search)) { score = Math.max(score, s); }
-    if (!score) return;
-    const depth = u.pathname.split('/').filter(Boolean).length;
-    if (depth > 2) score -= 3;
-    if (depth === 2 && !/filter|browse|catalog|az-list|explore|drama|series|movies|shows/.test(u.pathname)) score -= 2;
-    if (!best.has(u.href) || best.get(u.href) < score) best.set(u.href, score);
-  });
+    try { u = new URL(stripHash(href), location.href); } catch { continue; }
+    if (u.origin !== location.origin) continue;
+    let route = u.pathname;
+    if (/^\/browse\/(trending|random|popular)\/?$/i.test(route)) {
+      u.pathname = '/browse';
+      u.search = '';
+      route = '/browse';
+    }
+    if (/^\/browse\/?$/i.test(route) && u.searchParams.get('sort') === 'popularity') u.search = '';
+    const score = scores.get(route.replace(/\/+$/, '').toLowerCase());
+    if (score) best.set(u.href, score - (u.search ? 0.5 : 0));
+  }
   return [...best.entries()].map(([href, score]) => ({ href, score })).sort((a, b) => b.score - a.score).slice(0, 8);
 }
 
@@ -267,7 +281,7 @@ function analyzeGrid(lazyAttr, clicked = null) {
     return ![a.textContent, a.title, a.getAttribute('aria-label')].some((value) =>
       BAD_TEXT.test((value || '').trim().replace(/\s+/g, ' ')));
   };
-  const TW_UTIL = /^(flex|grid|block|inline|hidden|relative|absolute|fixed|sticky|group|peer|rounded|overflow|cursor|transition|duration|ease|shadow|border|bg|text|font|leading|tracking|space|gap|col|row|items|justify|self|place|z|opacity|scale|hover|focus|w|h|min|max|p|px|py|pt|pb|pl|pr|m|mx|my|mt|mb|ml|mr)(-.*)?$/;
+  const TW_UTIL = /^(flex|grid|block|inline|hidden|relative|absolute|fixed|sticky|group|peer|rounded|overflow|cursor|transition|duration|ease|shadow|border|bg|text|font|leading|tracking|space|gap|col|row|items|justify|self|place|z|opacity|scale|hover|focus|w|h|min|max|p|px|py|pt|pb|pl|pr|m|mx|my|mt|mb|ml|mr|aspect|object|shrink|grow|transform|select|pointer|inset|top|bottom|left|right|ring|outline|line-clamp)(-.*)?$/;
   const okClass = (c) => /^[a-zA-Z][\w-]*$/.test(c) && !/[:\[\]\/]/.test(c) && c.length <= 28 && !/\d{3,}/.test(c) && !TW_UTIL.test(c) && !/^(active|show|hide|lazyload|lazyloaded|loaded|swiper-slide.*)$/.test(c);
   const sel = (el) => {
     const c = [...el.classList].find(okClass);
@@ -360,7 +374,7 @@ function analyzeGrid(lazyAttr, clicked = null) {
     }
   }
   if (!best || (clicked && best.score < 1e6)) return { detectedGrids: [], pagination: null };
-  const { items, key, parent, strat } = best;
+  const { items, strat } = best;
   if (clicked) {
     const index = items.findIndex((item) => item.contains(clicked));
     if (index > 0) items.unshift(...items.splice(index, 1));
@@ -399,7 +413,7 @@ function analyzeGrid(lazyAttr, clicked = null) {
     if (!u || u.startsWith('data:') || BAD_IMG.test(u)) return '';
     return abs(u);
   };
-  const seen = new Set(); const samples = []; const cardTags = new Set();
+  const seen = new Set(); const samples = []; const cardTags = new Set(); const cardLinks = [];
   for (const it of items) {
     let a = null;
     for (const c of linkC) { a = find(it, c); if (goodLink(a)) break; a = null; }
@@ -410,14 +424,31 @@ function analyzeGrid(lazyAttr, clicked = null) {
       .map((value) => value?.trim().replace(/\s+/g, ' ')).find(Boolean) || '';
     const href = abs(a.getAttribute('href'));
     const thumbnail = imgUrl(it);
-    const visibleTags = tagC.length ? [...it.querySelectorAll(tagC.join(', '))].map((n) => n.textContent.trim().replace(/\s+/g, ' ')).filter(Boolean) : [];
+    const visibleTags = tagC.length ? [...it.querySelectorAll(tagC.join(', '))]
+      .map((n) => n.textContent.trim().replace(/\s+/g, ' ')).filter((tag) => tag && !/^#?\d+$/.test(tag)) : [];
     const isChromeTitle = BAD_TEXT.test(title) || (title === title.toUpperCase() && /^(SIGN|LOG|JOIN|CREATE|VIEW|MORE|ALL|NEXT|PREV|MENU|HOME|NEWS|LIVE|APPS|TAGS)\b/.test(title));
     if (!title || title.length < 2 || isChromeTitle || !href || !thumbnail || seen.has(href)) continue;
     seen.add(href);
     visibleTags.forEach((tag) => cardTags.add(tag));
-    if (samples.length < 15) samples.push({ title, href, thumbnail, visibleTags });
+    if (samples.length < 15) {
+      samples.push({ title, href, thumbnail, visibleTags });
+      cardLinks.push({ item: it, anchor: a });
+    }
   }
-  const containerSelector = `${sel(parent)} > ${key}`;
+  const semanticSelector = sel(items[0]);
+  const pathParts = cardLinks.map(({ anchor }) => {
+    const url = new URL(anchor.href);
+    return (url.hash.startsWith('#/') ? url.hash.slice(1).split('?')[0] : url.pathname).split('/').filter(Boolean).slice(0, -1);
+  });
+  const prefix = (pathParts[0] || []).filter((part, index, parts) =>
+    parts.slice(0, index + 1).every((segment, i) => /^[\w-]+$/.test(segment) && pathParts.every((route) => route[i] === segment)));
+  const pathLink = prefix.length ? `a[href*='/${prefix.join('/')}/']` : 'a[href]:has(img, picture, [style*="background-image"])';
+  const tag = items[0].localName;
+  const direct = cardLinks.length && cardLinks.every(({ item, anchor }) => anchor.parentElement === item);
+  const containerSelector = items.every((item) => item.matches(semanticSelector)) &&
+    (semanticSelector.includes('.') || tag.includes('-')) ? semanticSelector :
+    tag === 'a' ? pathLink : `${tag}:has(${direct ? '> ' : ''}${pathLink}), ${pathLink}`;
+  if (prefix.length && linkC.every((selector) => /^a(?:\.[\w-]+)?\[href\]$/.test(selector))) linkC = [pathLink];
   const nx = document.querySelector('a[rel="next"], .page-item.active + .page-item a, a.page-link[title="Next"], a[title="Next"]');
   return {
     detectedGrids: [{
@@ -435,30 +466,84 @@ function analyzeGrid(lazyAttr, clicked = null) {
   };
 }
 
+function taxonomyLabel(el) {
+  return (el.textContent.trim() || el.getAttribute('aria-label') || el.getAttribute('title') ||
+    el.querySelector('img[alt]')?.getAttribute('alt') || '').trim().replace(/\s+/g, ' ');
+}
+
+function isTaxonomyLabel(label) {
+  return !!label && !/^(?:#?\d+|all|any|more|view all|browse|drama list|categories|genres|tags|countries|brands|studios)$/i.test(label) &&
+    !/broad matches|must match all selected tags/i.test(label);
+}
+
+function taxonomyUrl(el) {
+  const href = el.matches('a[href]') ? el.getAttribute('href')?.trim() : '';
+  if (!href || /^#(?!\/)/.test(href)) return null;
+  try {
+    const url = new URL(href, document.baseURI);
+    return /^https?:$/.test(url.protocol) ? url : null;
+  } catch { return null; }
+}
+
+function taxonomySection(el) {
+  const headingSelector = 'h1, h2, h3, h4, h5, h6, [role="heading"]';
+  const childHeading = `:scope > ${headingSelector.split(', ').join(', :scope > ')}`;
+  for (let node = el; node.parentElement && node.parentElement !== document.body; node = node.parentElement) {
+    for (let sibling = node.previousElementSibling; sibling; sibling = sibling.previousElementSibling) {
+      const heading = sibling.matches(headingSelector) ? sibling : sibling.querySelector(childHeading);
+      if (heading && !heading.closest('a[href]')) return taxonomyLabel(heading);
+    }
+  }
+  return '';
+}
+
+const taxonomyHelpers = [taxonomyLabel, isTaxonomyLabel, taxonomyUrl, taxonomySection].map(String).join('\n');
+const inspectTaxonomy = (page, analyzer, watchOnly = false) =>
+  page.evaluate(`(() => { ${taxonomyHelpers}\n return (${analyzer})(${watchOnly}); })()`);
+
 function analyzeFilters() {
   const SKIP = new Set(['sm', 'sd', 'em', 'ed']);
   const PLACE = new Set(['year', 'month', 'day', 'default', 'all', 'any']);
   const keyMap = [[/genre/i, 'Genres'], [/countr/i, 'Country'], [/categor/i, 'Categories'], [/^tags?(?:\[\])?$/i, 'Tags'], [/^type$/i, 'Type'], [/status/i, 'Status'], [/rat/i, 'Rating'], [/score/i, 'Score'], [/season/i, 'Season'], [/lang/i, 'Language'], [/sort/i, 'Sort']];
   const label2key = (n) => { for (const [re, k] of keyMap) if (re.test(n)) return k; return n; };
-  const clean = (arr) => arr.filter((o) => o.label && o.value !== '' && o.value != null && !PLACE.has(o.label.trim().toLowerCase()) && !/^(all|any)\b/i.test(o.label.trim()));
+  const clean = (arr) => arr.filter((o) => (isTaxonomyLabel(o.label) || /^\d+$/.test(o.label)) &&
+    o.value !== '' && o.value != null && !PLACE.has(o.label.toLowerCase()) && !/^(all|any)\b/i.test(o.label));
   const txt = (e) => e.textContent.trim().replace(/\s+/g, ' ');
   const groups = {}; const paramNames = {};
+  const filterControls = new Set();
   const put = (name, opts, param) => {
     const k = label2key(name);
     if (SKIP.has(k) || !opts.length) return;
     const cur = groups[k] || (groups[k] = []);
-    for (const o of opts) if (!cur.some((x) => x.label === o.label && x.value === o.value)) cur.push(o);
-    paramNames[k.toLowerCase()] = paramNames[k.toLowerCase()] || param || k.toLowerCase();
+    for (const o of opts) {
+      const existing = cur.find((x) => x.label === o.label && x.value === o.value);
+      if (!existing) cur.push({ ...o });
+      else existing.url ||= o.url;
+    }
+    paramNames[k] ||= param || k.toLowerCase();
   };
   // A: selects
   const dropdowns = [];
   document.querySelectorAll('select').forEach((s, i) => {
-    const name = s.name || s.id || `select_${i}`;
+    const caption = s.labels?.[0]?.textContent || s.getAttribute('aria-label') ||
+      s.parentElement?.querySelector('label')?.textContent || s.options[0]?.textContent || '';
+    const heading = /\b(type|status|rating|score|season|language|sort|genres?|country)\b/i.exec(caption)?.[0] || '';
+    const labels = new Set([...s.options].map((o) => txt(o).toLowerCase()));
+    const inferred = [
+      ['type', ['tv', 'movie', 'ova']], ['status', ['airing', 'completed', 'upcoming']],
+      ['rating', ['g - all ages', 'pg - children']], ['score', ['1', '5', '10']],
+      ['season', ['winter', 'spring', 'summer', 'fall']], ['language', ['english', 'japanese']],
+      ['sort', ['recently added', 'recently updated']]
+    ].find(([, required]) => required.every((label) => labels.has(label)))?.[0];
+    const name = s.name || heading.toLowerCase() || inferred || s.id || `select_${i}`;
     if (SKIP.has(name)) return;
-    const options = clean([...s.options].map((o) => ({ label: txt(o), value: o.value })));
+    const options = clean([...s.options].filter((o) => !o.disabled &&
+      !(heading && txt(o).toLowerCase() === heading.toLowerCase()))
+      .map((o) => ({ label: txt(o), value: o.value, url: null })));
     if (!options.length) return;
     dropdowns.push({ name, id: s.id || '', options });
-    put(name, options, name);
+    put(heading || name, options, s.name || heading.toLowerCase() || name);
+    if (s.form) filterControls.add(s.form);
   });
   // B: checkbox / radio
   const im = {};
@@ -466,25 +551,34 @@ function analyzeFilters() {
     const name = inp.name || `input_${i}`;
     if (SKIP.has(name)) return;
     const lbl = (inp.id && document.querySelector(`label[for="${CSS.escape(inp.id)}"]`)) || inp.closest('label') || inp.parentElement;
-    (im[name] ||= { name, type: inp.type, options: [] }).options.push({ label: txt(lbl || inp), value: inp.value });
+    (im[name] ||= { name, type: inp.type, options: [] }).options.push({ label: txt(lbl || inp), value: inp.value, url: null });
+    if (inp.form) filterControls.add(inp.form);
   });
   const inputGroups = Object.values(im).map((g) => ({ ...g, options: clean(g.options) })).filter((g) => g.options.length);
   inputGroups.forEach((g) => put(g.name, g.options, g.name.replace(/\[\]$/, '')));
   // C: on-page chips
   const cm = {};
-  document.querySelectorAll('[data-genre], [data-tag], [data-id], [data-value], .f-genre-item, .genre-list a, .filter-item, [role="option"]').forEach((el) => {
+  const chips = '[data-genre], [data-tag], [data-id], [data-value], .f-genre-item, [class*="genre"] :is(a, button), [id*="genre"] :is(a, button), .filter-item, [role="option"]';
+  document.querySelectorAll(chips + ', form :is(a, button)').forEach((el) => {
     if (el.closest('header, nav, footer, select') || el.tagName === 'OPTION') return;
-    if (el.matches('[data-id], [data-value]') &&
+    if (el.matches('input, label') || el.querySelector('input[type="checkbox"], input[type="radio"]')) return;
+    const inGenreSection = /^genres?$/i.test(taxonomySection(el));
+    if (!inGenreSection && !el.matches(chips)) return;
+    if (!inGenreSection && el.matches('[data-id], [data-value]') &&
         !el.closest('[class*="filter"], [class*="genre"], [role="listbox"], [class*="chip"]')) return;
-    const label = txt(el);
-    if (!label || label.length > 40) return;
+    const label = taxonomyLabel(el);
+    if (!isTaxonomyLabel(label)) return;
     const attr = ['data-value', 'data-genre', 'data-tag', 'data-id'].find((a) => el.hasAttribute(a));
-    const href = el.getAttribute('href') || '';
-    const value = (attr && el.getAttribute(attr)) || (href ? href.split('?')[0].split('/').filter(Boolean).pop() : '') || label;
-    const grp = el.closest('[class*="genre"], [class*="filter"], [role="listbox"], ul');
-    const isGenre = el.matches('.f-genre-item, [data-genre], .genre-list a') || /genre/i.test(grp?.className || '') || /genre/i.test(grp?.id || '');
+    const url = taxonomyUrl(el) || (el.querySelector('a[href]') && taxonomyUrl(el.querySelector('a[href]')));
+    const grp = el.closest('[class*="genre"], [id*="genre"], [class*="filter"], [role="listbox"], ul');
+    const isGenre = inGenreSection || el.matches('.f-genre-item, [data-genre]') || !!el.closest('[class*="genre"], [id*="genre"]') ||
+      /genre/i.test(url?.pathname || '');
     const name = isGenre ? 'Genres' : (attr === 'data-tag' ? 'Tags' : (grp?.id || [...(grp?.classList || [])][0] || 'Tags'));
-    (cm[name] ||= []).push({ label, value });
+    const value = (attr && el.getAttribute(attr)) || url?.searchParams.get('genres') || url?.searchParams.get('genre') ||
+      url?.pathname.split('/').filter(Boolean).pop() || label;
+    (cm[name] ||= []).push({ label, value, url: url?.href || null });
+    const form = el.closest('form');
+    if (form) filterControls.add(form);
   });
   const customDataFilters = Object.entries(cm).map(([name, options]) => ({ name, options: clean(options) })).filter((g) => g.options.length);
   customDataFilters.forEach((g) => put(g.name, g.options, g.name === 'Genres' ? 'genres' : g.name));
@@ -496,23 +590,31 @@ function analyzeFilters() {
   const isSearch = (i) => i.type === 'search' || /^(keyword|q|query|s|search)$/i.test(i.name);
   const sf = forms.find((f) => f.method === 'get' && f.inputs.some(isSearch));
   const qp = sf?.inputs.find(isSearch)?.name;
+  const filterForm = [...filterControls].sort((a, b) =>
+    b.querySelectorAll('select, input[type="checkbox"], input[type="radio"]').length -
+    a.querySelectorAll('select, input[type="checkbox"], input[type="radio"]').length)[0];
+  const filterFormAction = filterForm?.hasAttribute('action') ? filterForm.action :
+    (filterForm || (/\/filter\/?$/i.test(location.pathname) && Object.keys(groups).length) ? location.origin + location.pathname : null);
   const tags = [...new Set(Object.values(groups).flat().map((o) => o.label))];
   return {
     forms, dropdowns, inputGroups, customDataFilters, filterGroups: groups, filterParamKeys: [...new Set(Object.values(paramNames))],
     tagsAndCategories: tags, totalTagsFound: tags.length,
-    searchAction: sf?.action || null, queryParam: qp || null
+    searchAction: sf?.action || null, queryParam: qp || null, filterFormAction, filterParamMap: paramNames
   };
 }
 
 function discoverTaxonomyLinks() {
+  const stripHash = (u) => u.split('#')[0];
+  const current = stripHash(location.href);
   const rules = [
-    [/\/browse(\/|\?|$)/i, 10], [/\/categories(\/|\?|$)/i, 9], [/\/tags(\/|\?|$)/i, 9],
-    [/\/genres(\/|\?|$)/i, 8], [/\/drama-list(\/|\?|$)/i, 8], [/\/filter(\/|\?|$)/i, 6]
+    [/^\/filter\/?$/i, 11], [/^\/browse\/?$/i, 10],
+    [/^(?:\/browse)?\/(categories|tags|genres|brands|studios|countries|drama-list)\/?$/i, 9]
   ];
   const out = new Map();
   document.querySelectorAll('a[href]').forEach((a) => {
-    let u; try { u = new URL(a.getAttribute('href'), location.href); } catch { return; }
-    if (u.origin !== location.origin || u.href === location.href) return;
+    let u; try { u = new URL(stripHash(a.href), location.href); } catch { return; }
+    if (u.origin !== location.origin || u.href === current) return;
+    if (/^\/browse\/?$/i.test(u.pathname) && u.searchParams.get('sort') === 'popularity') return;
     let s = 0;
     for (const [re, sc] of rules) if (re.test(u.pathname)) s = Math.max(s, sc);
     if (s && (!out.has(u.href) || out.get(u.href) < s)) out.set(u.href, s);
@@ -520,40 +622,53 @@ function discoverTaxonomyLinks() {
   return [...out.entries()].sort((a, b) => b[1] - a[1]).map(([href]) => href);
 }
 
-function extractTaxonomyFromPage() {
-  const txt = (e) => e.textContent.trim().replace(/\s+/g, ' ');
+function extractTaxonomyFromPage(watchOnly = false) {
   const COUNTRY_RE = /^(south korea|korea|china|japan|thailand|taiwan|hong kong|philippines|india|vietnam|indonesia|usa|uk|other asia)$/i;
   const CAT_RE = /^(anime|movies?|series|ova|3d|drama|tv|shows?|hentai|uncensored|censored)$/i;
-  const groups = { Country: [], Categories: [], Genres: [], Tags: [] };
-  const selectors = 'a[href*="/tag"], a[href*="/genre"], a[href*="/categor"], a[href*="/country"], a[href*="/drama-list"], [class*="tag"] a, [class*="genre"] a, [class*="categor"] a, [class*="country"] a, [class*="chip"], [role="tab"], [role="option"]';
-  document.querySelectorAll(selectors + ', nav a[href]').forEach((el) => {
-    if (el.closest('footer, aside')) return;
-    let label = txt(el).replace(/\s*\(\d+\)\s*$/, '').replace(/\s+\d+$/, '').trim();
-    if (!label || label.length > 35 || /^(all|any|more|view all|browse|drama list|categories|genres|tags|countries)$/i.test(label)) return;
-    if (!el.matches(selectors) && !COUNTRY_RE.test(label) && !CAT_RE.test(label)) return;
-    const href = el.getAttribute('href') || '';
-    const hint = href + ' ' + (el.closest('[class*="tag"], [class*="genre"], [class*="categor"], [class*="country"]')?.className || '');
-    const group = COUNTRY_RE.test(label) || /countr/i.test(hint) ? 'Country' :
-      CAT_RE.test(label) || /categor/i.test(hint) ? 'Categories' : /genre/i.test(hint) ? 'Genres' : 'Tags';
-    let url;
-    try { if (href) url = new URL(href, location.href); } catch { return; }
-    const value = el.getAttribute('data-value') || url?.searchParams.get(group.toLowerCase()) ||
-      url?.searchParams.values().next().value || url?.pathname.split('/').filter(Boolean).pop() ||
+  const groups = {};
+  const groupFor = (text) => {
+    if (/countr/i.test(text)) return 'Country';
+    if (/brand/i.test(text)) return 'Brands';
+    if (/studio/i.test(text)) return 'Studios';
+    if (/genre/i.test(text)) return 'Genres';
+    if (/tag/i.test(text)) return 'Tags';
+    if (/categor/i.test(text)) return 'Categories';
+    return null;
+  };
+  const sectionGroup = (el) => {
+    const title = taxonomySection(el);
+    return /^(categories\s*(?:&|and)\s*tags|categories|genres|tags|brands|studios|country|countries)$/i.test(title) ? groupFor(title) : null;
+  };
+  const classes = '[class*="tag"], [class*="genre"], [class*="categor"], [class*="country"], [class*="brand"], [class*="studio"]';
+  document.querySelectorAll(watchOnly ? 'a[href]' : 'a[href], [class*="chip"], [role="tab"], [role="option"]').forEach((el) => {
+    if (el.closest(watchOnly ? 'header, nav, footer' : 'footer, aside')) return;
+    const label = taxonomyLabel(el).replace(/\s*\(\d+\)$/, '').trim();
+    if (!isTaxonomyLabel(label)) return;
+    const url = taxonomyUrl(el);
+    const route = url?.hash.startsWith('#/') ? url.hash.slice(1).split('?')[0] : url?.pathname;
+    const slug = /\/(tags?|genres?|category|categories|country|countries|brands?|studios?)\/([^/]+)/i.exec(route || '');
+    const classGroup = groupFor(el.closest(classes)?.getAttribute('class') || '');
+    const linkedGroup = slug && groupFor(slug[1]);
+    const param = url && [...url.searchParams.keys()].find((key) => /^(genres?|tags?|category|country|brand|studio)(?:\[\])?$/i.test(key));
+    let group = linkedGroup || (param && groupFor(param)) || classGroup;
+    if (watchOnly) {
+      if (!url || !['Genres', 'Tags', 'Categories'].includes(group)) return;
+      group = 'Tags';
+    } else {
+      group ||= el.closest('header, nav') ? null : sectionGroup(el);
+      if (COUNTRY_RE.test(label) && (group || el.closest('nav'))) group = 'Country';
+      if (!group && CAT_RE.test(label) && (el.closest('nav') || /\/drama-list/i.test(route || ''))) group = 'Categories';
+      if (!group || (el.matches('a[href]') && !url)) return;
+    }
+    const value = el.getAttribute('data-value') || (param && url.searchParams.get(param)) ||
+      slug?.[2] || route?.split('/').filter(Boolean).pop() ||
       label.toLowerCase().replace(/\s+/g, '-');
-    if (!groups[group].some((item) => item.label.toLowerCase() === label.toLowerCase())) groups[group].push({ label, value });
+    const options = (groups[group] ||= []);
+    if (!options.some((item) => item.label === label && item.url === (url?.href || null))) {
+      options.push({ label, value, url: url?.href || null });
+    }
   });
-  return groups;
-}
-
-function extractVideoTags() {
-  const out = []; const seen = new Set();
-  document.querySelectorAll('a[href*="/genre/"], a[href*="/tag/"], a[href*="/category/"], [class*="genre"] a, [class*="tag"] a').forEach((a) => {
-    if (a.closest('header, nav, footer')) return;
-    const label = a.textContent.trim().replace(/\s+/g, ' ');
-    const value = (a.getAttribute('href') || '').split('?')[0].split('/').filter(Boolean).pop() || label;
-    if (label && label.length <= 35 && !seen.has(label.toLowerCase())) { seen.add(label.toLowerCase()); out.push({ label, value }); }
-  });
-  return out;
+  return watchOnly ? groups.Tags || [] : groups;
 }
 
 function pageState(episodeSelectors) {
@@ -568,10 +683,10 @@ function pageState(episodeSelectors) {
 }
 
 const episodeSelectors = [
-  'div.ss-list > a.ssl-item', '.ss-list a.ep-item', 'a[data-number]', 'button[data-ep]',
+  '.ss-list a.ssl-item', '.ep-item', 'a[data-number]', 'button[data-ep]',
   '[class*="episode"] a[href*="?ep="]', '[class*="episode"] a[href*="/episode"]',
   '[class*="episode-list"] a[href]', '[class*="episode-list"] button', '[class*="episodes"] a[href]',
-  '[class*="episodes"] button'
+  '[class*="episodes"] button', 'a[href*="?ep="], a[href*="&ep="]', 'a[href*="/episode"]'
 ];
 
 function analyzeWatch(cands) {
@@ -605,7 +720,7 @@ function analyzeWatch(cands) {
       samples
     });
   }
-  const BADF = /nappyonsetstiffness|doubleclick|googlesyndication|acscdn|popads/i;
+  const BADF = /imasdk\.googleapis\.com|trialhd\.com|nappyonsetstiffness|doubleclick|googlesyndication|acscdn|popads/i;
   const iframes = [...document.querySelectorAll('iframe')]
     .map((f) => ({ id: f.id || '', src: abs(f.getAttribute('src') || f.getAttribute('data-src')) }))
     .filter((f) => /^https?:\/\//i.test(f.src) && !BADF.test(f.src));
@@ -667,22 +782,30 @@ async function fetchVariants(context, url, h) {
   }
 }
 
-async function discoverCatalogUrl(page, baseUrl) {
+async function discoverCatalogUrl(page) {
   const links = await page.evaluate(discoverCatalogLinks).catch(() => []);
-  if (!links.length) return baseUrl;
+  if (!links.length) return stripHash(page.url());
   console.log(`  catalog candidates: ${links.slice(0, 3).map((l) => `${l.href} (${l.score})`).join(', ')}`);
   return links[0].href;
 }
 
-async function probeLiveSearch(context, pageUrl) {
-  let tab;
+function discoverSearchLink() {
+  for (const link of document.links) {
+    const url = new URL(link.href, location.href);
+    if (url.origin !== location.origin || !/^\/search\/?$/i.test(url.pathname)) continue;
+    const param = [...url.searchParams.keys()].find((key) => /^(keyword|q|query|s|search)$/i.test(key)) || 'keyword';
+    url.hash = '';
+    url.searchParams.set(param, '{query}');
+    return url.href.replace('%7Bquery%7D', '{query}');
+  }
+  return null;
+}
+
+async function probeLiveSearch(page, pageUrl) {
   try {
-    tab = await context.newPage();
-    tab.on('popup', (pop) => pop.close().catch(() => {}));
-    await tab.goto(pageUrl, { waitUntil: 'domcontentloaded', timeout: 20000 });
-    await tab.waitForLoadState('networkidle', { timeout: 6000 }).catch(() => {});
-    await clearAdOverlays(tab);
-    const inputSel = await tab.evaluate(() => {
+    if (stripHash(page.url()) !== stripHash(pageUrl)) await navigate(page, pageUrl);
+    await clearAdOverlays(page);
+    const inputSel = await page.evaluate(() => {
       const candidates = ['input[type="search"], input[placeholder*="search" i], input[name*="search" i], input[aria-label*="search" i]', 'header input[type="text"], nav input[type="text"], input[role="searchbox"]'];
       const vis = candidates.flatMap((selector) => [...document.querySelectorAll(selector)])
         .find((i) => !i.disabled && !i.readOnly && i.offsetWidth > 0 && i.offsetHeight > 0 &&
@@ -692,21 +815,19 @@ async function probeLiveSearch(context, pageUrl) {
       return 'input[data-ani-search-probe="1"]';
     }).catch(() => null);
     if (!inputSel) return null;
-    const before = tab.url();
-    const loc = tab.locator(inputSel).first();
-    await loc.click({ timeout: 3000 });
+    const before = stripHash(page.url());
+    const loc = page.locator(inputSel).first();
     await loc.fill('naruto', { timeout: 3000 });
     await loc.press('Enter', { timeout: 3000 });
-    await tab.waitForURL((u) => u.href !== before && /naruto/i.test(u.href), { timeout: 5000 }).catch(() => {});
-    const after = tab.url();
+    await page.waitForURL((u) => stripHash(u.href) !== before && /naruto/i.test(stripHash(u.href)),
+      { timeout: 3000, waitUntil: 'domcontentloaded' }).catch(() => {});
+    const after = stripHash(page.url());
     if (after !== before && /naruto/i.test(after)) {
       return after.replace(/naruto/gi, '{query}');
     }
     return null;
   } catch {
     return null;
-  } finally {
-    if (tab) await tab.close().catch(() => {});
   }
 }
 
@@ -738,9 +859,21 @@ async function extractDomVideos(page, streams, fallbackReferer) {
 
 const streamPath = /\.(m3u8|mpd|mp4)(?:[?#]|$)|\/(?:manifest|playlist)(?:[/?#.]|$)|\/master\.txt(?:[?#]|$)/i;
 const mediaType = /mpegurl|dash\+xml|video\/mp4/i;
+const episodeListApi = /\/episodes?\/list(?:[/?#]|$)/i;
+const iconApiHost = /(?:^|\.)(?:iconify\.design|simplesvg\.com|unisvg\.com)$/i;
+
+function countInitialEpisodes({ source, selectors }) {
+  const doc = new DOMParser().parseFromString(source, 'text/html');
+  for (const selector of selectors) {
+    const count = [...doc.querySelectorAll(selector)].filter((el) => !el.closest('header, nav, footer, aside')).length;
+    if (count) return count;
+  }
+  return 0;
+}
 
 async function waitForPlayer(page, streams) {
-  const deadline = Date.now() + 8000;
+  const started = Date.now();
+  const deadline = started + 5000;
   const clicked = new Map();
   const playSelectors = ['.jw-icon-display', '.plyr__control--overlaid', 'button[class*="play"]', '.play-btn', 'video'];
   const serverSelector = '.servers-sub .server-item:visible, [data-server-id]:visible, [class*="server"] button:visible';
@@ -760,7 +893,7 @@ async function waitForPlayer(page, streams) {
         if (played) { clicked.set(frame, url); break; }
       }
     }
-    if (!streams.size && !selectedServer && deadline - Date.now() < 6000 && Date.now() < deadline) {
+    if (!streams.size && !selectedServer && Date.now() >= started + 2000 && Date.now() < deadline) {
       const server = page.locator(serverSelector).first();
       if (await server.isVisible().catch(() => false)) {
         selectedServer = await server.click({ timeout: Math.max(1, Math.min(300, deadline - Date.now())) })
@@ -773,7 +906,7 @@ async function waitForPlayer(page, streams) {
 
 function captureTraffic(page) {
   const streams = new Map(); const apis = []; const pending = new Set();
-  const capture = { streams, apis, pending, watch: false };
+  const capture = { streams, apis, pending, watch: false, watchDocument: null, watchFetch: false, episodeApi: false };
   const SPA_RE = /\/ajax\/|\/api\/|\/v\d+\//i;
   const recordStream = (req, mime = '') => {
     const url = req.url();
@@ -782,11 +915,12 @@ function captureTraffic(page) {
     try { frameUrl = req.frame().url(); } catch { /* frame may have detached */ }
     const previous = streams.get(url);
     if (!/^https?:\/\//i.test(frameUrl)) frameUrl = previous?.frameUrl || page.url();
-    streams.set(url, { url, mime: mime || previous?.mime || '', headers: { ...previous?.headers, ...req.headers() }, frameUrl });
+    streams.set(url, { url, mime: mime || previous?.mime || '', headers: { ...previous?.headers, ...req.headers() }, frameUrl,
+      cookieHeader: req.headerValue('cookie').catch(() => null) });
   };
-  page.on('request', (req) => {
+  const onRequest = (req) => {
     if (capture.watch && streamPath.test(req.url())) recordStream(req);
-  });
+  };
   const readResponse = async (res) => {
       try {
         const req = res.request(); const u = res.url();
@@ -794,9 +928,20 @@ function captureTraffic(page) {
         if (capture.watch && (streamPath.test(u) || mediaType.test(mime))) {
           if (res.ok()) recordStream(req, mime);
         }
-        if (isAd(u) || !['fetch', 'xhr'].includes(req.resourceType())) return;
-        if (!mime.includes('json') && !SPA_RE.test(u)) return;
-        const body = await res.json();
+        if (isAd(u) || iconApiHost.test(new URL(u).hostname)) return;
+        const resourceType = req.resourceType();
+        if (capture.watch && resourceType === 'document' && res.ok() && req.frame() === page.mainFrame()) {
+          capture.watchDocument = res;
+        }
+        if (!['fetch', 'xhr'].includes(resourceType)) return;
+        const isEpisodeList = episodeListApi.test(new URL(u).pathname);
+        if (capture.watch && res.ok() && req.frame() === page.mainFrame()) {
+          capture.watchFetch = true;
+          capture.episodeApi ||= isEpisodeList;
+        }
+        if (!mime.includes('json') && !SPA_RE.test(u) && !isEpisodeList) return;
+        const body = await res.json().catch(async () => isEpisodeList ? (await res.text()).slice(0, 600) : undefined);
+        if (body === undefined) return;
         if (apis.length >= 60 || apis.some((a) => a.url === u && a.method === req.method())) return;
         apis.push({
           method: req.method(), url: u, requestBody: req.postData() || null,
@@ -805,23 +950,28 @@ function captureTraffic(page) {
         });
       } catch { /* ignore */ }
   };
-  page.on('response', (res) => {
+  const onResponse = (res) => {
     const work = readResponse(res);
     pending.add(work);
     void work.finally(() => pending.delete(work));
-  });
+  };
+  page.on('request', onRequest);
+  page.on('response', onResponse);
+  capture.stop = () => {
+    page.off('request', onRequest);
+    page.off('response', onResponse);
+  };
   return capture;
 }
 
-async function startCapture(page) {
-  const capture = captureTraffic(page);
-  if (!interactive) return capture;
-  capture.watch = true;
+async function installInteractiveCapture(session) {
+  const { page } = session;
   await page.exposeBinding('recordExtractorCard', ({ frame }, catalog) => {
-    if (frame === page.mainFrame() && !capture.catalog) capture.catalog = catalog;
+    if (frame === page.mainFrame() && session.capture && !session.capture.catalog) session.capture.catalog = catalog;
   });
   await page.addInitScript({ content: `
     if (window === window.top) {
+      ${taxonomyHelpers}
       ${[analyzeGrid, detectLazyImgAttr, analyzeFilters, extractTaxonomyFromPage].map(String).join('\n')}
       let learnedCard = false;
       document.addEventListener('click', (event) => {
@@ -834,13 +984,13 @@ async function startCapture(page) {
       }, { capture: true });
     }
   ` });
-  return capture;
 }
 
-async function extractSite(browser, site) {
+async function extractSite(session, site) {
   const siteDir = path.resolve('sites', site.id);
-  const opened = await openWithMirrorFallback(browser, site, startCapture);
-  const { context, page, baseUrl, capture } = opened;
+  const { context, page } = session;
+  const opened = await openWithMirrorFallback(session, site);
+  const { baseUrl, capture } = opened;
   const { streams, apis, pending } = capture;
   try {
     fs.mkdirSync(siteDir, { recursive: true });
@@ -850,21 +1000,25 @@ async function extractSite(browser, site) {
     if (interactive) {
       console.log('INTERACTIVE MODE: Browse to a show/video and press Play in the Firefox window (waiting up to 35s)...');
       const inspectLanding = Promise.all([
-        page.evaluate(analyzeGrid, 'src'), page.evaluate(analyzeFilters), page.evaluate(extractTaxonomyFromPage)
+        page.evaluate(analyzeGrid, 'src'), inspectTaxonomy(page, analyzeFilters), inspectTaxonomy(page, extractTaxonomyFromPage)
       ]).then(([grid, filters, taxonomy]) => ({ pageUrl: landingUrl, grid, filters, taxonomy })).catch(() => null);
-      await sleep(35000);
+      await page.waitForTimeout(35000);
       catalog = capture.catalog || await inspectLanding;
+    } else {
+      await waitForCatalog(page);
     }
     const landingTaxLinks = interactive ? [] : await page.evaluate(discoverTaxonomyLinks).catch(() => []);
+    const landingSearchLink = interactive ? null : await page.evaluate(discoverSearchLink).catch(() => null);
     if (!interactive && !site.searchPath) {
-      await page.waitForLoadState('load', { timeout: 8000 }).catch(() => {});
-      const target = await discoverCatalogUrl(page, baseUrl);
-      if (target !== page.url()) {
+      const target = await discoverCatalogUrl(page);
+      if (stripHash(target) !== stripHash(page.url())) {
         try {
           spaDetected = await navigate(page, target, true);
           await waitForCatalog(page);
+        } catch (e) {
+          checkBrowserOpen(session, e);
+          console.log(`  catalog nav failed: ${String(e.message).split('\n')[0]}`);
         }
-        catch (e) { console.log(`  catalog nav failed: ${String(e.message).split('\n')[0]}`); }
       }
     }
     const emptyGrid = { detectedGrids: [], pagination: null };
@@ -874,7 +1028,8 @@ async function extractSite(browser, site) {
       const lazyAttr = await page.evaluate(detectLazyImgAttr).catch(() => 'src');
       grid = await page.evaluate(analyzeGrid, lazyAttr).catch(() => emptyGrid);
     }
-    if (!interactive && (grid.detectedGrids?.[0]?.samples.length || 0) < 4 && page.url() !== landingUrl) {
+    const onMainBrowse = /^\/browse\/?$/i.test(new URL(page.url()).pathname);
+    if (!interactive && !onMainBrowse && (grid.detectedGrids?.[0]?.samples.length || 0) < 4 && stripHash(page.url()) !== stripHash(landingUrl)) {
       console.log('  no grid on catalog page, falling back to baseUrl');
       spaDetected = await navigate(page, landingUrl, true).catch(() => opened.requiresJsRender);
       await waitForCatalog(page);
@@ -882,15 +1037,18 @@ async function extractSite(browser, site) {
       const lazyAttr2 = await page.evaluate(detectLazyImgAttr).catch(() => 'src');
       grid = await page.evaluate(analyzeGrid, lazyAttr2).catch(() => grid);
     }
-    const pageUrl = interactive ? catalog?.pageUrl || landingUrl : page.url();
+    checkBrowserOpen(session);
+    const pageUrl = stripHash(interactive ? catalog?.pageUrl || landingUrl : page.url());
     const requiresJsRender = spaDetected;
     writeJson(path.join(siteDir, '1_search_dom.json'), { pageUrl, requiresJsRender, iframes: [], detectedGrids: grid.detectedGrids || [], pagination: grid.pagination ?? null });
 
     // 2 filters (Stage 1: current page)
-    const f = interactive ? catalog?.filters : await page.evaluate(analyzeFilters).catch(() => null);
+    const f = interactive ? catalog?.filters : await inspectTaxonomy(page, analyzeFilters).catch(() => null);
     const origin = new URL(pageUrl).origin;
     const fg = { ...(f?.filterGroups || {}) };
     const pKeys = new Set(Array.isArray(f?.filterParamKeys) ? f.filterParamKeys : []);
+    const filterParamMap = { ...f?.filterParamMap };
+    let filterFormAction = f?.filterFormAction || null;
     const formPattern = (filter) => {
       if (!filter?.searchAction || !filter.queryParam) return null;
       const url = new URL(filter.searchAction);
@@ -898,42 +1056,51 @@ async function extractSite(browser, site) {
       return url.href.replace('%7Bquery%7D', '{query}');
     };
     let searchUrlPattern = formPattern(f);
+    if (!interactive && !searchUrlPattern) {
+      searchUrlPattern = await page.evaluate(discoverSearchLink).catch(() => null) || landingSearchLink;
+    }
     const mergeGroup = (name, opts, param) => {
       if (!opts?.length) return;
       const cur = fg[name] || (fg[name] = []);
-      for (const o of opts) if (!cur.some((x) => x.label.toLowerCase() === o.label.toLowerCase())) cur.push(o);
+      for (const o of opts) {
+        const sameLabel = (x) => x.label.toLowerCase() === o.label.toLowerCase();
+        if (cur.some((x) => sameLabel(x) && (o.url ? x.url === o.url : x.value === o.value || x.url))) continue;
+        const unlinked = o.url && cur.find((x) => sameLabel(x) && x.value === o.value && !x.url);
+        if (unlinked) unlinked.url = o.url;
+        else cur.push(o);
+      }
       pKeys.add(param || name.toLowerCase());
     };
 
     const mergeTaxonomy = (groups) => {
       for (const [name, options] of Object.entries(groups)) mergeGroup(name, options);
     };
-    mergeTaxonomy(interactive ? catalog?.taxonomy || {} : await page.evaluate(extractTaxonomyFromPage).catch(() => ({})));
-    const taxLinks = interactive ? [] : await page.evaluate(discoverTaxonomyLinks).catch(() => []);
-    for (const tUrl of [...new Set([...taxLinks, ...landingTaxLinks])].filter((url) => url !== pageUrl).slice(0, 2)) {
-        let tab;
+    mergeTaxonomy(interactive ? catalog?.taxonomy || {} : await inspectTaxonomy(page, extractTaxonomyFromPage).catch(() => ({})));
+    if (!interactive && Object.values(fg).flat().length < 8) {
+      const taxLinks = await page.evaluate(discoverTaxonomyLinks).catch(() => []);
+      const current = new URL(pageUrl);
+      const tUrl = [...taxLinks, ...landingTaxLinks].map(stripHash).find((url) => {
+        const candidate = new URL(url);
+        return candidate.pathname !== current.pathname || candidate.search !== current.search;
+      });
+      if (tUrl) {
         try {
-          tab = await context.newPage();
-          tab.on('popup', (pop) => pop.close().catch(() => {}));
-          await navigate(tab, tUrl);
-          await tab.waitForLoadState('networkidle', { timeout: 6000 }).catch(() => {});
-          await clearAdOverlays(tab);
-          const f2 = await tab.evaluate(analyzeFilters).catch(() => null);
-          searchUrlPattern ||= formPattern(f2);
+          await navigate(page, tUrl);
+          await waitForCatalog(page);
+          await lazyScroll(page);
+          const f2 = await inspectTaxonomy(page, analyzeFilters).catch(() => null);
+          searchUrlPattern ||= formPattern(f2) || await page.evaluate(discoverSearchLink).catch(() => null);
+          filterFormAction ||= f2?.filterFormAction;
+          for (const [name, param] of Object.entries(f2?.filterParamMap || {})) filterParamMap[name] ||= param;
           mergeTaxonomy(f2?.filterGroups || {});
           for (const key of f2?.filterParamKeys || []) pKeys.add(key);
-          mergeTaxonomy(await tab.evaluate(extractTaxonomyFromPage).catch(() => ({})));
-        } catch { /* ignore */ } finally {
-          if (tab) await tab.close().catch(() => {});
+          mergeTaxonomy(await inspectTaxonomy(page, extractTaxonomyFromPage).catch(() => ({})));
+        } catch (e) {
+          checkBrowserOpen(session, e);
         }
+      }
     }
-
-    // Live Search Input Probe if no <form> search action found
-    if (!interactive && !searchUrlPattern) {
-      searchUrlPattern = await probeLiveSearch(context, pageUrl);
-      if (!searchUrlPattern && landingUrl !== pageUrl) searchUrlPattern = await probeLiveSearch(context, landingUrl);
-    }
-    searchUrlPattern ||= `${origin}/search?keyword={query}`;
+    checkBrowserOpen(session);
 
     // 3 + 4 watch
     let watchUrl = site.sampleWatchUrl || '';
@@ -945,14 +1112,14 @@ async function extractSite(browser, site) {
       await extractDomVideos(page, streams, page.url());
       watch = await page.evaluate(analyzeWatch, episodeSelectors).catch(() => watch);
       controls = await page.evaluate(analyzeControls).catch(() => controls);
-      watchUrl = page.url() !== pageUrl || streams.size || watch.iframes.length || watch.detectedGrids.length ? page.url() : '';
-      if (watchUrl) mergeGroup('Tags', await page.evaluate(extractVideoTags).catch(() => []), 'tags');
+      watchUrl = stripHash(page.url()) !== pageUrl || streams.size || watch.iframes.length || watch.detectedGrids.length ? page.url() : '';
+      if (watchUrl) mergeGroup('Tags', await inspectTaxonomy(page, extractTaxonomyFromPage, true).catch(() => []), 'tags');
     } else if (watchUrl) {
       try {
         capture.watch = true;
         await navigate(page, watchUrl);
         await page.waitForLoadState('networkidle', { timeout: 2000 }).catch(() => {});
-        mergeGroup('Tags', await page.evaluate(extractVideoTags).catch(() => []), 'tags');
+        mergeGroup('Tags', await inspectTaxonomy(page, extractTaxonomyFromPage, true).catch(() => []), 'tags');
         const st = await page.evaluate(pageState, episodeSelectors).catch(() => ({}));
         if (!st.hasEps && !st.hasPlayer && !streams.size) {
           if (st.cta) {
@@ -971,18 +1138,32 @@ async function extractSite(browser, site) {
         watchUrl = page.url();
         watch = await page.evaluate(analyzeWatch, episodeSelectors).catch(() => watch);
         controls = await page.evaluate(analyzeControls).catch(() => controls);
-        mergeGroup('Tags', await page.evaluate(extractVideoTags).catch(() => []), 'tags');
+        mergeGroup('Tags', await inspectTaxonomy(page, extractTaxonomyFromPage, true).catch(() => []), 'tags');
       } catch (e) {
+        checkBrowserOpen(session, e);
         console.log(`  watch step failed: ${String(e.message).split('\n')[0]}`);
       }
     }
     const episodesCount = watch.detectedGrids?.[0]?.itemCount || 0;
-    const singleVideoMode = episodesCount === 0;
-    writeJson(path.join(siteDir, '3_watch_dom.json'), { pageUrl: watchUrl, singleVideoMode, iframes: watch.iframes, detectedGrids: watch.detectedGrids, pagination: null });
+    await Promise.race([Promise.allSettled([...pending]), sleep(1000)]);
+    const staticEpisodes = episodesCount && capture.watchFetch && capture.watchDocument ?
+      await Promise.race([
+        capture.watchDocument.text().then((source) =>
+          page.evaluate(countInitialEpisodes, { source, selectors: episodeSelectors })).catch(() => null),
+        sleep(1000).then(() => null)
+      ]) : null;
+    const requiresJsEpisodes = !!watchUrl && (capture.episodeApi ||
+      apis.some((api) => episodeListApi.test(new URL(api.url).pathname)) ||
+      (staticEpisodes !== null && episodesCount > staticEpisodes));
+    const singleVideoMode = episodesCount === 0 && !requiresJsEpisodes;
+    checkBrowserOpen(session);
+    writeJson(path.join(siteDir, '3_watch_dom.json'), { pageUrl: watchUrl, singleVideoMode, requiresJsEpisodes,
+      iframes: watch.iframes.filter((iframe) => !isAd(iframe.src)), detectedGrids: watch.detectedGrids, pagination: null });
 
     const cookies = await context.cookies([watchUrl || pageUrl, ...streams.keys()]).catch(() => []);
     const outStreams = [];
     for (const s of [...streams.values()]) {
+      checkBrowserOpen(session);
       const frameUrl = /^https?:\/\//i.test(s.frameUrl) ? s.frameUrl : watchUrl || pageUrl;
       const h = {
         ...s.headers,
@@ -990,6 +1171,9 @@ async function extractSite(browser, site) {
         origin: s.headers.origin || new URL(frameUrl).origin,
         'user-agent': s.headers['user-agent'] || UA
       };
+      const streamCookies = await s.cookieHeader ?? (await context.cookies(s.url).catch(() => []))
+        .map((c) => `${c.name}=${c.value}`).join('; ');
+      if (streamCookies) h.cookie = streamCookies;
       const isDash = /\.mpd(?:[?#]|$)/i.test(s.url) || /dash\+xml/i.test(s.mime);
       const isMp4 = /\.mp4(?:[?#]|$)/i.test(s.url) || /video\/mp4/i.test(s.mime);
       const info = isDash ? { deliveryType: 'DASH', variants: [] } : isMp4 ? { deliveryType: 'MP4', variants: [] } :
@@ -998,8 +1182,10 @@ async function extractSite(browser, site) {
           variants: []
         };
       const type = info.deliveryType === 'DASH' ? 'mpd' : info.deliveryType === 'MP4' ? 'mp4' : 'm3u8';
-      outStreams.push({ url: s.url, type, deliveryType: info.deliveryType, variants: info.variants, frameUrl, headers: { Referer: h.referer, Origin: h.origin, 'User-Agent': h['user-agent'] } });
+      outStreams.push({ url: s.url, type, deliveryType: info.deliveryType, variants: info.variants, frameUrl,
+        headers: { Referer: h.referer, Origin: h.origin, 'User-Agent': h['user-agent'], Cookie: streamCookies } });
     }
+    checkBrowserOpen(session);
     const m = outStreams[0];
     const authNames = ['authorization', 'x-auth-token', 'x-api-key']
       .filter((k) => outStreams.some((s) => streams.get(s.url)?.headers[k]))
@@ -1031,20 +1217,31 @@ async function extractSite(browser, site) {
       }
     });
 
+    capture.stop();
+    if (!interactive && !searchUrlPattern) {
+      searchUrlPattern = await probeLiveSearch(page, pageUrl);
+      checkBrowserOpen(session);
+      if (!searchUrlPattern && stripHash(landingUrl) !== pageUrl) searchUrlPattern = await probeLiveSearch(page, landingUrl);
+    }
+    checkBrowserOpen(session);
+    searchUrlPattern ||= `${origin}/search?keyword={query}`;
+
     // Stage 3: merge per-video card tags & finalize 2_filters.json
     const cardTags = (grid.cardTags || [])
-      .filter((t) => t && t.length <= 30 && !/^\d+$/.test(t))
-      .map((t) => ({ label: t, value: t.toLowerCase().replace(/\s+/g, '-') }));
+      .filter((t) => t && t.length <= 30 && isTaxonomyLabel(t))
+      .map((t) => ({ label: t, value: t.toLowerCase().replace(/\s+/g, '-'), url: null }));
     if (cardTags.length) mergeGroup('Tags', cardTags, 'tags');
     const allTagLabels = [...new Set(Object.values(fg).flat().map((o) => o.label))];
     writeJson(path.join(siteDir, '2_filters.json'), {
       siteOrigin: origin, searchUrlPattern,
-      filterParamKeys: [...pKeys], forms: f?.forms || [], dropdowns: f?.dropdowns || [],
+      filterParamKeys: [...pKeys], filterFormAction: filterFormAction || null, filterParamMap,
+      forms: f?.forms || [], dropdowns: f?.dropdowns || [],
       inputGroups: f?.inputGroups || [], customDataFilters: f?.customDataFilters || [],
       totalTagsFound: allTagLabels.length, tagsAndCategories: allTagLabels, filterGroups: fg
     });
 
     await Promise.race([Promise.allSettled([...pending]), sleep(1000)]);
+    checkBrowserOpen(session);
     writeJson(path.join(siteDir, '5_spa_apis.json'), { capturedApis: apis });
 
     const cardsCount = grid.detectedGrids?.[0]?.samples?.length || 0;
@@ -1082,64 +1279,58 @@ async function extractSite(browser, site) {
       cardsCount, filterGroupsCount, episodesCount, streamsCount, apisCount,
       error: status === 'BROKEN' ? `insufficient cards (<${minCards})` : null
     };
+  } catch (e) {
+    checkBrowserOpen(session, e);
+    throw e;
   } finally {
-    await context.close().catch(() => {});
+    capture.stop();
+    session.capture = null;
   }
-}
-
-async function launchFirefox(trrMode) {
-  const prefs = trrMode === 3
-    ? {
-        'network.trr.mode': 3,
-        'network.trr.uri': 'https://cloudflare-dns.com/dns-query',
-        'network.trr.bootstrapAddress': '1.1.1.1',
-        'dom.disable_open_during_load': true
-      }
-    : {
-        'network.trr.mode': 0,
-        'dom.disable_open_during_load': true
-      };
-  return firefox.launch({ headless: false, firefoxUserPrefs: prefs });
 }
 
 AD_HOST_SET = await loadAdBlockSet();
-const browser = await launchFirefox(3);
-let sysBrowser = null;
-const results = [];
-for (const site of selectedTargets) {
-  console.log(`\n=== Extracting ${site.name} ===`);
-  try {
-    let res;
-    try {
-      res = await extractSite(browser, site);
-    } catch (e) {
-      if (e.allUnknownHost) {
-        console.log(`  all mirrors hit NS_ERROR_UNKNOWN_HOST on DoH; retrying ${site.name} with system DNS (trr.mode=0)`);
-        if (!sysBrowser) sysBrowser = await launchFirefox(0);
-        res = await extractSite(sysBrowser, site);
-      } else {
-        throw e;
-      }
-    }
-    results.push(res);
-    console.log(`  [${res.status}] sites/${site.id}/ (cards=${res.cardsCount}, eps=${res.episodesCount}, streams=${res.streamsCount})`);
-  } catch (e) {
-    const err = String(e.message || e).split('\n')[0];
-    console.log(`  [BROKEN] ${site.name}: ${err} - continuing`);
-    const idx = repo.sites.findIndex((s) => s.id === site.id);
-    if (idx >= 0) {
-      repo.sites.splice(idx, 1);
-      repo.updatedAt = new Date().toISOString().slice(0, 10);
-      writeJson(repoPath, repo);
-    }
-    results.push({
-      id: site.id, name: site.name, status: 'BROKEN', resolvedUrl: null,
-      cardsCount: 0, filterGroupsCount: 0, episodesCount: 0, streamsCount: 0, apisCount: 0, error: err
-    });
+const browser = await firefox.launch({
+  headless: false,
+  firefoxUserPrefs: {
+    // TRR-first mode lets Firefox fall back to system DNS in the same window.
+    'network.trr.mode': 2,
+    'network.trr.uri': 'https://cloudflare-dns.com/dns-query',
+    'network.trr.bootstrapAddress': '1.1.1.1',
+    'dom.disable_open_during_load': true
   }
+});
+const results = [];
+try {
+  const session = await createSession(browser);
+  for (const site of selectedTargets) {
+    console.log(`\n=== Extracting ${site.name} ===`);
+    try {
+      const res = await extractSite(session, site);
+      results.push(res);
+      console.log(`  [${res.status}] sites/${site.id}/ (cards=${res.cardsCount}, eps=${res.episodesCount}, streams=${res.streamsCount})`);
+    } catch (e) {
+      if (e.userClosed) throw e;
+      checkBrowserOpen(session, e);
+      const err = String(e.message || e).split('\n')[0];
+      console.log(`  [BROKEN] ${site.name}: ${err} - continuing`);
+      const idx = repo.sites.findIndex((s) => s.id === site.id);
+      if (idx >= 0) {
+        repo.sites.splice(idx, 1);
+        repo.updatedAt = new Date().toISOString().slice(0, 10);
+        writeJson(repoPath, repo);
+      }
+      results.push({
+        id: site.id, name: site.name, status: 'BROKEN', resolvedUrl: null,
+        cardsCount: 0, filterGroupsCount: 0, episodesCount: 0, streamsCount: 0, apisCount: 0, error: err
+      });
+    }
+  }
+} catch (e) {
+  if (!e.userClosed && !CLOSED_TARGET.test(String(e.message || e))) throw e;
+  console.log('  Firefox window closed. Stopping extraction.');
+} finally {
+  await browser.close().catch(() => {});
 }
-await browser.close().catch(() => {});
-if (sysBrowser) await sysBrowser.close().catch(() => {});
 
 const report = {
   generatedAt: new Date().toISOString(),

@@ -1,9 +1,9 @@
 {
-  "pageUrl": "https://asiaflix.in/drama/our-first-love-2/episode-1",
+  "pageUrl": "https://asiaflix.in/drama/our-first-love-2",
   "origin": "https://asiaflix.in",
-  "referer": "https://asiaflix.in/drama/our-first-love-2/episode-1",
+  "referer": "https://asiaflix.in/drama/our-first-love-2",
   "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:134.0) Gecko/20100101 Firefox/134.0",
-  "cookies": "pp_main_aa2c29ea038da5ac45cec573c8c472ad=1; cf_clearance=CmB_81FRUuUymClQ5ve4kqVAtEuSl2nBD5kl0eg-joYj5dYoOaWpHX5QGfX9szuV8_JZ43idOc64s9hMKTW-MsdDtrXB85-SOJgGUnbt67xhuMafrxvjJO62eNLqCrpc-Adk9p_d1EYCJOzmmTYaXyM6MSJNrMFvTIctE18yAS0w3fCTLeQl_KxHsToP0F_RWDkd_qRNSHBrRxJm5YY8cc2TfLTOJWrY5uluRRn6UGcQNpUJYMW8b-I34hui-gx3L0Rii06GFgSXEvOh7ciyUYYglNuhSiRil4L4ye5Kz9zwq48Bf_KadKT4QlAZU5YDhdvciNLW61ULL-UDlZ86qw-05dEQtvZpqyqIuCdK4Fwu_OsAMxMikF8-mdzT2N4; _popprepop=1; vrk4n8fqhwc3jzy7pbsmgt6dx5lha2u9=01a25641-0534-7a69-9953-37f5e042b4ee_2; dom3ic8zudi28v8lr6fgphwffqoz0j6c=01a25641-0534-7a69-9953-37f5e042b4ee",
+  "cookies": "pp_main_aa2c29ea038da5ac45cec573c8c472ad=1; cf_clearance=CiDpLcmtdrh8LsFGUVRiNAHNsqHQGERtzFByG8QW3-BacVFQq0j6z81ndQzYpF4Rlh7aDvoyXDB5hXXGyj3OWev7_7O_X_EtZ3-eEnzkea3u9aK9H1A4J_kxtkvQZgM8BukN5hoOv7I257iwzjubAzocvg2z9LT-PzIUsA5r-TDH2DdSstPC9YkzO07ajCw8cnBdHEd82JTowfOpnlIuixG0FcXKffsOP_Tklj0EvBTwNUXPdtQlSLVEiLHCxZ4VacBOiaTpBSvyPWInmy-YrN45kXym9kAfyW12a4NOyEMcIqKXQLnsL30X44NzdSLmw1HDgOw1CQXp-1bcQz7C7sMa8euTkjbfLGy6CXYdO4jrUT2YIPr5RXkffEUnfoo; vrk4n8fqhwc3jzy7pbsmgt6dx5lha2u9=01a25664-aba0-742d-9ef9-ddc43e1b85e0_2; dom3ic8zudi28v8lr6fgphwffqoz0j6c=01a25664-aba0-742d-9ef9-ddc43e1b85e0",
   "streams": [],
   "playerControls": {
     "audioOptions": [],
@@ -16,7 +16,6 @@
     "cookieNames": [
       "pp_main_aa2c29ea038da5ac45cec573c8c472ad",
       "cf_clearance",
-      "_popprepop",
       "vrk4n8fqhwc3jzy7pbsmgt6dx5lha2u9",
       "dom3ic8zudi28v8lr6fgphwffqoz0j6c"
     ],

@@ -1,23 +1,10 @@
 {
-  "pageUrl": "https://reanime.cz/watch/one-piece-xamk74?ep=1&lang=sub&server=HD-2",
-  "origin": "https://flixcloud.cc",
-  "referer": "https://flixcloud.cc/",
+  "pageUrl": "https://reanime.cz/watch/attack-on-titan-p9y2p9?ep=1&lang=sub&server=HD-2",
+  "origin": "https://reanime.cz",
+  "referer": "https://reanime.cz/watch/attack-on-titan-p9y2p9?ep=1&lang=sub&server=HD-2",
   "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:134.0) Gecko/20100101 Firefox/134.0",
   "cookies": "APP_LOCALE=en",
-  "streams": [
-    {
-      "url": "https://fetch8.flixcloud.cc/_v8/2poR4VrIo8cd0xRDxxCs4PPk6MOfUQfp4CkxAdeWiLD9OMSjwtglPvcQ/master.m3u8",
-      "type": "m3u8",
-      "deliveryType": "HLS_SINGLE",
-      "variants": [],
-      "frameUrl": "https://flixcloud.cc/e/t1l0mvvm0a03?v=2&autoPlay=true&skI=false&skO=false&project_r_ts=1796743341429",
-      "headers": {
-        "Referer": "https://flixcloud.cc/",
-        "Origin": "https://flixcloud.cc",
-        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:134.0) Gecko/20100101 Firefox/134.0"
-      }
-    }
-  ],
+  "streams": [],
   "playerControls": {
     "audioOptions": [],
     "servers": [],
@@ -29,9 +16,9 @@
     "cookieNames": [
       "APP_LOCALE"
     ],
-    "requiresReferer": true,
-    "referer": "https://flixcloud.cc/",
-    "origin": "https://flixcloud.cc",
+    "requiresReferer": false,
+    "referer": "",
+    "origin": "",
     "requiresAuthHeader": false,
     "authHeaders": [],
     "hasExpiringUrlTokens": false,

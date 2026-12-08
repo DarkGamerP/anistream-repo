@@ -1,60 +1,22 @@
 {
-  "pageUrl": "https://hanime.tv/videos/hentai/shounen-ga-otona-ni-natta-natsu-4",
-  "origin": "https://cdn.banhq.com",
-  "referer": "https://cdn.banhq.com/html/9/6/96541c7ebec99a0531c5f8f891d4a22f.html",
+  "pageUrl": "",
+  "origin": "https://hanime.tv",
+  "referer": "",
   "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:134.0) Gecko/20100101 Firefox/134.0",
   "cookies": "",
-  "streams": [
-    {
-      "url": "https://cdn.banhq.com/mp4/d/a/da6ede2b9a0355caa6a85178decb60f9.mp4",
-      "type": "mp4",
-      "deliveryType": "MP4",
-      "variants": [],
-      "frameUrl": "https://cdn.banhq.com/html/9/6/96541c7ebec99a0531c5f8f891d4a22f.html",
-      "headers": {
-        "Referer": "https://cdn.banhq.com/html/9/6/96541c7ebec99a0531c5f8f891d4a22f.html",
-        "Origin": "https://cdn.banhq.com",
-        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:134.0) Gecko/20100101 Firefox/134.0"
-      }
-    },
-    {
-      "url": "https://hanime.tv/hls/3616/Aw1mj3lp0r6wr3xjz8bz2bb3A1Zhcx0g732s54qvwvklmpdbxhgtA99n818nAkx6ht7cdd35zc48wmr031gckbvnjllhp1ygjndbqggbk5y5bzw802sdhgtrrcmkrk032y",
-      "type": "m3u8",
-      "deliveryType": "HLS_SINGLE",
-      "variants": [],
-      "frameUrl": "https://hanime.tv/videos/hentai/shounen-ga-otona-ni-natta-natsu-4",
-      "headers": {
-        "Referer": "https://hanime.tv/videos/hentai/shounen-ga-otona-ni-natta-natsu-4",
-        "Origin": "https://hanime.tv",
-        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:134.0) Gecko/20100101 Firefox/134.0"
-      }
-    }
-  ],
+  "streams": [],
   "playerControls": {
     "audioOptions": [],
     "servers": [],
-    "qualities": [
-      {
-        "label": "720p"
-      },
-      {
-        "label": "1080p"
-      },
-      {
-        "label": "480p"
-      },
-      {
-        "label": "360p"
-      }
-    ]
+    "qualities": []
   },
   "streamRequirements": {
-    "supportsMultipleStreams": true,
+    "supportsMultipleStreams": false,
     "requiresCookies": false,
     "cookieNames": [],
-    "requiresReferer": true,
-    "referer": "https://cdn.banhq.com/html/9/6/96541c7ebec99a0531c5f8f891d4a22f.html",
-    "origin": "https://cdn.banhq.com",
+    "requiresReferer": false,
+    "referer": "",
+    "origin": "",
     "requiresAuthHeader": false,
     "authHeaders": [],
     "hasExpiringUrlTokens": false,

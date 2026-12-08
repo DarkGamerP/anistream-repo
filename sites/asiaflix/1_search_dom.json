@@ -1,17 +1,17 @@
 {
   "pageUrl": "https://asiaflix.in/shows?country=South%20Korea",
-  "requiresJsRender": true,
+  "requiresJsRender": false,
   "iframes": [],
   "detectedGrids": [
     {
-      "containerSelector": "div > app-show-item",
-      "itemCount": 30,
+      "containerSelector": "app-show-item",
+      "itemCount": 60,
       "strategy": 6,
       "jsoupSelectors": {
-        "linkSelector": "a[href]",
+        "linkSelector": "a[href*='/drama/']",
         "titleSelector": "a[title], img[alt]",
         "image": {
-          "selector": "img.object-cover, img",
+          "selector": "img",
           "attribute": "src",
           "sampleUrl": "https://asianctv.in/wp-content/uploads/2026/12/900014192.jpg"
         },

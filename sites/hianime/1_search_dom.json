@@ -1,115 +1,160 @@
 {
-  "pageUrl": "https://hianimes.se/filter?type=Movie",
-  "requiresJsRender": true,
+  "pageUrl": "https://hianime.fm/browse",
+  "requiresJsRender": false,
   "iframes": [],
   "detectedGrids": [
     {
-      "containerSelector": "ul > div",
-      "itemCount": 20,
-      "strategy": 6,
+      "containerSelector": "div.flw-item",
+      "itemCount": 30,
+      "strategy": 2,
       "jsoupSelectors": {
-        "linkSelector": "a.inset-0[href]",
-        "titleSelector": "h3",
+        "linkSelector": "h3.film-name a, .film-name a, a.film-poster-ahref, h3 a, a[class*=\"poster\"]",
+        "titleSelector": "h3.film-name a, .film-name a, .dynamic-name, .film-name, h3 a, h3, [class*='name']",
         "image": {
-          "selector": "[style*=\"background-image\"]",
-          "attribute": "style",
-          "sampleUrl": "https://animehot.cc/storage/media/2026/12/6b14135be6d7327064b27b18-poster.jpg"
+          "selector": "img.film-poster-img, img",
+          "attribute": "src",
+          "sampleUrl": "https://cdn.anipixcdn.co/thumbnail/7f6ffaa6bb0b408017b62254211691b5.jpg"
         },
-        "visibleTagsSelector": null
+        "visibleTagsSelector": ".tick-sub, .tick-dub, .tick-eps, .tick-item, .fdi-item"
       },
       "samples": [
         {
-          "title": "ゴブリンスレイヤー -GOBLIN'S CROW...",
-          "href": "https://hianimes.se/watch/episode-1-episode-1-780g9t",
-          "thumbnail": "https://animehot.cc/storage/media/2026/12/6b14135be6d7327064b27b18-poster.jpg",
-          "visibleTags": []
+          "title": "Attack on Titan",
+          "href": "https://hianime.fm/attack-on-titan-240",
+          "thumbnail": "https://cdn.anipixcdn.co/thumbnail/7f6ffaa6bb0b408017b62254211691b5.jpg",
+          "visibleTags": [
+            "TV",
+            "24m"
+          ]
         },
         {
-          "title": "東京ゴッドファーザーズ",
-          "href": "https://hianimes.se/watch/episode-1-episode-1-bia79u",
-          "thumbnail": "https://animehot.cc/storage/media/2026/12/6b141021a176302a6b60dff3-poster.jpg",
-          "visibleTags": []
+          "title": "Death Note",
+          "href": "https://hianime.fm/death-note-1064",
+          "thumbnail": "https://cdn.anipixcdn.co/thumbnail/072b030ba126b2f4b2374f342be9ed44.jpg",
+          "visibleTags": [
+            "TV",
+            "23m"
+          ]
         },
         {
-          "title": "SLAM DUNK 吠えろバスケットマン魂! 花...",
-          "href": "https://hianimes.se/watch/episode-1-episode-1-5sdte2",
-          "thumbnail": "https://animehot.cc/storage/media/2026/11/6b080a95a79c62b971ef7a55-poster.png",
-          "visibleTags": []
+          "title": "Fullmetal Alchemist: Brotherhood",
+          "href": "https://hianime.fm/fullmetal-alchemist-brotherhood-1140",
+          "thumbnail": "https://cdn.anipixcdn.co/thumbnail/c4ca4238a0b923820dcc509a6f75849b.jpeg",
+          "visibleTags": [
+            "TV",
+            "24m"
+          ]
         },
         {
-          "title": "SLAM DUNK 全国制覇だ! 桜木花道",
-          "href": "https://hianimes.se/watch/episode-1-episode-1-h056u5",
-          "thumbnail": "https://animehot.cc/storage/media/2026/11/6b080a764e1a627ba051a7bb-poster.png",
-          "visibleTags": []
+          "title": "One Punch Man",
+          "href": "https://hianime.fm/one-punch-man-1386",
+          "thumbnail": "https://cdn.anipixcdn.co/thumbnail/03afdbd66e7929b125f8597834fa83a4.jpg",
+          "visibleTags": [
+            "TV",
+            "24m"
+          ]
         },
         {
-          "title": "SLAM DUNK (Movie)",
-          "href": "https://hianimes.se/watch/slam-dunk-movie-episode-1-ep-1-ipfj0r-q8rcj",
-          "thumbnail": "https://animehot.cc/storage/media/2026/11/6b080a1162278b422dca710f-poster.png",
-          "visibleTags": []
+          "title": "Demon Slayer: Kimetsu no Yaiba",
+          "href": "https://hianime.fm/demon-slayer-kimetsu-no-yaiba-843",
+          "thumbnail": "https://cdn.anipixcdn.co/thumbnail/67c6a1e7ce56d3d6fa748ab6d9af3fd7.jpg",
+          "visibleTags": [
+            "TV",
+            "23m"
+          ]
         },
         {
-          "title": "THE FIRST SLAM DUNK",
-          "href": "https://hianimes.se/watch/the-first-slam-dunk-episode-1-ep-1-5257yq-4f45l",
-          "thumbnail": "https://animehot.cc/storage/media/2026/11/6b0809e862278b422dca6e05-poster.jpg",
-          "visibleTags": []
+          "title": "My Hero Academia",
+          "href": "https://hianime.fm/my-hero-academia-1395",
+          "thumbnail": "https://cdn.anipixcdn.co/thumbnail/5737c6ec2e0716f3d8a7a5c4e0de0d9a.jpg",
+          "visibleTags": [
+            "TV",
+            "24m"
+          ]
         },
         {
-          "title": "花咲くいろは HOME SWEET HOME",
-          "href": "https://hianimes.se/watch/hanasaku-iroha-the-movie-home-sweet-home-episode-1-ep-1-po93d4-8lq33",
-          "thumbnail": "https://animehot.cc/storage/media/2026/11/6afc507833988c0d81630ed0-poster.png",
-          "visibleTags": []
+          "title": "Sword Art Online",
+          "href": "https://hianime.fm/sword-art-online-874",
+          "thumbnail": "https://cdn.anipixcdn.co/thumbnail/95f8d9901ca8878e291552f001f67692.jpg",
+          "visibleTags": [
+            "TV",
+            "23m"
+          ]
         },
         {
-          "title": "借りぐらしのアリエッティ",
-          "href": "https://hianimes.se/watch/the-secret-world-of-arrietty-episode-1-ep-1-yduwdb-0enou",
-          "thumbnail": "https://animehot.cc/storage/media/2026/11/6af73bdb62278b422dd0f660-poster.jpg",
-          "visibleTags": []
+          "title": "Hunter x Hunter",
+          "href": "https://hianime.fm/hunter-x-hunter-1-1393",
+          "thumbnail": "https://cdn.anipixcdn.co/thumbnail/c81e728d9d4c2f636f067f89cc14862c.jpg",
+          "visibleTags": [
+            "TV",
+            "23m"
+          ]
         },
         {
-          "title": "龙之谷：精灵王座",
-          "href": "https://hianimes.se/watch/long-zhi-gu-jingling-wangzuo-episode-1-ep-1-gtd5ip-dfyoe",
-          "thumbnail": "https://animehot.cc/storage/media/2026/11/6aeccd5e62278b422d27cf90-poster.jpg",
-          "visibleTags": []
+          "title": "Naruto",
+          "href": "https://hianime.fm/naruto-1335",
+          "thumbnail": "https://cdn.anipixcdn.co/thumbnail/71a3cb155f8dc89bf3d0365288219936.jpg",
+          "visibleTags": [
+            "TV",
+            "23m"
+          ]
         },
         {
-          "title": "攻殻機動隊ARISE -GHOST IN THE...",
-          "href": "https://hianimes.se/watch/ghost-in-the-shell-arise-border3-ghost-tears-episode-1-ep-1-975vnw-frx3k",
-          "thumbnail": "https://animehot.cc/storage/media/2026/11/6aeccd1ba79c62b9714f3f2f-poster.png",
-          "visibleTags": []
+          "title": "Jujutsu Kaisen (TV)",
+          "href": "https://hianime.fm/jujutsu-kaisen-237",
+          "thumbnail": "https://cdn.anipixcdn.co/thumbnail/c399862d3b9d6b76c8436e924a68c45b.jpg",
+          "visibleTags": [
+            "TV",
+            "23m"
+          ]
         },
         {
-          "title": "ポケットモンスター ダイヤモンド＆パール ディア...",
-          "href": "https://hianimes.se/watch/pokemon-the-rise-of-darkrai-episode-1-ep-1-ufgufi-7zvfr",
-          "thumbnail": "https://animehot.cc/storage/media/2026/11/6aecc24c33988c0d816972af-poster.jpg",
-          "visibleTags": []
+          "title": "Tokyo Ghoul",
+          "href": "https://hianime.fm/tokyo-ghoul-890",
+          "thumbnail": "https://cdn.anipixcdn.co/thumbnail/2dace78f80bc92e6d7493423d729448e.jpg",
+          "visibleTags": [
+            "TV",
+            "24m"
+          ]
         },
         {
-          "title": "新神榜：哪吒重生",
-          "href": "https://hianimes.se/watch/new-gods-nezha-reborn-episode-1-ily8zv",
-          "thumbnail": "https://animehot.cc/storage/media/2026/11/6aec92ef4e1a627ba0abf8eb-poster.png",
-          "visibleTags": []
+          "title": "Your Name",
+          "href": "https://hianime.fm/your-name-765",
+          "thumbnail": "https://cdn.anipixcdn.co/thumbnail/d3d9446802a44259755d38e6d163e820.jpg",
+          "visibleTags": [
+            "MOVIE",
+            "106m"
+          ]
         },
         {
-          "title": "ルパン三世 風魔一族の陰謀",
-          "href": "https://hianimes.se/watch/lupin-the-3rd-the-fuma-conspiracy-episode-1-ep-1-ajyrw6-voj9h",
-          "thumbnail": "https://animehot.cc/storage/media/2026/11/6aeb8b004e1a627ba09dd29e-poster.png",
-          "visibleTags": []
+          "title": "Attack on Titan Season 2",
+          "href": "https://hianime.fm/attack-on-titan-season-2-865",
+          "thumbnail": "https://cdn.anipixcdn.co/thumbnail/7ef605fc8dba5425d6965fbd4c8fbe1f.jpg",
+          "visibleTags": [
+            "TV",
+            "24m"
+          ]
         },
         {
-          "title": "ポケットモンスターアドバンスジェネレーション ミ...",
-          "href": "https://hianimes.se/watch/pokemon-lucario-and-the-mystery-of-mew-episode-1-ep-1-duh5mk-io7k5",
-          "thumbnail": "https://animehot.cc/storage/media/2026/11/6aeb866b4e1a627ba09d871d-poster.png",
-          "visibleTags": []
+          "title": "Steins;Gate",
+          "href": "https://hianime.fm/steinsgate-872",
+          "thumbnail": "https://cdn.anipixcdn.co/thumbnail/eccbc87e4b5ce2fe28308fd9f2a7baf3.jpg",
+          "visibleTags": [
+            "TV",
+            "24m"
+          ]
         },
         {
-          "title": "映画ドラえもん のび太の宇宙小戦争 2021",
-          "href": "https://hianimes.se/watch/doraemon-nobita-no-little-star-wars-2021-episode-1-ep-1-umn62y-fu7hz",
-          "thumbnail": "https://animehot.cc/storage/media/2026/11/6ae9eb6d4e1a627ba083cb58-poster.jpg",
-          "visibleTags": []
+          "title": "Naruto: Shippuden",
+          "href": "https://hianime.fm/naruto-shippuden-600",
+          "thumbnail": "https://cdn.anipixcdn.co/thumbnail/82cec96096d4281b7c95cd7e74623496.jpg",
+          "visibleTags": [
+            "TV",
+            "23m"
+          ]
         }
       ]
     }
   ],
-  "pagination": null
+  "pagination": "https://hianime.fm/browse?page=2"
 }

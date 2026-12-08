@@ -1,9 +1,9 @@
 {
-  "pageUrl": "https://hianimes.se/watch/episode-1-episode-1-780g9t",
-  "origin": "https://hianimes.se",
-  "referer": "https://hianimes.se/watch/episode-1-episode-1-780g9t",
+  "pageUrl": "https://hianime.fm/attack-on-titan-240",
+  "origin": "https://hianime.fm",
+  "referer": "https://hianime.fm/attack-on-titan-240",
   "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:134.0) Gecko/20100101 Firefox/134.0",
-  "cookies": "",
+  "cookies": "XSRF-TOKEN=eyJpdiI6IkZCdkxQV1dEL3BPSEt0cXgraUg4akE9PSIsInZhbHVlIjoiQmpmYjF6eFBESENHL0w1ZjJzTTcrSVE5MzhNM2RJbFlCbVhYODZHNWNwdytJMWh3dTQwMDJUN3JRZkR0QTZzNmNzQUFDS1cwRUF6dTJHS2lIbUIzcWNVemt6YzhLTTVOQUFiRC9xUzVWaU5HS1RCQmR2eHVHNThqQjBkNHgxbXQiLCJtYWMiOiJjYWFlMzJiYjhlNGRiYzFkZjdiNmI2ZjAyMzBlMTBlMTE3ODc2Mzg0YTM5Y2Y5NWIyNmQ3MzkwMmUxZDkwYzZjIiwidGFnIjoiIn0%3D; hianime-session=eyJpdiI6IkF6NElEMGl1ZURQdU9jeVJWSThyc1E9PSIsInZhbHVlIjoiZ2JpUFd3Z0k5NXFMbHpzTHhRMENkNDFlWnF6Z0FsdFVKT3NQbUFlakQ5K3lvbldmQjFjeGFzZkp0OXFlUkE1MXJWS25IanV4dFRVc2lOOVdJNUZvOXpVTGRiZ0pST25iSkxHdTRialRmWHlieUUvVCttcVNBRUhYVk1aSkxzeDUiLCJtYWMiOiIwN2RmZjczNWI0YzA0NjAyYjVlZGRlNTkxMzRhMGQzZTY4YjNhZmRjNDg3MzQ0NTIwZjJlZTQwODg1NjhmODQxIiwidGFnIjoiIn0%3D",
   "streams": [],
   "playerControls": {
     "audioOptions": [],
@@ -12,8 +12,11 @@
   },
   "streamRequirements": {
     "supportsMultipleStreams": false,
-    "requiresCookies": false,
-    "cookieNames": [],
+    "requiresCookies": true,
+    "cookieNames": [
+      "XSRF-TOKEN",
+      "hianime-session"
+    ],
     "requiresReferer": false,
     "referer": "",
     "origin": "",
