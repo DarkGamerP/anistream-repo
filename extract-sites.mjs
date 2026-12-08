@@ -83,7 +83,15 @@ function discoverCatalogLinks() {
   return [...best.entries()].map(([href, score]) => ({ href, score })).sort((a, b) => b.score - a.score).slice(0, 8);
 }
 
-function analyzeGrid() {
+function detectLazyImgAttr() {
+  const imgs = [...document.querySelectorAll('img')].filter((i) => !i.closest('header, nav, footer'));
+  const n = (a) => imgs.filter((i) => i.hasAttribute(a)).length;
+  if (n('data-src') >= 3) return 'data-src';
+  if (n('data-lazy-src') >= 3) return 'data-lazy-src';
+  return 'src';
+}
+
+function analyzeGrid(lazyAttr) {
   const BAD_PATH = /\/(w2g|watch2gether|random|news|community|discord|contact|login|register|signup|dmca|terms|privacy|donate|android-app|ios-app|faq|about)(\/|$|\?)/i;
   const BAD_HOST = /(discord\.|myanimelist\.|anilist\.co|(^|\.)mal\.)/i;
   const BAD_TEXT = /^(w2g|watch2gether|random|news|community|discord|mal|anilist|contact|login|register|signup|dmca|terms|privacy|donate|android app|ios app|faq|about)$/i;
@@ -160,7 +168,7 @@ function analyzeGrid() {
   else {
     const ic = firstImg ? [...firstImg.classList].find(okClass) : null;
     imageSel = ic ? `img.${ic}, img` : 'img';
-    attribute = firstImg?.getAttribute('data-src') ? 'data-src' : (firstImg?.getAttribute('data-lazy-src') ? 'data-lazy-src' : 'src');
+    attribute = lazyAttr && lazyAttr !== 'src' ? lazyAttr : 'src';
   }
   const imgUrl = (it) => {
     const im = it.querySelector('img');
@@ -275,7 +283,7 @@ function analyzeFilters() {
   const qp = sf?.inputs.find((i) => /^(keyword|q|query|s|search)$/i.test(i.name))?.name;
   const tags = [...new Set(Object.values(groups).flat().map((o) => o.label))];
   return {
-    forms, dropdowns, inputGroups, customDataFilters, filterGroups: groups, filterParamKeys: paramNames,
+    forms, dropdowns, inputGroups, customDataFilters, filterGroups: groups, filterParamKeys: [...new Set(Object.values(paramNames))],
     tagsAndCategories: tags, totalTagsFound: tags.length,
     searchAction: sf ? sf.action.split('?')[0] : null, queryParam: qp || null
   };
@@ -286,7 +294,7 @@ function pageState() {
   const hasPlayer = !!document.querySelector('iframe#iframe-embed, #player iframe, video');
   const cta = document.querySelector('a[href*="/watch/"], a.btn-play, a[href*="ep="]') ||
     [...document.querySelectorAll('a[href]')].find((a) => /^\s*watch( now)?\s*$/i.test(a.textContent));
-  return { isWatch: location.pathname.includes('/watch/'), hasEps, hasPlayer, cta: cta ? new URL(cta.getAttribute('href'), location.href).href : null };
+  return { isWatch: /\/watch\//i.test(location.pathname) || /[?&]ep=\d+/i.test(location.search), hasEps, hasPlayer, cta: cta ? new URL(cta.getAttribute('href'), location.href).href : null };
 }
 
 function analyzeWatch() {
@@ -423,13 +431,15 @@ async function extractSite(browser, site) {
         catch (e) { console.log(`  catalog nav failed: ${String(e.message).split('\n')[0]}`); }
       }
     }
+    const lazyAttr = await page.evaluate(detectLazyImgAttr).catch(() => 'src');
     await lazyScroll(page);
-    let grid = await page.evaluate(analyzeGrid).catch(() => ({ detectedGrids: [], pagination: null }));
+    let grid = await page.evaluate(analyzeGrid, lazyAttr).catch(() => ({ detectedGrids: [], pagination: null }));
     if (!grid.detectedGrids?.length && page.url().replace(/\/$/, '') !== baseUrl) {
       console.log('  no grid on catalog page, falling back to baseUrl');
       await page.goto(baseUrl, { waitUntil: 'domcontentloaded', timeout: 25000 }).catch(() => {});
+      const lazyAttr2 = await page.evaluate(detectLazyImgAttr).catch(() => 'src');
       await lazyScroll(page);
-      grid = await page.evaluate(analyzeGrid).catch(() => grid);
+      grid = await page.evaluate(analyzeGrid, lazyAttr2).catch(() => grid);
     }
     const pageUrl = page.url();
     writeJson(path.join(siteDir, '1_search_dom.json'), { pageUrl, iframes: [], detectedGrids: grid.detectedGrids || [], pagination: grid.pagination ?? null });
@@ -440,7 +450,7 @@ async function extractSite(browser, site) {
     writeJson(path.join(siteDir, '2_filters.json'), {
       siteOrigin: origin,
       searchUrlPattern: f?.searchAction && f.queryParam ? `${f.searchAction}?${f.queryParam}={query}` : `${origin}/search?keyword={query}`,
-      filterParamKeys: f?.filterParamKeys || {}, forms: f?.forms || [], dropdowns: f?.dropdowns || [],
+      filterParamKeys: Array.isArray(f?.filterParamKeys) ? f.filterParamKeys : [], forms: f?.forms || [], dropdowns: f?.dropdowns || [],
       inputGroups: f?.inputGroups || [], customDataFilters: f?.customDataFilters || [],
       totalTagsFound: f?.totalTagsFound || 0, tagsAndCategories: f?.tagsAndCategories || [],
       filterGroups: f?.filterGroups || {}
@@ -457,7 +467,7 @@ async function extractSite(browser, site) {
         await page.goto(watchUrl, { waitUntil: 'domcontentloaded', timeout: 25000 });
         await sleep(2500);
         const st = await page.evaluate(pageState).catch(() => ({}));
-        if (!st.hasEps && !st.hasPlayer && st.cta && st.cta !== page.url()) {
+        if (!st.isWatch && st.cta && st.cta !== page.url()) {
           console.log(`  two-hop -> ${st.cta}`);
           await page.goto(st.cta, { waitUntil: 'domcontentloaded', timeout: 25000 });
         }
@@ -537,7 +547,7 @@ async function extractSite(browser, site) {
     }
   };
   const idx = repo.sites.findIndex((s) => s.id === site.id);
-  if (idx >= 0) repo.sites[idx] = { ...repo.sites[idx], ...entry }; else repo.sites.push(entry);
+  if (idx >= 0) repo.sites[idx] = { ...repo.sites[idx], ...entry, version: (repo.sites[idx].version || 1) + 1 }; else repo.sites.push(entry);
   repo.updatedAt = new Date().toISOString().slice(0, 10);
   writeJson(repoPath, repo);
 }

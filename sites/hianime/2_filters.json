@@ -1,18 +1,18 @@
 {
   "siteOrigin": "https://hianime.fm",
   "searchUrlPattern": "https://hianime.fm/search?keyword={query}",
-  "filterParamKeys": {
-    "type": "type",
-    "status": "status",
-    "rating": "rating",
-    "score": "score",
-    "season": "season",
-    "language": "language",
-    "sy": "sy",
-    "ey": "ey",
-    "sort": "sort",
-    "genres": "genres"
-  },
+  "filterParamKeys": [
+    "type",
+    "status",
+    "rating",
+    "score",
+    "season",
+    "language",
+    "sy",
+    "ey",
+    "sort",
+    "genres"
+  ],
   "forms": [
     {
       "action": "https://hianime.fm/search",
