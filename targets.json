@@ -11,41 +11,12 @@
     ]
   },
   {
-    "id": "asiaflix",
-    "name": "AsiaFlix",
-    "baseUrl": "https://asiaflix.in",
-    "mirrors": [
-      "https://asiaflix.org",
-      "https://asiaflix.net"
-    ]
-  },
-  {
     "id": "reanime",
     "name": "ReAnime",
     "baseUrl": "https://reanime.to",
     "mirrors": [
       "https://reanime.cz",
       "https://reanime.wtf"
-    ]
-  },
-  {
-    "id": "kisskh",
-    "name": "KissKH",
-    "baseUrl": "https://kisskh.co",
-    "mirrors": [
-      "https://kisskh.ws",
-      "https://kisskh.cam",
-      "https://kisskh.buzz",
-      "https://kisskh.do",
-      "https://kisskh.la"
-    ]
-  },
-  {
-    "id": "1waves",
-    "name": "1Waves",
-    "baseUrl": "https://www.1waves.gd",
-    "mirrors": [
-      "https://1waves.gd"
     ]
   },
   {
@@ -57,14 +28,41 @@
     ]
   },
   {
+    "id": "hqporn",
+    "name": "hqporn",
+    "baseUrl": "https://hqporner.com",
+    "mirrors": [
+      "https://hqporner.com/"
+    ]
+  },
+  {
+    "id": "asiaflix",
+    "name": "AsiaFlix",
+    "baseUrl": "https://asiaflix.in",
+    "mirrors": [
+      "https://asiaflix.org",
+      "https://asiaflix.net"
+    ]
+  },
+  {
+    "id": "kisskh",
+    "name": "KissKH",
+    "baseUrl": "https://kisskh.co",
+    "mirrors": [
+      "https://kisskh.ws",
+      "https://kisskh.cam",
+      "https://kisskh.buzz",
+      "https://kisskh.do"
+    ]
+  },
+  {
     "id": "hydrahd",
     "name": "HydraHD",
     "baseUrl": "https://hydrahd.gd",
     "mirrors": [
       "https://hydrahd.org",
       "https://hydrahd.com",
-      "https://hydrahd.ws",
-      "https://hydrahd.io"
+      "https://hydrahd.ws"
     ]
   }
 ]

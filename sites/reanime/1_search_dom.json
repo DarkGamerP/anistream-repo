@@ -3,7 +3,7 @@
   "iframes": [],
   "detectedGrids": [
     {
-      "containerSelector": "div.c-1lw77zl",
+      "containerSelector": "div.c-1lw77zl > div",
       "itemCount": 36,
       "strategy": 5,
       "jsoupSelectors": {

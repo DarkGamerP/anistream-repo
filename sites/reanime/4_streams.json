@@ -3,14 +3,14 @@
   "origin": "https://flixcloud.cc",
   "referer": "https://flixcloud.cc/",
   "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:134.0) Gecko/20100101 Firefox/134.0",
-  "cookies": "ID=0804061518044ab6e9f2019d5eeed472; APP_LOCALE=en",
+  "cookies": "APP_LOCALE=en; cf_clearance=ComzqmRS9nHjFkkQJ1CsdwsO6DIL8RhipFvBdviRgexgFrDEfK2t5HrpNTgpKSJM_Wwu19uMP9hd7NZZtqDgQmpqQKjQrCGRf7tZK8w_QPmkHH4uPkfoCOSkRWc-4XDTVRKxO1DU1FW7wg8yhXPwAZ9zBHcHIpzl3bk7Ha2lNlL6v0ndN95Vuc1kAv4fYUyF_XXYymaZk5S1ZyYEszoRyuwRYLTtCxy9Rrs2Nddf_hjhuN5vJWWWcd3ZNebuQE790UvytCEt6BVk7cp4JjOhsLf7eNj95aZgOdsLKu5vop7BWGeDtR9T6CAM7DR0Ve-Ygng8rDTqR3kBzn9hBXXaVba1m4s8j0VIBh2xbcXQq3BoGgltwwNrMh3tcdPKiaw",
   "streams": [
     {
       "url": "https://fetch8.flixcloud.cc/_v8/2poR4VrIo8cd0xRDxxCs4PPk6MOfUQfp4CkxAdeWiLD9OMSjwtglPvcQ/master.m3u8",
       "type": "m3u8",
       "deliveryType": "HLS_SINGLE",
       "variants": [],
-      "frameUrl": "https://flixcloud.cc/e/t1l0mvvm0a03?v=2&autoPlay=true&skI=false&skO=false&project_r_ts=1796735609647",
+      "frameUrl": "https://flixcloud.cc/e/t1l0mvvm0a03?v=2&autoPlay=true&skI=false&skO=false&project_r_ts=1796737490755",
       "headers": {
         "Referer": "https://flixcloud.cc/",
         "Origin": "https://flixcloud.cc",
@@ -22,7 +22,7 @@
       "type": "m3u8",
       "deliveryType": "HLS_SINGLE",
       "variants": [],
-      "frameUrl": "https://flixcloud.cc/e/t1l0mvvm0a03?v=2&autoPlay=true&skI=false&skO=false&project_r_ts=1796735609647",
+      "frameUrl": "https://flixcloud.cc/e/t1l0mvvm0a03?v=2&autoPlay=true&skI=false&skO=false&project_r_ts=1796737490755",
       "headers": {
         "Referer": "https://flixcloud.cc/",
         "Origin": "https://flixcloud.cc",
@@ -34,7 +34,7 @@
       "type": "m3u8",
       "deliveryType": "HLS_SINGLE",
       "variants": [],
-      "frameUrl": "https://flixcloud.cc/e/t1l0mvvm0a03?v=2&autoPlay=true&skI=false&skO=false&project_r_ts=1796735609647",
+      "frameUrl": "https://flixcloud.cc/e/t1l0mvvm0a03?v=2&autoPlay=true&skI=false&skO=false&project_r_ts=1796737490755",
       "headers": {
         "Referer": "https://flixcloud.cc/",
         "Origin": "https://flixcloud.cc",
@@ -51,8 +51,8 @@
     "supportsMultipleStreams": true,
     "requiresCookies": true,
     "cookieNames": [
-      "ID",
-      "APP_LOCALE"
+      "APP_LOCALE",
+      "cf_clearance"
     ],
     "requiresReferer": true,
     "referer": "https://flixcloud.cc/",

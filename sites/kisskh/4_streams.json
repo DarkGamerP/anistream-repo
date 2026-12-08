@@ -3,7 +3,7 @@
   "origin": "https://kisskh.is",
   "referer": "",
   "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:134.0) Gecko/20100101 Firefox/134.0",
-  "cookies": "_gcl_au=1.1.1987002364.1796735636; g_state={\"i_l\":1,\"i_ll\":1796735663372,\"i_b\":\"nbdOmPErFLIemIQsyTSupE8v00WuejWw5gkd58rn3mw\",\"i_e\":{\"enable_itp_optimization\":24},\"i_et\":1796735663372}; _ga=GA1.1.155137214.1796735636; _ga_R3CRN9FY5Q=GS2.1.s1796735636$o1$g1$t1796735671$j25$l0$h0",
+  "cookies": "g_state={\"i_l\":1,\"i_ll\":1796737732793,\"i_b\":\"qb6NWQlVUoTLh/WC6+CcmfRK//q48+o29Aiak8sHT2o\",\"i_e\":{\"enable_itp_optimization\":24},\"i_et\":1796737732793}",
   "streams": [],
   "playerControls": {
     "audioOptions": [],
@@ -14,10 +14,7 @@
     "supportsMultipleStreams": false,
     "requiresCookies": true,
     "cookieNames": [
-      "_gcl_au",
-      "g_state",
-      "_ga",
-      "_ga_R3CRN9FY5Q"
+      "g_state"
     ],
     "requiresReferer": false,
     "referer": "",

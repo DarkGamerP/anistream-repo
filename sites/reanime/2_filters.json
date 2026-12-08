@@ -8,7 +8,8 @@
     "radio-origin",
     "radio-audio",
     "radio-rating",
-    "radio-sort"
+    "radio-sort",
+    "tags"
   ],
   "forms": [
     {
@@ -184,7 +185,7 @@
     }
   ],
   "customDataFilters": [],
-  "totalTagsFound": 29,
+  "totalTagsFound": 46,
   "tagsAndCategories": [
     "Winter",
     "Spring",
@@ -214,7 +215,24 @@
     "R+",
     "Rx",
     "Popularity",
-    "Score"
+    "Score",
+    "8.7 PG-13",
+    "1180 / 1162 / ?",
+    "7.8 PG-13",
+    "1 / 1 / 1",
+    "7.9 PG-13",
+    "8.0 PG-13",
+    "7.7 PG-13",
+    "9.0 PG-13",
+    "1 / 0 / 1",
+    "6.8 PG-13",
+    "0.0 PG-13",
+    "0 / 0 / 7",
+    "6.9 PG-13",
+    "147 / 0 / 147",
+    "6.7 PG-13",
+    "7.2 PG-13",
+    "7.6 PG-13"
   ],
   "filterGroups": {
     "Season": [
@@ -345,6 +363,76 @@
       {
         "label": "Score",
         "value": "on"
+      }
+    ],
+    "Tags": [
+      {
+        "label": "8.7 PG-13",
+        "value": "8.7-pg-13"
+      },
+      {
+        "label": "1180 / 1162 / ?",
+        "value": "1180-/-1162-/-?"
+      },
+      {
+        "label": "7.8 PG-13",
+        "value": "7.8-pg-13"
+      },
+      {
+        "label": "1 / 1 / 1",
+        "value": "1-/-1-/-1"
+      },
+      {
+        "label": "7.9 PG-13",
+        "value": "7.9-pg-13"
+      },
+      {
+        "label": "8.0 PG-13",
+        "value": "8.0-pg-13"
+      },
+      {
+        "label": "7.7 PG-13",
+        "value": "7.7-pg-13"
+      },
+      {
+        "label": "9.0 PG-13",
+        "value": "9.0-pg-13"
+      },
+      {
+        "label": "1 / 0 / 1",
+        "value": "1-/-0-/-1"
+      },
+      {
+        "label": "6.8 PG-13",
+        "value": "6.8-pg-13"
+      },
+      {
+        "label": "0.0 PG-13",
+        "value": "0.0-pg-13"
+      },
+      {
+        "label": "0 / 0 / 7",
+        "value": "0-/-0-/-7"
+      },
+      {
+        "label": "6.9 PG-13",
+        "value": "6.9-pg-13"
+      },
+      {
+        "label": "147 / 0 / 147",
+        "value": "147-/-0-/-147"
+      },
+      {
+        "label": "6.7 PG-13",
+        "value": "6.7-pg-13"
+      },
+      {
+        "label": "7.2 PG-13",
+        "value": "7.2-pg-13"
+      },
+      {
+        "label": "7.6 PG-13",
+        "value": "7.6-pg-13"
       }
     ]
   }

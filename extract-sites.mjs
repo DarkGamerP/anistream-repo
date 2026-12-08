@@ -193,10 +193,11 @@ function detectLazyImgAttr() {
 }
 
 function analyzeGrid(lazyAttr) {
-  const BAD_PATH = /\/(w2g|watch2gether|random|news|community|discord|contact|login|register|signup|dmca|terms|privacy|donate|android-app|ios-app|faq|about)(\/|$|\?)/i;
+  const BAD_PATH = /\/(sign[-_]?in|create[-_]?account|login|register|signup|w\.?2\.?g|watch2gether|random|news|community|trending|popular|home|search|browse|categories|tags|genres|images|gallery|apps|download[-_]?apk|premium|membership|live[-_]?tv|sports|tv[-_]?channels|discord|contact|dmca|terms|privacy|faq|about)(\/|$|\?)/i;
   const BAD_HOST = /(discord\.|myanimelist\.|anilist\.co|(^|\.)mal\.)/i;
-  const BAD_TEXT = /^(w2g|watch2gether|random|news|community|discord|mal|anilist|contact|login|register|signup|dmca|terms|privacy|donate|android app|ios app|faq|about)$/i;
-  const inChrome = (el) => !!el.closest('header, nav, footer');
+  const BAD_TEXT = /^(sign in|create account|login|register|signup|w\.?2\.?g|watch2gether|random|news|community|trending|popular|home|search|browse|categories|tags|genres|images|gallery|apps|download apk|premium|membership|livetv|live tv|sports|tv channels|discord|mal|anilist|contact|dmca|terms|privacy|faq|about)$/i;
+  const BAD_IMG = /(\/favicon|\/logo|\/icon|\/avatar)/i;
+  const inChrome = (el) => !!el.closest('header, nav, footer, aside, [role="navigation"], [role="banner"]');
   const abs = (u) => { try { return u ? new URL(u, location.href).href : ''; } catch { return u || ''; } };
   const goodLink = (a) => {
     if (!a || inChrome(a)) return false;
@@ -204,7 +205,7 @@ function analyzeGrid(lazyAttr) {
     if (!h || /^(#|javascript:|mailto:)/i.test(h)) return false;
     let u; try { u = new URL(h, location.href); } catch { return false; }
     if (BAD_PATH.test(u.pathname) || (u.origin !== location.origin && BAD_HOST.test(u.host))) return false;
-    return !BAD_TEXT.test(a.textContent.trim());
+    return !BAD_TEXT.test(a.textContent.trim().replace(/\s+/g, ' '));
   };
   const TW_UTIL = /^(flex|grid|block|inline|hidden|relative|absolute|fixed|sticky|group|peer|rounded|overflow|cursor|transition|duration|ease|shadow|border|bg|text|font|leading|tracking|space|gap|col|row|items|justify|self|place|z|opacity|scale|hover|focus|w|h|min|max|p|px|py|pt|pb|pl|pr|m|mx|my|mt|mb|ml|mr)(-.*)?$/;
   const okClass = (c) => /^[a-zA-Z][\w-]*$/.test(c) && !/[:\[\]\/]/.test(c) && c.length <= 28 && !/\d{3,}/.test(c) && !TW_UTIL.test(c) && !/^(active|show|hide|lazyload|lazyloaded|loaded|swiper-slide.*)$/.test(c);
@@ -246,7 +247,7 @@ function analyzeGrid(lazyAttr) {
       for (let d = 0; d < 6 && el; d++, el = el.parentElement) {
         if (!el.parentElement || inChrome(el) || el === document.body) break;
         if (!st.ok(el)) continue;
-        const key = sel(el);
+        const key = st.id === 5 ? el.tagName.toLowerCase() : sel(el);
         const pm = groups.get(el.parentElement) || new Map();
         const set = pm.get(key) || new Set();
         set.add(el); pm.set(key, set); groups.set(el.parentElement, pm);
@@ -254,7 +255,7 @@ function analyzeGrid(lazyAttr) {
     }
     for (const [parent, pm] of groups) {
       for (const [key, set] of pm) {
-        const items = [...set].filter((e) => sel(e) === key);
+        const items = [...set].filter((e) => (st.id === 5 ? e.tagName.toLowerCase() : sel(e)) === key);
         if (items.length < 4) continue;
         const score = items.length + (st.id === 2 ? 0.5 : 0) + (st.id === 5 ? -0.2 : 0) + (key.includes('flw-item') ? 1 : 0);
         if (!best || score > best.score) best = { score, items, key, parent, strat: st.id };
@@ -288,7 +289,8 @@ function analyzeGrid(lazyAttr) {
       u = (so?.getAttribute('srcset') || so?.getAttribute('data-srcset') || '').split(',')[0].trim().split(' ')[0] || u;
     }
     if (!u || u.startsWith('data:')) u = bgOf(it) || bgOf(it.querySelector('[style*="background-image"]') || it) || '';
-    return abs(u.startsWith('data:') ? '' : u);
+    if (!u || u.startsWith('data:') || BAD_IMG.test(u)) return '';
+    return abs(u);
   };
   const seen = new Set(); const samples = [];
   for (const it of items) {
@@ -299,10 +301,12 @@ function analyzeGrid(lazyAttr) {
     for (const c of linkC) { a = it.querySelector(c); if (a) break; }
     a = a || linkOf(it);
     const href = abs(a?.getAttribute('href') || (te && te.closest('a')?.getAttribute('href')));
+    const thumbnail = imgUrl(it);
     const visibleTags = tagC.length ? [...it.querySelectorAll(tagC.join(', '))].map((n) => n.textContent.trim().replace(/\s+/g, ' ')).filter(Boolean) : [];
-    if (!title || !href || seen.has(href)) continue;
+    const isChromeTitle = BAD_TEXT.test(title) || (title === title.toUpperCase() && /^(SIGN|LOG|JOIN|CREATE|VIEW|MORE|ALL|NEXT|PREV|MENU|HOME|NEWS|LIVE|APPS|TAGS)\b/.test(title));
+    if (!title || title.length < 2 || isChromeTitle || !href || !thumbnail || seen.has(href)) continue;
     seen.add(href);
-    samples.push({ title, href, thumbnail: imgUrl(it), visibleTags });
+    samples.push({ title, href, thumbnail, visibleTags });
     if (samples.length >= 15) break;
   }
   const containerSelector = /\./.test(key) ? key : `${sel(parent)} > ${key}`;
@@ -399,13 +403,53 @@ function analyzeFilters() {
   };
 }
 
+function discoverTaxonomyLinks() {
+  const rules = [[/\/browse(\/|\?|$)/i, 10], [/\/categories(\/|\?|$)/i, 9], [/\/tags(\/|\?|$)/i, 9], [/\/genres(\/|\?|$)/i, 8], [/\/category(\/|\?|$)/i, 7], [/\/tag(\/|\?|$)/i, 7], [/\/filter(\/|\?|$)/i, 6], [/\/search(\/|\?|$)/i, 4]];
+  const out = new Map();
+  document.querySelectorAll('a[href]').forEach((a) => {
+    let u; try { u = new URL(a.getAttribute('href'), location.href); } catch { return; }
+    if (u.origin !== location.origin) return;
+    let s = 0;
+    for (const [re, sc] of rules) if (re.test(u.pathname)) s = Math.max(s, sc);
+    if (s && (!out.has(u.href) || out.get(u.href) < s)) out.set(u.href, s);
+  });
+  return [...out.entries()].sort((a, b) => b[1] - a[1]).map(([href]) => href).slice(0, 3);
+}
+
+function extractTaxonomyFromPage() {
+  const txt = (e) => e.textContent.trim().replace(/\s+/g, ' ');
+  const CAT_RE = /^(anime|movies?|series|ova|3d|drama|tv|shows?|hentai|uncensored|censored)$/i;
+  const cats = []; const tags = []; const seenC = new Set(); const seenT = new Set();
+  document.querySelectorAll('a[href*="/tag"], a[href*="/genre"], a[href*="/categor"], [class*="tag"] a, [class*="genre"] a, [class*="categor"] a, [class*="chip"], [role="tab"]').forEach((el) => {
+    if (el.closest('header, nav, footer')) return;
+    let label = txt(el).replace(/\s*\(\d+\)\s*$/, '').replace(/\s+\d+$/, '').trim();
+    if (!label || label.length > 35 || /^(all|any|more|view all)$/i.test(label)) return;
+    const href = el.getAttribute('href') || '';
+    const value = (href ? href.split('?')[0].split('/').filter(Boolean).pop() : '') || label.toLowerCase().replace(/\s+/g, '-');
+    if (CAT_RE.test(label)) { if (!seenC.has(value)) { seenC.add(value); cats.push({ label, value }); } }
+    else if (!seenT.has(value)) { seenT.add(value); tags.push({ label, value }); }
+  });
+  return { categories: cats, tags };
+}
+
+function extractVideoTags() {
+  const out = []; const seen = new Set();
+  document.querySelectorAll('a[href*="/genre/"], a[href*="/tag/"], a[href*="/category/"], [class*="genre"] a, [class*="tag"] a').forEach((a) => {
+    if (a.closest('header, nav, footer')) return;
+    const label = a.textContent.trim().replace(/\s+/g, ' ');
+    const value = (a.getAttribute('href') || '').split('?')[0].split('/').filter(Boolean).pop() || label;
+    if (label && label.length <= 35 && !seen.has(label.toLowerCase())) { seen.add(label.toLowerCase()); out.push({ label, value }); }
+  });
+  return out;
+}
+
 function pageState() {
   const hasEps = !!document.querySelector('div.ss-list a.ssl-item, .ss-list a.ep-item, a[data-number], a[href*="?ep="], a[href*="/episode"], [class*="episode"] a, [class*="episode"] button, button[data-ep], button[id*="base-ui"]');
   const hasPlayer = !!document.querySelector('iframe#iframe-embed, #player iframe, video');
-  const cta = document.querySelector('a[href*="/watch/"], a[href*="/episode"], a[href*="/play/"], a.btn-play, a[href*="ep="], [class*="episode"] a') ||
+  const cta = document.querySelector('a[href*="/watch/"], a[href*="/videos/"], a[href*="/episode"], a[href*="/play/"], a.btn-play, a[href*="ep="], [class*="episode"] a') ||
     [...document.querySelectorAll('a[href]')].find((a) => /^\s*watch( now)?\s*$/i.test(a.textContent));
   const btnCta = !cta && !!document.querySelector('[class*="episode"] button, button[data-ep], button.btn-play');
-  const isWatch = /\/(watch|episode|play|movie|tv)\b/i.test(location.pathname) || /[?&](ep|episode|id)=\d+/i.test(location.search);
+  const isWatch = /\/(watch|videos|episode|play|movie|tv)\b/i.test(location.pathname) || /[?&](ep|episode|id)=\d+/i.test(location.search);
   return { isWatch, hasEps, hasPlayer, cta: cta ? new URL(cta.getAttribute('href'), location.href).href : null, btnCta };
 }
 
@@ -565,17 +609,43 @@ async function extractSite(browser, site) {
     const pageUrl = page.url();
     writeJson(path.join(siteDir, '1_search_dom.json'), { pageUrl, iframes: [], detectedGrids: grid.detectedGrids || [], pagination: grid.pagination ?? null });
 
-    // 2 filters
-    const f = await page.evaluate(analyzeFilters).catch(() => null);
+    // 2 filters (Stage 1: current page)
+    const f = await page.evaluate(analyzeFilters).catch(() => ({ forms: [], dropdowns: [], inputGroups: [], customDataFilters: [], filterGroups: {}, filterParamKeys: [], tagsAndCategories: [] }));
     const origin = new URL(pageUrl).origin;
-    writeJson(path.join(siteDir, '2_filters.json'), {
-      siteOrigin: origin,
-      searchUrlPattern: f?.searchAction && f.queryParam ? `${f.searchAction}?${f.queryParam}={query}` : `${origin}/search?keyword={query}`,
-      filterParamKeys: Array.isArray(f?.filterParamKeys) ? f.filterParamKeys : [], forms: f?.forms || [], dropdowns: f?.dropdowns || [],
-      inputGroups: f?.inputGroups || [], customDataFilters: f?.customDataFilters || [],
-      totalTagsFound: f?.totalTagsFound || 0, tagsAndCategories: f?.tagsAndCategories || [],
-      filterGroups: f?.filterGroups || {}
-    });
+    const fg = { ...(f?.filterGroups || {}) };
+    const pKeys = new Set(Array.isArray(f?.filterParamKeys) ? f.filterParamKeys : []);
+    let searchUrlPattern = f?.searchAction && f.queryParam ? `${f.searchAction}?${f.queryParam}={query}` : `${origin}/search?keyword={query}`;
+    const mergeGroup = (name, opts, param) => {
+      if (!opts?.length) return;
+      const cur = fg[name] || (fg[name] = []);
+      for (const o of opts) if (!cur.some((x) => x.label.toLowerCase() === o.label.toLowerCase())) cur.push(o);
+      pKeys.add(param || name.toLowerCase());
+    };
+
+    // Stage 2: crawl separate taxonomy / search filter pages if Genres & Tags < 5
+    const genCount = (fg.Genres?.length || 0) + (fg.Tags?.length || 0);
+    if (genCount < 5) {
+      const taxLinks = await page.evaluate(discoverTaxonomyLinks).catch(() => []);
+      for (const tUrl of taxLinks.slice(0, 2)) {
+        if (tUrl === pageUrl) continue;
+        let tab;
+        try {
+          tab = await context.newPage();
+          context.once('page', (pop) => { if (pop !== tab) pop.close().catch(() => {}); });
+          await tab.goto(tUrl, { waitUntil: 'domcontentloaded', timeout: 20000 });
+          await tab.waitForLoadState('networkidle', { timeout: 6000 }).catch(() => {});
+          await clearAdOverlays(tab);
+          const f2 = await tab.evaluate(analyzeFilters).catch(() => null);
+          const tx = await tab.evaluate(extractTaxonomyFromPage).catch(() => null);
+          if (f2?.searchAction && f2.queryParam && !f?.searchAction) searchUrlPattern = `${f2.searchAction}?${f2.queryParam}={query}`;
+          for (const [k, v] of Object.entries(f2?.filterGroups || {})) mergeGroup(k, v, k.toLowerCase());
+          if (tx?.categories?.length) mergeGroup('Categories', tx.categories, 'categories');
+          if (tx?.tags?.length) mergeGroup('Genres', tx.tags, 'genres');
+        } catch { /* ignore */ } finally {
+          if (tab) await tab.close().catch(() => {});
+        }
+      }
+    }
 
     // 3 + 4 watch
     let watchUrl = site.sampleWatchUrl || '';
@@ -606,6 +676,8 @@ async function extractSite(browser, site) {
         watchUrl = page.url();
         watch = await page.evaluate(analyzeWatch).catch(() => watch);
         controls = await page.evaluate(analyzeControls).catch(() => controls);
+        const vTags = await page.evaluate(extractVideoTags).catch(() => []);
+        if (vTags.length) mergeGroup('Tags', vTags, 'tags');
         const waitStream = async (ms) => { const t = Date.now(); while (Date.now() - t < ms && !streams.length) await sleep(250); };
         await waitStream(4000);
         if (!streams.length) {
@@ -663,10 +735,23 @@ async function extractSite(browser, site) {
       }
     });
 
+    // Stage 3: merge per-video card tags & finalize 2_filters.json
+    const cardTags = (grid.detectedGrids?.[0]?.samples || []).flatMap((s) => s.visibleTags || [])
+      .filter((t) => t && t.length <= 30 && !/^\d+$/.test(t))
+      .map((t) => ({ label: t, value: t.toLowerCase().replace(/\s+/g, '-') }));
+    if (cardTags.length) mergeGroup('Tags', cardTags, 'tags');
+    const allTagLabels = [...new Set(Object.values(fg).flat().map((o) => o.label))];
+    writeJson(path.join(siteDir, '2_filters.json'), {
+      siteOrigin: origin, searchUrlPattern,
+      filterParamKeys: [...pKeys], forms: f?.forms || [], dropdowns: f?.dropdowns || [],
+      inputGroups: f?.inputGroups || [], customDataFilters: f?.customDataFilters || [],
+      totalTagsFound: allTagLabels.length, tagsAndCategories: allTagLabels, filterGroups: fg
+    });
+
     writeJson(path.join(siteDir, '5_spa_apis.json'), { capturedApis: apis });
 
     const cardsCount = grid.detectedGrids?.[0]?.samples?.length || 0;
-    const filterGroupsCount = Object.keys(f?.filterGroups || {}).length;
+    const filterGroupsCount = Object.keys(fg).length;
     const episodesCount = watch.detectedGrids?.[0]?.itemCount || 0;
     const iframesCount = watch.iframes?.length || 0;
     const streamsCount = outStreams.length;

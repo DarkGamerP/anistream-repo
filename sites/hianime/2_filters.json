@@ -11,7 +11,8 @@
     "sy",
     "ey",
     "sort",
-    "genres"
+    "genres",
+    "tags"
   ],
   "forms": [
     {
@@ -1297,7 +1298,7 @@
       ]
     }
   ],
-  "totalTagsFound": 201,
+  "totalTagsFound": 258,
   "tagsAndCategories": [
     "TV",
     "Movie",
@@ -1499,7 +1500,64 @@
     "Video Game",
     "Villainess",
     "Visual Arts",
-    "Workplace"
+    "Workplace",
+    "Expand",
+    "Add to List",
+    "Watching",
+    "On-Hold",
+    "Plan to Watch",
+    "Dropped",
+    "Completed",
+    "Watch2getherLive",
+    "Prev",
+    "Next",
+    "Report",
+    "ZokoAnime",
+    "HD-1",
+    "ZokoStream",
+    "Kiwi Sub",
+    "360p",
+    "720p",
+    "1080p",
+    "Kiwi Dub",
+    "Season 1",
+    "Season 2",
+    "Season 3",
+    "Season 4: Part 1",
+    "Season 4: Part 2",
+    "Season 4: Part 3 (1st Half)",
+    "1 To You Two Thousand Years Later",
+    "2 That Day",
+    "4 Night of the Disbanding",
+    "5 First Battle",
+    "6 The World She Saw",
+    "7 The Small Blade",
+    "8 Hearing the Heartbeat",
+    "9 The Left Arm's Trace",
+    "10 Answer",
+    "11 Idol",
+    "12 Wound",
+    "13 Primordial Desire",
+    "14 Can't Look Into His Eyes",
+    "15 Special Operations Squad",
+    "16 What To Do Now",
+    "17 The Female Titan",
+    "18 The Forest of Giant Trees",
+    "19 Bite",
+    "20 Erwin Smith",
+    "21 Crushing Blow",
+    "22 The Defeated",
+    "23 Smile",
+    "24 Mercy",
+    "25 Wall",
+    "Attack on Titan",
+    "Wit Studio",
+    "View detail",
+    "122 Comments",
+    "24m",
+    "23m",
+    "MOVIE",
+    "106m"
   ],
   "filterGroups": {
     "Type": [
@@ -2600,6 +2658,240 @@
       {
         "label": "Workplace",
         "value": "workplace"
+      }
+    ],
+    "Tags": [
+      {
+        "label": "Expand",
+        "value": "javascript:;"
+      },
+      {
+        "label": "Add to List",
+        "value": "Add to List"
+      },
+      {
+        "label": "Watching",
+        "value": "javascript:;"
+      },
+      {
+        "label": "On-Hold",
+        "value": "javascript:;"
+      },
+      {
+        "label": "Plan to Watch",
+        "value": "javascript:;"
+      },
+      {
+        "label": "Dropped",
+        "value": "javascript:;"
+      },
+      {
+        "label": "Completed",
+        "value": "javascript:;"
+      },
+      {
+        "label": "Watch2getherLive",
+        "value": "4402"
+      },
+      {
+        "label": "Prev",
+        "value": "javascript:;"
+      },
+      {
+        "label": "Next",
+        "value": "javascript:;"
+      },
+      {
+        "label": "Report",
+        "value": "javascript:;"
+      },
+      {
+        "label": "ZokoAnime",
+        "value": "javascript:;"
+      },
+      {
+        "label": "HD-1",
+        "value": "javascript:;"
+      },
+      {
+        "label": "ZokoStream",
+        "value": "javascript:;"
+      },
+      {
+        "label": "Kiwi Sub",
+        "value": "javascript:;"
+      },
+      {
+        "label": "360p",
+        "value": "OtrUN"
+      },
+      {
+        "label": "720p",
+        "value": "xWMwb"
+      },
+      {
+        "label": "1080p",
+        "value": "ENxxw"
+      },
+      {
+        "label": "Kiwi Dub",
+        "value": "javascript:;"
+      },
+      {
+        "label": "Season 1",
+        "value": "attack-on-titan-240"
+      },
+      {
+        "label": "Season 2",
+        "value": "attack-on-titan-season-2-865"
+      },
+      {
+        "label": "Season 3",
+        "value": "attack-on-titan-season-3-866"
+      },
+      {
+        "label": "Season 4: Part 1",
+        "value": "attack-on-titan-final-season-1372"
+      },
+      {
+        "label": "Season 4: Part 2",
+        "value": "attack-on-titan-final-season-part-2-868"
+      },
+      {
+        "label": "Season 4: Part 3 (1st Half)",
+        "value": "attack-on-titan-final-season-the-final-chapters-867"
+      },
+      {
+        "label": "1 To You Two Thousand Years Later",
+        "value": "attack-on-titan-240"
+      },
+      {
+        "label": "2 That Day",
+        "value": "attack-on-titan-240"
+      },
+      {
+        "label": "4 Night of the Disbanding",
+        "value": "attack-on-titan-240"
+      },
+      {
+        "label": "5 First Battle",
+        "value": "attack-on-titan-240"
+      },
+      {
+        "label": "6 The World She Saw",
+        "value": "attack-on-titan-240"
+      },
+      {
+        "label": "7 The Small Blade",
+        "value": "attack-on-titan-240"
+      },
+      {
+        "label": "8 Hearing the Heartbeat",
+        "value": "attack-on-titan-240"
+      },
+      {
+        "label": "9 The Left Arm's Trace",
+        "value": "attack-on-titan-240"
+      },
+      {
+        "label": "10 Answer",
+        "value": "attack-on-titan-240"
+      },
+      {
+        "label": "11 Idol",
+        "value": "attack-on-titan-240"
+      },
+      {
+        "label": "12 Wound",
+        "value": "attack-on-titan-240"
+      },
+      {
+        "label": "13 Primordial Desire",
+        "value": "attack-on-titan-240"
+      },
+      {
+        "label": "14 Can't Look Into His Eyes",
+        "value": "attack-on-titan-240"
+      },
+      {
+        "label": "15 Special Operations Squad",
+        "value": "attack-on-titan-240"
+      },
+      {
+        "label": "16 What To Do Now",
+        "value": "attack-on-titan-240"
+      },
+      {
+        "label": "17 The Female Titan",
+        "value": "attack-on-titan-240"
+      },
+      {
+        "label": "18 The Forest of Giant Trees",
+        "value": "attack-on-titan-240"
+      },
+      {
+        "label": "19 Bite",
+        "value": "attack-on-titan-240"
+      },
+      {
+        "label": "20 Erwin Smith",
+        "value": "attack-on-titan-240"
+      },
+      {
+        "label": "21 Crushing Blow",
+        "value": "attack-on-titan-240"
+      },
+      {
+        "label": "22 The Defeated",
+        "value": "attack-on-titan-240"
+      },
+      {
+        "label": "23 Smile",
+        "value": "attack-on-titan-240"
+      },
+      {
+        "label": "24 Mercy",
+        "value": "attack-on-titan-240"
+      },
+      {
+        "label": "25 Wall",
+        "value": "attack-on-titan-240"
+      },
+      {
+        "label": "Attack on Titan",
+        "value": "attack-on-titan-240"
+      },
+      {
+        "label": "Wit Studio",
+        "value": "wit-studio"
+      },
+      {
+        "label": "View detail",
+        "value": "attack-on-titan-240"
+      },
+      {
+        "label": "122 Comments",
+        "value": "javascript:;"
+      },
+      {
+        "label": "TV",
+        "value": "tv"
+      },
+      {
+        "label": "24m",
+        "value": "24m"
+      },
+      {
+        "label": "23m",
+        "value": "23m"
+      },
+      {
+        "label": "MOVIE",
+        "value": "movie"
+      },
+      {
+        "label": "106m",
+        "value": "106m"
       }
     ]
   }

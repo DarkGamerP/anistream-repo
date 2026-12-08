@@ -34,7 +34,7 @@
       ],
       "category": "anime",
       "language": "en",
-      "version": 5,
+      "version": 6,
       "enabled": true,
       "iconUrl": "https://hianime.fm/favicon.ico",
       "files": {
@@ -55,7 +55,7 @@
       ],
       "category": "anime",
       "language": "en",
-      "version": 1,
+      "version": 2,
       "enabled": true,
       "iconUrl": "https://reanime.to/favicon.ico",
       "files": {
@@ -95,7 +95,7 @@
       ],
       "category": "anime",
       "language": "en",
-      "version": 1,
+      "version": 2,
       "enabled": true,
       "iconUrl": "https://hanime.tv/favicon.ico",
       "files": {
