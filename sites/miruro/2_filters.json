@@ -1,0 +1,1882 @@
+{
+  "siteOrigin": "https://www.miruro.tv",
+  "searchUrlPattern": "https://www.miruro.tv/search?sort={sort}",
+  "filterParamKeys": [
+    "sort"
+  ],
+  "forms": [
+    {
+      "selector": "div._navbarWrapper_8b6kj_33 > div._topContainer_8b6kj_37 > div._section_11eh5_1 > form._container_46y7d_1",
+      "action": "https://www.miruro.tv/search?sort=-popularity",
+      "method": "GET",
+      "inputs": []
+    }
+  ],
+  "dropdowns": [],
+  "inputGroups": [],
+  "customDataFilters": [],
+  "totalTagsFound": 0,
+  "tagsAndCategories": [],
+  "filterGroups": {
+    "Genres": [
+      {
+        "label": "Action",
+        "value": "Action"
+      },
+      {
+        "label": "Adventure",
+        "value": "Adventure"
+      },
+      {
+        "label": "Comedy",
+        "value": "Comedy"
+      },
+      {
+        "label": "Drama",
+        "value": "Drama"
+      },
+      {
+        "label": "Ecchi",
+        "value": "Ecchi"
+      },
+      {
+        "label": "Fantasy",
+        "value": "Fantasy"
+      },
+      {
+        "label": "Hentai",
+        "value": "Hentai"
+      },
+      {
+        "label": "Horror",
+        "value": "Horror"
+      },
+      {
+        "label": "Mahou Shoujo",
+        "value": "Mahou Shoujo"
+      },
+      {
+        "label": "Mecha",
+        "value": "Mecha"
+      },
+      {
+        "label": "Music",
+        "value": "Music"
+      },
+      {
+        "label": "Mystery",
+        "value": "Mystery"
+      },
+      {
+        "label": "Psychological",
+        "value": "Psychological"
+      },
+      {
+        "label": "Romance",
+        "value": "Romance"
+      },
+      {
+        "label": "Sci-Fi",
+        "value": "Sci-Fi"
+      },
+      {
+        "label": "Slice of Life",
+        "value": "Slice of Life"
+      },
+      {
+        "label": "Sports",
+        "value": "Sports"
+      },
+      {
+        "label": "Supernatural",
+        "value": "Supernatural"
+      },
+      {
+        "label": "Thriller",
+        "value": "Thriller"
+      }
+    ],
+    "Tags": [
+      {
+        "label": "Achromatic",
+        "value": "Achromatic"
+      },
+      {
+        "label": "Achronological Order",
+        "value": "Achronological Order"
+      },
+      {
+        "label": "Acrobatics",
+        "value": "Acrobatics"
+      },
+      {
+        "label": "Acting",
+        "value": "Acting"
+      },
+      {
+        "label": "Adoption",
+        "value": "Adoption"
+      },
+      {
+        "label": "Advertisement",
+        "value": "Advertisement"
+      },
+      {
+        "label": "Afterlife",
+        "value": "Afterlife"
+      },
+      {
+        "label": "Age Gap",
+        "value": "Age Gap"
+      },
+      {
+        "label": "Age Regression",
+        "value": "Age Regression"
+      },
+      {
+        "label": "Agender",
+        "value": "Agender"
+      },
+      {
+        "label": "Agriculture",
+        "value": "Agriculture"
+      },
+      {
+        "label": "Airsoft",
+        "value": "Airsoft"
+      },
+      {
+        "label": "Alchemy",
+        "value": "Alchemy"
+      },
+      {
+        "label": "Aliens",
+        "value": "Aliens"
+      },
+      {
+        "label": "Alternate Universe",
+        "value": "Alternate Universe"
+      },
+      {
+        "label": "American Football",
+        "value": "American Football"
+      },
+      {
+        "label": "Amnesia",
+        "value": "Amnesia"
+      },
+      {
+        "label": "Anachronism",
+        "value": "Anachronism"
+      },
+      {
+        "label": "Ancient China",
+        "value": "Ancient China"
+      },
+      {
+        "label": "Angels",
+        "value": "Angels"
+      },
+      {
+        "label": "Animals",
+        "value": "Animals"
+      },
+      {
+        "label": "Anthology",
+        "value": "Anthology"
+      },
+      {
+        "label": "Anthropomorphism",
+        "value": "Anthropomorphism"
+      },
+      {
+        "label": "Anti-Hero",
+        "value": "Anti-Hero"
+      },
+      {
+        "label": "Archery",
+        "value": "Archery"
+      },
+      {
+        "label": "Aromantic",
+        "value": "Aromantic"
+      },
+      {
+        "label": "Arranged Marriage",
+        "value": "Arranged Marriage"
+      },
+      {
+        "label": "Artificial Intelligence",
+        "value": "Artificial Intelligence"
+      },
+      {
+        "label": "Assassins",
+        "value": "Assassins"
+      },
+      {
+        "label": "Astronomy",
+        "value": "Astronomy"
+      },
+      {
+        "label": "Athletics",
+        "value": "Athletics"
+      },
+      {
+        "label": "Augmented Reality",
+        "value": "Augmented Reality"
+      },
+      {
+        "label": "Autobiographical",
+        "value": "Autobiographical"
+      },
+      {
+        "label": "Aviation",
+        "value": "Aviation"
+      },
+      {
+        "label": "Badminton",
+        "value": "Badminton"
+      },
+      {
+        "label": "Band",
+        "value": "Band"
+      },
+      {
+        "label": "Bar",
+        "value": "Bar"
+      },
+      {
+        "label": "Baseball",
+        "value": "Baseball"
+      },
+      {
+        "label": "Basketball",
+        "value": "Basketball"
+      },
+      {
+        "label": "Battle Royale",
+        "value": "Battle Royale"
+      },
+      {
+        "label": "Biographical",
+        "value": "Biographical"
+      },
+      {
+        "label": "Board Game",
+        "value": "Board Game"
+      },
+      {
+        "label": "Boarding School",
+        "value": "Boarding School"
+      },
+      {
+        "label": "Body Horror",
+        "value": "Body Horror"
+      },
+      {
+        "label": "Body Swapping",
+        "value": "Body Swapping"
+      },
+      {
+        "label": "Bowling",
+        "value": "Bowling"
+      },
+      {
+        "label": "Boxing",
+        "value": "Boxing"
+      },
+      {
+        "label": "Boys Love",
+        "value": "Boys Love"
+      },
+      {
+        "label": "Bullying",
+        "value": "Bullying"
+      },
+      {
+        "label": "Butler",
+        "value": "Butler"
+      },
+      {
+        "label": "Calligraphy",
+        "value": "Calligraphy"
+      },
+      {
+        "label": "Cannibalism",
+        "value": "Cannibalism"
+      },
+      {
+        "label": "Card Battle",
+        "value": "Card Battle"
+      },
+      {
+        "label": "Cars",
+        "value": "Cars"
+      },
+      {
+        "label": "Centaur",
+        "value": "Centaur"
+      },
+      {
+        "label": "CGI",
+        "value": "CGI"
+      },
+      {
+        "label": "Cheerleading",
+        "value": "Cheerleading"
+      },
+      {
+        "label": "Chibi",
+        "value": "Chibi"
+      },
+      {
+        "label": "Chimera",
+        "value": "Chimera"
+      },
+      {
+        "label": "Chuunibyou",
+        "value": "Chuunibyou"
+      },
+      {
+        "label": "Circus",
+        "value": "Circus"
+      },
+      {
+        "label": "Class Struggle",
+        "value": "Class Struggle"
+      },
+      {
+        "label": "Classic Literature",
+        "value": "Classic Literature"
+      },
+      {
+        "label": "Classical Music",
+        "value": "Classical Music"
+      },
+      {
+        "label": "Clone",
+        "value": "Clone"
+      },
+      {
+        "label": "Coastal",
+        "value": "Coastal"
+      },
+      {
+        "label": "College",
+        "value": "College"
+      },
+      {
+        "label": "Coming of Age",
+        "value": "Coming of Age"
+      },
+      {
+        "label": "Conspiracy",
+        "value": "Conspiracy"
+      },
+      {
+        "label": "Cosmic Horror",
+        "value": "Cosmic Horror"
+      },
+      {
+        "label": "Cosplay",
+        "value": "Cosplay"
+      },
+      {
+        "label": "Cowboys",
+        "value": "Cowboys"
+      },
+      {
+        "label": "Crime",
+        "value": "Crime"
+      },
+      {
+        "label": "Criminal Organization",
+        "value": "Criminal Organization"
+      },
+      {
+        "label": "Crossdressing",
+        "value": "Crossdressing"
+      },
+      {
+        "label": "Crossover",
+        "value": "Crossover"
+      },
+      {
+        "label": "Cult",
+        "value": "Cult"
+      },
+      {
+        "label": "Cultivation",
+        "value": "Cultivation"
+      },
+      {
+        "label": "Cute Boys Doing Cute Things",
+        "value": "Cute Boys Doing Cute Things"
+      },
+      {
+        "label": "Cute Girls Doing Cute Things",
+        "value": "Cute Girls Doing Cute Things"
+      },
+      {
+        "label": "Cyberpunk",
+        "value": "Cyberpunk"
+      },
+      {
+        "label": "Cyborg",
+        "value": "Cyborg"
+      },
+      {
+        "label": "Cycling",
+        "value": "Cycling"
+      },
+      {
+        "label": "Dancing",
+        "value": "Dancing"
+      },
+      {
+        "label": "Death Game",
+        "value": "Death Game"
+      },
+      {
+        "label": "Delinquents",
+        "value": "Delinquents"
+      },
+      {
+        "label": "Demons",
+        "value": "Demons"
+      },
+      {
+        "label": "Denpa",
+        "value": "Denpa"
+      },
+      {
+        "label": "Desert",
+        "value": "Desert"
+      },
+      {
+        "label": "Detective",
+        "value": "Detective"
+      },
+      {
+        "label": "Dinosaurs",
+        "value": "Dinosaurs"
+      },
+      {
+        "label": "Disability",
+        "value": "Disability"
+      },
+      {
+        "label": "Dissociative Identities",
+        "value": "Dissociative Identities"
+      },
+      {
+        "label": "Dragons",
+        "value": "Dragons"
+      },
+      {
+        "label": "Drawing",
+        "value": "Drawing"
+      },
+      {
+        "label": "Drugs",
+        "value": "Drugs"
+      },
+      {
+        "label": "Dullahan",
+        "value": "Dullahan"
+      },
+      {
+        "label": "Dungeon",
+        "value": "Dungeon"
+      },
+      {
+        "label": "Dystopian",
+        "value": "Dystopian"
+      },
+      {
+        "label": "E-Sports",
+        "value": "E-Sports"
+      },
+      {
+        "label": "Eco-Horror",
+        "value": "Eco-Horror"
+      },
+      {
+        "label": "Economics",
+        "value": "Economics"
+      },
+      {
+        "label": "Educational",
+        "value": "Educational"
+      },
+      {
+        "label": "Elderly Protagonist",
+        "value": "Elderly Protagonist"
+      },
+      {
+        "label": "Elf",
+        "value": "Elf"
+      },
+      {
+        "label": "Ensemble Cast",
+        "value": "Ensemble Cast"
+      },
+      {
+        "label": "Environmental",
+        "value": "Environmental"
+      },
+      {
+        "label": "Episodic",
+        "value": "Episodic"
+      },
+      {
+        "label": "Ero Guro",
+        "value": "Ero Guro"
+      },
+      {
+        "label": "Espionage",
+        "value": "Espionage"
+      },
+      {
+        "label": "Estranged Family",
+        "value": "Estranged Family"
+      },
+      {
+        "label": "Fairy",
+        "value": "Fairy"
+      },
+      {
+        "label": "Fairy Tale",
+        "value": "Fairy Tale"
+      },
+      {
+        "label": "Fake Relationship",
+        "value": "Fake Relationship"
+      },
+      {
+        "label": "Family Life",
+        "value": "Family Life"
+      },
+      {
+        "label": "Fashion",
+        "value": "Fashion"
+      },
+      {
+        "label": "Female Harem",
+        "value": "Female Harem"
+      },
+      {
+        "label": "Female Protagonist",
+        "value": "Female Protagonist"
+      },
+      {
+        "label": "Femboy",
+        "value": "Femboy"
+      },
+      {
+        "label": "Fencing",
+        "value": "Fencing"
+      },
+      {
+        "label": "Filmmaking",
+        "value": "Filmmaking"
+      },
+      {
+        "label": "Firefighters",
+        "value": "Firefighters"
+      },
+      {
+        "label": "Fishing",
+        "value": "Fishing"
+      },
+      {
+        "label": "Fitness",
+        "value": "Fitness"
+      },
+      {
+        "label": "Flash",
+        "value": "Flash"
+      },
+      {
+        "label": "Food",
+        "value": "Food"
+      },
+      {
+        "label": "Football",
+        "value": "Football"
+      },
+      {
+        "label": "Foreign",
+        "value": "Foreign"
+      },
+      {
+        "label": "Found Family",
+        "value": "Found Family"
+      },
+      {
+        "label": "Fugitive",
+        "value": "Fugitive"
+      },
+      {
+        "label": "Full CGI",
+        "value": "Full CGI"
+      },
+      {
+        "label": "Full Color",
+        "value": "Full Color"
+      },
+      {
+        "label": "Gambling",
+        "value": "Gambling"
+      },
+      {
+        "label": "Gangs",
+        "value": "Gangs"
+      },
+      {
+        "label": "Gender Bending",
+        "value": "Gender Bending"
+      },
+      {
+        "label": "Ghost",
+        "value": "Ghost"
+      },
+      {
+        "label": "Go",
+        "value": "Go"
+      },
+      {
+        "label": "Goblin",
+        "value": "Goblin"
+      },
+      {
+        "label": "Gods",
+        "value": "Gods"
+      },
+      {
+        "label": "Golf",
+        "value": "Golf"
+      },
+      {
+        "label": "Gore",
+        "value": "Gore"
+      },
+      {
+        "label": "Guns",
+        "value": "Guns"
+      },
+      {
+        "label": "Gyaru",
+        "value": "Gyaru"
+      },
+      {
+        "label": "Handball",
+        "value": "Handball"
+      },
+      {
+        "label": "Henshin",
+        "value": "Henshin"
+      },
+      {
+        "label": "Hikikomori",
+        "value": "Hikikomori"
+      },
+      {
+        "label": "Hip-hop Music",
+        "value": "Hip-hop Music"
+      },
+      {
+        "label": "Historical",
+        "value": "Historical"
+      },
+      {
+        "label": "Homeless",
+        "value": "Homeless"
+      },
+      {
+        "label": "Horticulture",
+        "value": "Horticulture"
+      },
+      {
+        "label": "Ice Skating",
+        "value": "Ice Skating"
+      },
+      {
+        "label": "Idol",
+        "value": "Idol"
+      },
+      {
+        "label": "Inn",
+        "value": "Inn"
+      },
+      {
+        "label": "Isekai",
+        "value": "Isekai"
+      },
+      {
+        "label": "Iyashikei",
+        "value": "Iyashikei"
+      },
+      {
+        "label": "Jazz Music",
+        "value": "Jazz Music"
+      },
+      {
+        "label": "Josei",
+        "value": "Josei"
+      },
+      {
+        "label": "Judo",
+        "value": "Judo"
+      },
+      {
+        "label": "Kaiju",
+        "value": "Kaiju"
+      },
+      {
+        "label": "Karuta",
+        "value": "Karuta"
+      },
+      {
+        "label": "Kemonomimi",
+        "value": "Kemonomimi"
+      },
+      {
+        "label": "Kids",
+        "value": "Kids"
+      },
+      {
+        "label": "Kingdom Management",
+        "value": "Kingdom Management"
+      },
+      {
+        "label": "Konbini",
+        "value": "Konbini"
+      },
+      {
+        "label": "Kuudere",
+        "value": "Kuudere"
+      },
+      {
+        "label": "Lacrosse",
+        "value": "Lacrosse"
+      },
+      {
+        "label": "Language Barrier",
+        "value": "Language Barrier"
+      },
+      {
+        "label": "Lost Civilization",
+        "value": "Lost Civilization"
+      },
+      {
+        "label": "Love Triangle",
+        "value": "Love Triangle"
+      },
+      {
+        "label": "Mafia",
+        "value": "Mafia"
+      },
+      {
+        "label": "Magic",
+        "value": "Magic"
+      },
+      {
+        "label": "Mahjong",
+        "value": "Mahjong"
+      },
+      {
+        "label": "Maids",
+        "value": "Maids"
+      },
+      {
+        "label": "Makeup",
+        "value": "Makeup"
+      },
+      {
+        "label": "Male Harem",
+        "value": "Male Harem"
+      },
+      {
+        "label": "Male Protagonist",
+        "value": "Male Protagonist"
+      },
+      {
+        "label": "Marriage",
+        "value": "Marriage"
+      },
+      {
+        "label": "Martial Arts",
+        "value": "Martial Arts"
+      },
+      {
+        "label": "Matchmaking",
+        "value": "Matchmaking"
+      },
+      {
+        "label": "Matriarchy",
+        "value": "Matriarchy"
+      },
+      {
+        "label": "Medicine",
+        "value": "Medicine"
+      },
+      {
+        "label": "Memory Manipulation",
+        "value": "Memory Manipulation"
+      },
+      {
+        "label": "Mermaid",
+        "value": "Mermaid"
+      },
+      {
+        "label": "Meta",
+        "value": "Meta"
+      },
+      {
+        "label": "Metal Music",
+        "value": "Metal Music"
+      },
+      {
+        "label": "Military",
+        "value": "Military"
+      },
+      {
+        "label": "Mixed Gender Harem",
+        "value": "Mixed Gender Harem"
+      },
+      {
+        "label": "Monster Boy",
+        "value": "Monster Boy"
+      },
+      {
+        "label": "Monster Girl",
+        "value": "Monster Girl"
+      },
+      {
+        "label": "Mopeds",
+        "value": "Mopeds"
+      },
+      {
+        "label": "Motorcycles",
+        "value": "Motorcycles"
+      },
+      {
+        "label": "Mountaineering",
+        "value": "Mountaineering"
+      },
+      {
+        "label": "Musical Theater",
+        "value": "Musical Theater"
+      },
+      {
+        "label": "Mythology",
+        "value": "Mythology"
+      },
+      {
+        "label": "Natural Disaster",
+        "value": "Natural Disaster"
+      },
+      {
+        "label": "Necromancy",
+        "value": "Necromancy"
+      },
+      {
+        "label": "Nekomimi",
+        "value": "Nekomimi"
+      },
+      {
+        "label": "Ninja",
+        "value": "Ninja"
+      },
+      {
+        "label": "No Dialogue",
+        "value": "No Dialogue"
+      },
+      {
+        "label": "Noir",
+        "value": "Noir"
+      },
+      {
+        "label": "Non-fiction",
+        "value": "Non-fiction"
+      },
+      {
+        "label": "Nudity",
+        "value": "Nudity"
+      },
+      {
+        "label": "Nun",
+        "value": "Nun"
+      },
+      {
+        "label": "Office",
+        "value": "Office"
+      },
+      {
+        "label": "Office Lady",
+        "value": "Office Lady"
+      },
+      {
+        "label": "Oiran",
+        "value": "Oiran"
+      },
+      {
+        "label": "Ojou-sama",
+        "value": "Ojou-sama"
+      },
+      {
+        "label": "Orphan",
+        "value": "Orphan"
+      },
+      {
+        "label": "Otaku Culture",
+        "value": "Otaku Culture"
+      },
+      {
+        "label": "Outdoor",
+        "value": "Outdoor"
+      },
+      {
+        "label": "Pandemic",
+        "value": "Pandemic"
+      },
+      {
+        "label": "Parenthood",
+        "value": "Parenthood"
+      },
+      {
+        "label": "Parkour",
+        "value": "Parkour"
+      },
+      {
+        "label": "Parody",
+        "value": "Parody"
+      },
+      {
+        "label": "Philosophy",
+        "value": "Philosophy"
+      },
+      {
+        "label": "Photography",
+        "value": "Photography"
+      },
+      {
+        "label": "Pirates",
+        "value": "Pirates"
+      },
+      {
+        "label": "Poker",
+        "value": "Poker"
+      },
+      {
+        "label": "Police",
+        "value": "Police"
+      },
+      {
+        "label": "Politics",
+        "value": "Politics"
+      },
+      {
+        "label": "Polyamorous",
+        "value": "Polyamorous"
+      },
+      {
+        "label": "Post-Apocalyptic",
+        "value": "Post-Apocalyptic"
+      },
+      {
+        "label": "POV",
+        "value": "POV"
+      },
+      {
+        "label": "Primarily Adult Cast",
+        "value": "Primarily Adult Cast"
+      },
+      {
+        "label": "Primarily Animal Cast",
+        "value": "Primarily Animal Cast"
+      },
+      {
+        "label": "Primarily Child Cast",
+        "value": "Primarily Child Cast"
+      },
+      {
+        "label": "Primarily Female Cast",
+        "value": "Primarily Female Cast"
+      },
+      {
+        "label": "Primarily Male Cast",
+        "value": "Primarily Male Cast"
+      },
+      {
+        "label": "Primarily Teen Cast",
+        "value": "Primarily Teen Cast"
+      },
+      {
+        "label": "Prison",
+        "value": "Prison"
+      },
+      {
+        "label": "Proxy Battle",
+        "value": "Proxy Battle"
+      },
+      {
+        "label": "Puppetry",
+        "value": "Puppetry"
+      },
+      {
+        "label": "Rakugo",
+        "value": "Rakugo"
+      },
+      {
+        "label": "Real Robot",
+        "value": "Real Robot"
+      },
+      {
+        "label": "Rehabilitation",
+        "value": "Rehabilitation"
+      },
+      {
+        "label": "Reincarnation",
+        "value": "Reincarnation"
+      },
+      {
+        "label": "Religion",
+        "value": "Religion"
+      },
+      {
+        "label": "Restaurant",
+        "value": "Restaurant"
+      },
+      {
+        "label": "Revenge",
+        "value": "Revenge"
+      },
+      {
+        "label": "Robots",
+        "value": "Robots"
+      },
+      {
+        "label": "Rock Music",
+        "value": "Rock Music"
+      },
+      {
+        "label": "Rotoscoping",
+        "value": "Rotoscoping"
+      },
+      {
+        "label": "Royal Affairs",
+        "value": "Royal Affairs"
+      },
+      {
+        "label": "Rugby",
+        "value": "Rugby"
+      },
+      {
+        "label": "Rural",
+        "value": "Rural"
+      },
+      {
+        "label": "Samurai",
+        "value": "Samurai"
+      },
+      {
+        "label": "Satire",
+        "value": "Satire"
+      },
+      {
+        "label": "School",
+        "value": "School"
+      },
+      {
+        "label": "School Club",
+        "value": "School Club"
+      },
+      {
+        "label": "Scuba Diving",
+        "value": "Scuba Diving"
+      },
+      {
+        "label": "Seinen",
+        "value": "Seinen"
+      },
+      {
+        "label": "Shapeshifting",
+        "value": "Shapeshifting"
+      },
+      {
+        "label": "Ships",
+        "value": "Ships"
+      },
+      {
+        "label": "Shogi",
+        "value": "Shogi"
+      },
+      {
+        "label": "Shoujo",
+        "value": "Shoujo"
+      },
+      {
+        "label": "Shounen",
+        "value": "Shounen"
+      },
+      {
+        "label": "Shrine Maiden",
+        "value": "Shrine Maiden"
+      },
+      {
+        "label": "Skateboarding",
+        "value": "Skateboarding"
+      },
+      {
+        "label": "Skeleton",
+        "value": "Skeleton"
+      },
+      {
+        "label": "Slapstick",
+        "value": "Slapstick"
+      },
+      {
+        "label": "Slavery",
+        "value": "Slavery"
+      },
+      {
+        "label": "Snowscape",
+        "value": "Snowscape"
+      },
+      {
+        "label": "Software Development",
+        "value": "Software Development"
+      },
+      {
+        "label": "Space",
+        "value": "Space"
+      },
+      {
+        "label": "Space Opera",
+        "value": "Space Opera"
+      },
+      {
+        "label": "Spearplay",
+        "value": "Spearplay"
+      },
+      {
+        "label": "Steampunk",
+        "value": "Steampunk"
+      },
+      {
+        "label": "Stop Motion",
+        "value": "Stop Motion"
+      },
+      {
+        "label": "Succubus",
+        "value": "Succubus"
+      },
+      {
+        "label": "Suicide",
+        "value": "Suicide"
+      },
+      {
+        "label": "Sumo",
+        "value": "Sumo"
+      },
+      {
+        "label": "Super Power",
+        "value": "Super Power"
+      },
+      {
+        "label": "Super Robot",
+        "value": "Super Robot"
+      },
+      {
+        "label": "Superhero",
+        "value": "Superhero"
+      },
+      {
+        "label": "Surfing",
+        "value": "Surfing"
+      },
+      {
+        "label": "Surreal Comedy",
+        "value": "Surreal Comedy"
+      },
+      {
+        "label": "Survival",
+        "value": "Survival"
+      },
+      {
+        "label": "Swimming",
+        "value": "Swimming"
+      },
+      {
+        "label": "Swordplay",
+        "value": "Swordplay"
+      },
+      {
+        "label": "Table Tennis",
+        "value": "Table Tennis"
+      },
+      {
+        "label": "Tanks",
+        "value": "Tanks"
+      },
+      {
+        "label": "Tanned Skin",
+        "value": "Tanned Skin"
+      },
+      {
+        "label": "Teacher",
+        "value": "Teacher"
+      },
+      {
+        "label": "Teens Love",
+        "value": "Teens Love"
+      },
+      {
+        "label": "Tennis",
+        "value": "Tennis"
+      },
+      {
+        "label": "Terrorism",
+        "value": "Terrorism"
+      },
+      {
+        "label": "Time Loop",
+        "value": "Time Loop"
+      },
+      {
+        "label": "Time Manipulation",
+        "value": "Time Manipulation"
+      },
+      {
+        "label": "Time Skip",
+        "value": "Time Skip"
+      },
+      {
+        "label": "Tokusatsu",
+        "value": "Tokusatsu"
+      },
+      {
+        "label": "Tomboy",
+        "value": "Tomboy"
+      },
+      {
+        "label": "Torture",
+        "value": "Torture"
+      },
+      {
+        "label": "Tragedy",
+        "value": "Tragedy"
+      },
+      {
+        "label": "Trains",
+        "value": "Trains"
+      },
+      {
+        "label": "Transgender",
+        "value": "Transgender"
+      },
+      {
+        "label": "Travel",
+        "value": "Travel"
+      },
+      {
+        "label": "Triads",
+        "value": "Triads"
+      },
+      {
+        "label": "Tsundere",
+        "value": "Tsundere"
+      },
+      {
+        "label": "Twins",
+        "value": "Twins"
+      },
+      {
+        "label": "Unrequited Love",
+        "value": "Unrequited Love"
+      },
+      {
+        "label": "Urban",
+        "value": "Urban"
+      },
+      {
+        "label": "Urban Fantasy",
+        "value": "Urban Fantasy"
+      },
+      {
+        "label": "Vampire",
+        "value": "Vampire"
+      },
+      {
+        "label": "Veterinarian",
+        "value": "Veterinarian"
+      },
+      {
+        "label": "Video Games",
+        "value": "Video Games"
+      },
+      {
+        "label": "Vikings",
+        "value": "Vikings"
+      },
+      {
+        "label": "Villainess",
+        "value": "Villainess"
+      },
+      {
+        "label": "Virtual World",
+        "value": "Virtual World"
+      },
+      {
+        "label": "Volleyball",
+        "value": "Volleyball"
+      },
+      {
+        "label": "VTuber",
+        "value": "VTuber"
+      },
+      {
+        "label": "War",
+        "value": "War"
+      },
+      {
+        "label": "Werewolf",
+        "value": "Werewolf"
+      },
+      {
+        "label": "Witch",
+        "value": "Witch"
+      },
+      {
+        "label": "Work",
+        "value": "Work"
+      },
+      {
+        "label": "Wrestling",
+        "value": "Wrestling"
+      },
+      {
+        "label": "Writing",
+        "value": "Writing"
+      },
+      {
+        "label": "Wuxia",
+        "value": "Wuxia"
+      },
+      {
+        "label": "Yakuza",
+        "value": "Yakuza"
+      },
+      {
+        "label": "Yandere",
+        "value": "Yandere"
+      },
+      {
+        "label": "Youkai",
+        "value": "Youkai"
+      },
+      {
+        "label": "Yuri",
+        "value": "Yuri"
+      },
+      {
+        "label": "Zombie",
+        "value": "Zombie"
+      }
+    ],
+    "Format": [
+      {
+        "label": "Any Format",
+        "value": "Any Format"
+      },
+      {
+        "label": "TV",
+        "value": "TV"
+      },
+      {
+        "label": "TV short",
+        "value": "TV short"
+      },
+      {
+        "label": "Movie",
+        "value": "Movie"
+      },
+      {
+        "label": "Special",
+        "value": "Special"
+      },
+      {
+        "label": "OVA",
+        "value": "OVA"
+      },
+      {
+        "label": "ONA",
+        "value": "ONA"
+      },
+      {
+        "label": "Music",
+        "value": "Music"
+      }
+    ],
+    "Status": [
+      {
+        "label": "Any Status",
+        "value": "Any Status"
+      },
+      {
+        "label": "Finished",
+        "value": "Finished"
+      },
+      {
+        "label": "Releasing",
+        "value": "Releasing"
+      },
+      {
+        "label": "Not yet released",
+        "value": "Not yet released"
+      },
+      {
+        "label": "Cancelled",
+        "value": "Cancelled"
+      },
+      {
+        "label": "Hiatus",
+        "value": "Hiatus"
+      }
+    ],
+    "Year": [
+      {
+        "label": "Any year",
+        "value": "Any year"
+      },
+      {
+        "label": "2027",
+        "value": "2027"
+      },
+      {
+        "label": "2026",
+        "value": "2026"
+      },
+      {
+        "label": "2025",
+        "value": "2025"
+      },
+      {
+        "label": "2024",
+        "value": "2024"
+      },
+      {
+        "label": "2023",
+        "value": "2023"
+      },
+      {
+        "label": "2022",
+        "value": "2022"
+      },
+      {
+        "label": "2021",
+        "value": "2021"
+      },
+      {
+        "label": "2020",
+        "value": "2020"
+      },
+      {
+        "label": "2019",
+        "value": "2019"
+      },
+      {
+        "label": "2018",
+        "value": "2018"
+      },
+      {
+        "label": "2017",
+        "value": "2017"
+      },
+      {
+        "label": "2016",
+        "value": "2016"
+      },
+      {
+        "label": "2015",
+        "value": "2015"
+      },
+      {
+        "label": "2014",
+        "value": "2014"
+      },
+      {
+        "label": "2013",
+        "value": "2013"
+      },
+      {
+        "label": "2012",
+        "value": "2012"
+      },
+      {
+        "label": "2011",
+        "value": "2011"
+      },
+      {
+        "label": "2010",
+        "value": "2010"
+      },
+      {
+        "label": "2009",
+        "value": "2009"
+      },
+      {
+        "label": "2008",
+        "value": "2008"
+      },
+      {
+        "label": "2007",
+        "value": "2007"
+      },
+      {
+        "label": "2006",
+        "value": "2006"
+      },
+      {
+        "label": "2005",
+        "value": "2005"
+      },
+      {
+        "label": "2004",
+        "value": "2004"
+      },
+      {
+        "label": "2003",
+        "value": "2003"
+      },
+      {
+        "label": "2002",
+        "value": "2002"
+      },
+      {
+        "label": "2001",
+        "value": "2001"
+      },
+      {
+        "label": "2000",
+        "value": "2000"
+      },
+      {
+        "label": "1999",
+        "value": "1999"
+      },
+      {
+        "label": "1998",
+        "value": "1998"
+      },
+      {
+        "label": "1997",
+        "value": "1997"
+      },
+      {
+        "label": "1996",
+        "value": "1996"
+      },
+      {
+        "label": "1995",
+        "value": "1995"
+      },
+      {
+        "label": "1994",
+        "value": "1994"
+      },
+      {
+        "label": "1993",
+        "value": "1993"
+      },
+      {
+        "label": "1992",
+        "value": "1992"
+      },
+      {
+        "label": "1991",
+        "value": "1991"
+      },
+      {
+        "label": "1990",
+        "value": "1990"
+      },
+      {
+        "label": "1989",
+        "value": "1989"
+      },
+      {
+        "label": "1988",
+        "value": "1988"
+      },
+      {
+        "label": "1987",
+        "value": "1987"
+      },
+      {
+        "label": "1986",
+        "value": "1986"
+      },
+      {
+        "label": "1985",
+        "value": "1985"
+      },
+      {
+        "label": "1984",
+        "value": "1984"
+      },
+      {
+        "label": "1983",
+        "value": "1983"
+      },
+      {
+        "label": "1982",
+        "value": "1982"
+      },
+      {
+        "label": "1981",
+        "value": "1981"
+      },
+      {
+        "label": "1980",
+        "value": "1980"
+      },
+      {
+        "label": "1979",
+        "value": "1979"
+      },
+      {
+        "label": "1978",
+        "value": "1978"
+      },
+      {
+        "label": "1977",
+        "value": "1977"
+      },
+      {
+        "label": "1976",
+        "value": "1976"
+      },
+      {
+        "label": "1975",
+        "value": "1975"
+      },
+      {
+        "label": "1974",
+        "value": "1974"
+      },
+      {
+        "label": "1973",
+        "value": "1973"
+      },
+      {
+        "label": "1972",
+        "value": "1972"
+      },
+      {
+        "label": "1971",
+        "value": "1971"
+      },
+      {
+        "label": "1970",
+        "value": "1970"
+      },
+      {
+        "label": "1969",
+        "value": "1969"
+      },
+      {
+        "label": "1968",
+        "value": "1968"
+      },
+      {
+        "label": "1967",
+        "value": "1967"
+      },
+      {
+        "label": "1966",
+        "value": "1966"
+      },
+      {
+        "label": "1965",
+        "value": "1965"
+      },
+      {
+        "label": "1964",
+        "value": "1964"
+      },
+      {
+        "label": "1963",
+        "value": "1963"
+      },
+      {
+        "label": "1962",
+        "value": "1962"
+      },
+      {
+        "label": "1961",
+        "value": "1961"
+      },
+      {
+        "label": "1960",
+        "value": "1960"
+      },
+      {
+        "label": "1959",
+        "value": "1959"
+      },
+      {
+        "label": "1958",
+        "value": "1958"
+      },
+      {
+        "label": "1957",
+        "value": "1957"
+      },
+      {
+        "label": "1956",
+        "value": "1956"
+      },
+      {
+        "label": "1955",
+        "value": "1955"
+      },
+      {
+        "label": "1954",
+        "value": "1954"
+      },
+      {
+        "label": "1953",
+        "value": "1953"
+      },
+      {
+        "label": "1952",
+        "value": "1952"
+      },
+      {
+        "label": "1951",
+        "value": "1951"
+      },
+      {
+        "label": "1950",
+        "value": "1950"
+      },
+      {
+        "label": "1949",
+        "value": "1949"
+      },
+      {
+        "label": "1948",
+        "value": "1948"
+      },
+      {
+        "label": "1947",
+        "value": "1947"
+      },
+      {
+        "label": "1946",
+        "value": "1946"
+      },
+      {
+        "label": "1945",
+        "value": "1945"
+      },
+      {
+        "label": "1944",
+        "value": "1944"
+      },
+      {
+        "label": "1943",
+        "value": "1943"
+      },
+      {
+        "label": "1942",
+        "value": "1942"
+      },
+      {
+        "label": "1941",
+        "value": "1941"
+      },
+      {
+        "label": "1940",
+        "value": "1940"
+      }
+    ],
+    "Sort By": [
+      {
+        "label": "Popularity",
+        "value": "Popularity"
+      },
+      {
+        "label": "Least Popular",
+        "value": "Least Popular"
+      },
+      {
+        "label": "Highest Score",
+        "value": "Highest Score"
+      },
+      {
+        "label": "Lowest Score",
+        "value": "Lowest Score"
+      },
+      {
+        "label": "Title A-Z",
+        "value": "Title A-Z"
+      },
+      {
+        "label": "Title Z-A",
+        "value": "Title Z-A"
+      },
+      {
+        "label": "Newest Season",
+        "value": "Newest Season"
+      },
+      {
+        "label": "Oldest Season",
+        "value": "Oldest Season"
+      },
+      {
+        "label": "Most Episodes",
+        "value": "Most Episodes"
+      },
+      {
+        "label": "Fewest Episodes",
+        "value": "Fewest Episodes"
+      },
+      {
+        "label": "Longest Episodes",
+        "value": "Longest Episodes"
+      },
+      {
+        "label": "Shortest Episodes",
+        "value": "Shortest Episodes"
+      },
+      {
+        "label": "Latest Start Date",
+        "value": "Latest Start Date"
+      },
+      {
+        "label": "Earliest Start Date",
+        "value": "Earliest Start Date"
+      },
+      {
+        "label": "Latest End Date",
+        "value": "Latest End Date"
+      },
+      {
+        "label": "Earliest End Date",
+        "value": "Earliest End Date"
+      },
+      {
+        "label": "Recently Updated",
+        "value": "Recently Updated"
+      },
+      {
+        "label": "Least Recently Updated",
+        "value": "Least Recently Updated"
+      }
+    ]
+  }
+}

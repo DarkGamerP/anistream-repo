@@ -1,0 +1,75 @@
+{
+  "capturedApis": [
+    {
+      "method": "GET",
+      "url": "https://www.miruro.tv/api/account/session",
+      "requestBody": null,
+      "topLevelKeys": [
+        "user"
+      ],
+      "samplePreview": "{\"user\":null}"
+    },
+    {
+      "method": "GET",
+      "url": "https://www.miruro.tv/api/config",
+      "requestBody": null,
+      "topLevelKeys": [
+        "streaming",
+        "providerOrder",
+        "messages",
+        "mk"
+      ],
+      "samplePreview": "{\"streaming\":{\"icarus\":{\"label\":\"sun\",\"visible\":true,\"variantOrder\":[\"ssub\",\"sub\",\"dub\"],\"parent\":null,\"relationship\":null,\"proxy\":false},\"anikoto\":{\"label\":\"bee\",\"visible\":true,\"variantOrder\":[\"ssub\",\"sub\",\"dub\"],\"parent\":null,\"relationship\":null,\"proxy\":{\"rotate\":false,\"segments\":true},\"hls\":{\"segments\":{\"enabled\":true,\"origin\":\"https://qx-01.quavex.top\"},\"query\":{\"enabled\":true,\"params\":{\"skip\":\"8sG45\"}}}},\"kickassanime\":{\"label\":\"hop\",\"visible\":true,\"variantOrder\":[],\"parent\":null,\"relationship\":null,\"proxy\":{\"rotate\":false,\"segments\":true}},\"allmanga\":{\"label\":\"ally\",\"visible\":false,\"variantOrder\":[],\"parent\":null,\"relationship\":null,\"proxy\":false},\"animepahe\":{\"label\":\"kiwi\",\"visible\":"
+    },
+    {
+      "method": "GET",
+      "url": "https://www.miruro.tv/health",
+      "requestBody": null,
+      "topLevelKeys": [
+        "status",
+        "watching",
+        "timestamp",
+        "version",
+        "identity_version"
+      ],
+      "samplePreview": "{\"status\":\"ok\",\"watching\":{\"anime_id\":\"7oSZWutNHE2AGglkr7YdMEgEAPg9ZKjy\",\"viewers\":480},\"timestamp\":\"2026-12-08T03:20:15.722Z\",\"version\":\"1.16.6\",\"identity_version\":\"389523126712c4ee0a0f0f5ae3aca123020733651af7c5596d791a9c5ecac5c2\"}"
+    },
+    {
+      "method": "GET",
+      "url": "https://theanimecommunity.com/api/v1/episodes/mediaItemID?AniList_ID=16498&mediaType=anime&episodeChapterNumber=1",
+      "requestBody": null,
+      "topLevelKeys": [
+        "mediaItemID"
+      ],
+      "samplePreview": "{\"mediaItemID\":878}"
+    },
+    {
+      "method": "POST",
+      "url": "https://theanimecommunity.com/api/v1/auth/exchange_session",
+      "requestBody": "{}",
+      "topLevelKeys": [
+        "error"
+      ],
+      "samplePreview": "{\"error\":\"Session cookie is missing.\"}"
+    },
+    {
+      "method": "GET",
+      "url": "https://theanimecommunity.com/api/v1/comments/count?mediaItemID=878",
+      "requestBody": null,
+      "topLevelKeys": [
+        "count"
+      ],
+      "samplePreview": "{\"count\":1022}"
+    },
+    {
+      "method": "GET",
+      "url": "https://theanimecommunity.com/api/v1/comments/878?offset=0&sortBy=Top&limit=10",
+      "requestBody": null,
+      "topLevelKeys": [
+        "comments",
+        "hasMore"
+      ],
+      "samplePreview": "{\"comments\":[{\"commentID\":224330,\"mediaItemID\":878,\"postText\":\"{\\\"type\\\":\\\"doc\\\",\\\"content\\\":[{\\\"type\\\":\\\"paragraph\\\",\\\"content\\\":[{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\"idk y but im rewatching aot(!?) \\\"}]}]}\",\"replyCount\":31,\"createdAt\":\"2025-05-15T10:42:22.000Z\",\"updatedAt\":\"2026-12-01T14:27:37.000Z\",\"likes\":218,\"dislikes\":5,\"user\":{\"userID\":10,\"username\":\"Imported\",\"reaction\":null,\"profileImageTimestamp\":1763428813101,\"importedUsername\":\"whisperywolf\"},\"replies\":[{\"commentID\":224331,\"mediaItemID\":878,\"postText\":\"{\\\"type\\\":\\\"doc\\\",\\\"content\\\":[{\\\"type\\\":\\\"paragraph\\\",\\\"content\\\":[{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\"Me too \\\"}]}]}\",\"replyCount\":2,\"createdAt\":\"2025-05-15T10:42:22.000Z\",\"updatedAt\":\"2026-1"
+    }
+  ]
+}

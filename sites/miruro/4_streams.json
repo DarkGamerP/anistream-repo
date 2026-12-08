@@ -1,0 +1,102 @@
+{
+  "pageUrl": "https://www.miruro.tv/watch/7oSZWutNHE2AGglkr7YdMEgEAPg9ZKjy/attack-on-titan?ep=1&audio=dub",
+  "origin": "https://strm.cx",
+  "referer": "https://strm.cx/?embed=1",
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:161.0) Gecko/20100101 Firefox/161.0",
+  "cookies": "",
+  "streams": [
+    {
+      "url": "https://raven.leafshoreriver.top/m/AT6NzWWSuZpF8z8tFzxsmk-wExBHTxa_5VNzOqMJ-2doRbUOHDtnyxusuiMVlMvvRItYPIenV1Q4wpVf6SOp6pvPWvZwPjZXCQ2m_EzUlUzqdrkJNuWeaYqBM88cxSzOT5HGKZ8nV4cflHqYRgQaNR_HH5rReO4TNHhwPxNHshkFO02ld3DmlT6ML-xFwX0pScwqynRYtgMQqFJ0YdcjewfdA93ZKU2txZ4CCfXt0DmGoNzIcreFGB1IFFFLtAHYE1oVeeGt-P1IAX5xs2QuaemS-gMXntUCLquv1HNzcedFi8YBeaCLI6WWrNNn8CHja6D2a7iCJ1zGMw.m3u8",
+      "type": "MEDIA_STREAM",
+      "frameId": 36507222025,
+      "method": "GET",
+      "headers": {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:161.0) Gecko/20100101 Firefox/161.0",
+        "Referer": "https://strm.cx/?embed=1",
+        "Origin": "https://strm.cx"
+      },
+      "variants": [
+        {
+          "resolution": "1920x1080",
+          "bandwidth": 12705505,
+          "codecs": null,
+          "url": "https://raven.leafshoreriver.top/m/AUrUVYPueRXF3fASkVHvM1bxtkpj1MBDIkkFWHEbwXAhwpR4eThxFqR2a-JknjTUH1UQnZtwSlhCRiDqho52_qaLf-oxj8_4iFPPRfY422h9WUDpS8bqKG2ASh3riipzHCOM4Fsew1P0AssDhkY1NxAO-1P3t-zoV2EfxXWLd6cIOLL-yyYaIJgmMfNXUMMDcGRl6vSaLVn_ciQXR0CLQ75xqWUZscsvmWJBG39tZQgmZCrJUT36hZAcafXv6UlouKlpa63pjoM1xhSk8l5c44BAVialxH5dx7taTW1U7ljEmU7tCOU1j9gqGBWjTT4wyoy2CyXHq19BtQ.m3u8"
+        },
+        {
+          "resolution": "854x480",
+          "bandwidth": 2978336,
+          "codecs": null,
+          "url": "https://raven.leafshoreriver.top/m/AX2PR0U5QQHGv_fWCPsemvX4t8Bgqh14LGrgAaafmLglDNDaiZaYaZAkYhmMiGSamKofrHrkUxhPi0xzt8a6Lcu1AIQGW1-mEJMpIfmHOvcWRXcq8TJFlt9w5wq0yM6ZRV-bK_I6chdpSJi1Ue0NeO46dGkBUiILLdLFUcsA_Eg4gAr6DBXn_W7TcxEe-yKSW6ko-j1dIGc-dEhZ1MQvkVcc1qn_7JHJNgLq4m6vJSsCuY-FWIFKtdfv_eunxPo4KvcGT-ZxmmGQL6AzixdNLxxknrECidqkieebFpbHIXARv2UdntsarE1t04KZMAqFTscMFe-QKMxilw.m3u8"
+        }
+      ],
+      "hasSplitAudio": true,
+      "deliveryType": "HLS_MASTER"
+    },
+    {
+      "url": "https://raven.leafshoreriver.top/m/AU-82PXaWJtCl-XYH-Ny0cAhDBle4OPrCn-VXPy581osA6KgYXSGkwd_X06-CUovWCeEV8GPQl4_y0h4aX44RQ4lMnAhuzy1KA2nMmtBJLZpJwqO_Y_kOZ6O_QMh0xvWqOMnsusHgZ532n-_lfRSQU3LuozAAWDTklmifVfCvRptqCyjh0n5QipKrVk4DWrlJwGV1H7EPBKHKa44dhHinaQCQh797Q0hwSLNOm8Ba38epx-Qb4Zoeqyn8AhspNlrlHM-xG9mkzOI3abEngRtLxpMD13xNm6rwrhBdAq5O9Q44t2XpejD0EIkOcjQXv4ZEXN46C_Hv4c_Hw.m3u8",
+      "type": "MEDIA_STREAM",
+      "frameId": 36507222025,
+      "method": "GET",
+      "headers": {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:161.0) Gecko/20100101 Firefox/161.0",
+        "Referer": "https://strm.cx/?embed=1",
+        "Origin": "https://strm.cx"
+      },
+      "hasSplitAudio": false,
+      "deliveryType": "HLS_SINGLE"
+    },
+    {
+      "url": "https://strm.cx/?embed=1",
+      "type": "IFRAME_EMBED",
+      "frameId": 36507222025,
+      "method": "GET",
+      "headers": {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:161.0) Gecko/20100101 Firefox/161.0",
+        "Referer": "https://www.miruro.tv/"
+      },
+      "deliveryType": "IFRAME_EMBED"
+    },
+    {
+      "url": "https://theanimecommunity.com/embed-widget?v=mxe4bojx",
+      "type": "IFRAME_EMBED",
+      "frameId": 36507222026,
+      "method": "GET",
+      "headers": {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:161.0) Gecko/20100101 Firefox/161.0",
+        "Referer": "https://www.miruro.tv/"
+      },
+      "deliveryType": "IFRAME_EMBED"
+    }
+  ],
+  "playerControls": {
+    "audioOptions": [
+      {
+        "label": "Dub",
+        "active": false
+      }
+    ],
+    "servers": [],
+    "qualities": [
+      {
+        "label": "1080p"
+      },
+      {
+        "label": "480p"
+      }
+    ]
+  },
+  "streamRequirements": {
+    "supportsMultipleStreams": true,
+    "requiresCookies": false,
+    "cookieNames": [],
+    "requiresReferer": true,
+    "referer": "https://strm.cx/?embed=1",
+    "origin": "https://strm.cx",
+    "requiresAuthHeader": true,
+    "authHeaders": [
+      "Authorization"
+    ],
+    "hasExpiringUrlTokens": false,
+    "storageAuthKeys": []
+  }
+}

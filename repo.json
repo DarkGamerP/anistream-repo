@@ -1,0 +1,26 @@
+{
+  "repoId": "anistream-personal-repo",
+  "name": "AniStream Personal Sites",
+  "author": "your-github-username",
+  "version": 1,
+  "updatedAt": "2026-12-08",
+  "sites": [
+    {
+      "id": "miruro",
+      "name": "Miruro",
+      "baseUrl": "https://www.miruro.to",
+      "category": "anime",
+      "language": "en",
+      "version": 1,
+      "enabled": true,
+      "iconUrl": "https://www.miruro.to/favicon.ico",
+      "files": {
+        "searchDom": "sites/miruro/1_search_dom.json",
+        "filters": "sites/miruro/2_filters.json",
+        "watchDom": "sites/miruro/3_watch_dom.json",
+        "streams": "sites/miruro/4_streams.json",
+        "spaApis": "sites/miruro/5_spa_apis.json"
+      }
+    }
+  ]
+}

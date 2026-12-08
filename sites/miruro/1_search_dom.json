@@ -1,0 +1,143 @@
+{
+  "pageUrl": "https://www.miruro.tv/search?sort=-popularity",
+  "iframes": [],
+  "detectedGrids": [
+    {
+      "containerSelector": "div._styledCardItem_1wqff_1 > div._poster_1aqqk_3._classic_1aqqk_24",
+      "itemCount": 15,
+      "jsoupSelectors": {
+        "linkSelector": "div._frame_1aqqk_9.animSlideUp > div._imageWrapper_1aqqk_30 > a._cardLink_b7dvv_10",
+        "titleSelector": "div._frame_1aqqk_9.animSlideUp > div._imageWrapper_1aqqk_30 > a._cardLink_b7dvv_10",
+        "image": {
+          "selector": "div._frame_1aqqk_9.animSlideUp > div._imageWrapper_1aqqk_30 > a._cardLink_b7dvv_10 > img._image_1r2hh_1._image_1aqqk_30",
+          "attribute": "src",
+          "sampleUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx16498-buvcRTBx4NSm.jpg"
+        },
+        "visibleTagsSelector": null
+      },
+      "samples": [
+        {
+          "title": "",
+          "href": "/watch/7oSZWutNHE2AGglkr7YdMEgEAPg9ZKjy/attack-on-titan",
+          "thumbnail": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx16498-buvcRTBx4NSm.jpg",
+          "visibleTags": []
+        },
+        {
+          "title": "",
+          "href": "/watch/XD8XPqao7ASRqQuoIy128OCEq9ITZmzV/kimetsu-no-yaiba",
+          "thumbnail": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx101922-WBsBl0ClmgYL.jpg",
+          "visibleTags": []
+        },
+        {
+          "title": "",
+          "href": "/watch/ZxFoNyLCV2Yp4V_LP6BiO4bJI0HlYKBY/jujutsu-kaisen",
+          "thumbnail": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx113415-LHBAeoZDIsnF.jpg",
+          "visibleTags": []
+        }
+      ]
+    },
+    {
+      "containerSelector": "div._poster_1aqqk_3._classic_1aqqk_24 > div._frame_1aqqk_9.animSlideUp",
+      "itemCount": 15,
+      "jsoupSelectors": {
+        "linkSelector": "div._imageWrapper_1aqqk_30 > a._cardLink_b7dvv_10",
+        "titleSelector": "div._imageWrapper_1aqqk_30 > a._cardLink_b7dvv_10",
+        "image": {
+          "selector": "div._imageWrapper_1aqqk_30 > a._cardLink_b7dvv_10 > img._image_1r2hh_1._image_1aqqk_30",
+          "attribute": "src",
+          "sampleUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx16498-buvcRTBx4NSm.jpg"
+        },
+        "visibleTagsSelector": null
+      },
+      "samples": [
+        {
+          "title": "",
+          "href": "/watch/7oSZWutNHE2AGglkr7YdMEgEAPg9ZKjy/attack-on-titan",
+          "thumbnail": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx16498-buvcRTBx4NSm.jpg",
+          "visibleTags": []
+        },
+        {
+          "title": "",
+          "href": "/watch/XD8XPqao7ASRqQuoIy128OCEq9ITZmzV/kimetsu-no-yaiba",
+          "thumbnail": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx101922-WBsBl0ClmgYL.jpg",
+          "visibleTags": []
+        },
+        {
+          "title": "",
+          "href": "/watch/ZxFoNyLCV2Yp4V_LP6BiO4bJI0HlYKBY/jujutsu-kaisen",
+          "thumbnail": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx113415-LHBAeoZDIsnF.jpg",
+          "visibleTags": []
+        }
+      ]
+    },
+    {
+      "containerSelector": "div._frame_1aqqk_9.animSlideUp > div._imageWrapper_1aqqk_30",
+      "itemCount": 15,
+      "jsoupSelectors": {
+        "linkSelector": "a._cardLink_b7dvv_10",
+        "titleSelector": "a._cardLink_b7dvv_10",
+        "image": {
+          "selector": "a._cardLink_b7dvv_10 > img._image_1r2hh_1._image_1aqqk_30",
+          "attribute": "src",
+          "sampleUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx16498-buvcRTBx4NSm.jpg"
+        },
+        "visibleTagsSelector": null
+      },
+      "samples": [
+        {
+          "title": "",
+          "href": "/watch/7oSZWutNHE2AGglkr7YdMEgEAPg9ZKjy/attack-on-titan",
+          "thumbnail": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx16498-buvcRTBx4NSm.jpg",
+          "visibleTags": []
+        },
+        {
+          "title": "",
+          "href": "/watch/XD8XPqao7ASRqQuoIy128OCEq9ITZmzV/kimetsu-no-yaiba",
+          "thumbnail": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx101922-WBsBl0ClmgYL.jpg",
+          "visibleTags": []
+        },
+        {
+          "title": "",
+          "href": "/watch/ZxFoNyLCV2Yp4V_LP6BiO4bJI0HlYKBY/jujutsu-kaisen",
+          "thumbnail": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx113415-LHBAeoZDIsnF.jpg",
+          "visibleTags": []
+        }
+      ]
+    },
+    {
+      "containerSelector": "div._imageWrapper_1aqqk_30 > a._cardLink_b7dvv_10",
+      "itemCount": 15,
+      "jsoupSelectors": {
+        "linkSelector": "self (a[href])",
+        "titleSelector": "self",
+        "image": {
+          "selector": "img._image_1r2hh_1._image_1aqqk_30",
+          "attribute": "src",
+          "sampleUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx16498-buvcRTBx4NSm.jpg"
+        },
+        "visibleTagsSelector": null
+      },
+      "samples": [
+        {
+          "title": "",
+          "href": "/watch/7oSZWutNHE2AGglkr7YdMEgEAPg9ZKjy/attack-on-titan",
+          "thumbnail": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx16498-buvcRTBx4NSm.jpg",
+          "visibleTags": []
+        },
+        {
+          "title": "",
+          "href": "/watch/XD8XPqao7ASRqQuoIy128OCEq9ITZmzV/kimetsu-no-yaiba",
+          "thumbnail": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx101922-WBsBl0ClmgYL.jpg",
+          "visibleTags": []
+        },
+        {
+          "title": "",
+          "href": "/watch/ZxFoNyLCV2Yp4V_LP6BiO4bJI0HlYKBY/jujutsu-kaisen",
+          "thumbnail": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx113415-LHBAeoZDIsnF.jpg",
+          "visibleTags": []
+        }
+      ]
+    }
+  ],
+  "pagination": null
+}
