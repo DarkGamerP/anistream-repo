@@ -13,6 +13,15 @@
     },
     {
       "method": "GET",
+      "url": "https://hianime.fm/api/theme/anime/qtip?animeId=890",
+      "requestBody": null,
+      "topLevelKeys": [
+        "html"
+      ],
+      "samplePreview": "{\"html\":\"<div class=\\\"pre-qtip-content\\\">\\n    <div class=\\\"pre-qtip-title\\\">Tokyo Ghoul</div>\\n    <div class=\\\"pre-qtip-detail\\\">\\n                <span class=\\\"pqd-li mr-3\\\"><i class=\\\"fas fa-star mr-1 text-warning\\\"></i>7.82</span>\\n        \\n        <span class=\\\"pqd-li\\\">\\n            <div class=\\\"tick\\\">\\n                <div class=\\\"tick-item tick-quality\\\">HD</div>\\n                                <div class=\\\"tick-item tick-sub\\\"><i class=\\\"fas fa-closed-captioning mr-1\\\"></i>12</div>\\n                                                <div class=\\\"tick-item tick-dub\\\"><i class=\\\"fas fa"
+    },
+    {
+      "method": "GET",
       "url": "https://hianime.fm/api/theme/auth/state?anime_id=240",
       "requestBody": null,
       "topLevelKeys": [
@@ -73,7 +82,19 @@
       "topLevelKeys": [
         "key"
       ],
-      "samplePreview": "{\"key\":\"678a347ff2266e8f613c10\"}"
+      "samplePreview": "{\"key\":\"67a60e414e266e3f9db31f\"}"
+    },
+    {
+      "method": "POST",
+      "url": "https://wisp.pulledaliipoeniobate.cyou/gd/157490?md=eyJzIjoiMTUzNng4NjQiLCJiIjoiOTc3eDU1MCIsInIiOiJodHRwczovL2hpYW5pbWUuZm0vIiwicSI6Imh0dHBzOi8vem9rb2FuaW1lLnZpZGVvL3N0cmVhbS9tYWwvMTY0OTgvMS9zdWI%2FYXV0b3N0YXJ0PXRydWUmYXNpPTAmYXV0b25leHQ9MCIsImgiOjYzMzMsInQiOi0zMzAsInoiOjE5MDMsImsiOjAsInUiOiIiLCJmIjp0cnVlLCJ3aCI6Ijk3N3g1NTAiLCJpaCI6IjEzODB4OTkyIiwiZSI6IjcyeWg4b2d4ZTN1ZDFzbCIsIm8iOnRydWUsIm0iOjE3OTY3MTk1MTYyMDYsInciOiIlN0IlMjJ0aXRsZSUyMiUzQSUyMlBsYXllciUyMiUyQyUyMmtleXdvcmRzJTIyJTNBJTVCJTVEJTJDJTIydG9wd29yZHMlMjIlM0ElNUIlNUQlN0QiLCJ0cyI6NSwicHIiOjEsImhjIjo4LCJibCI6LTEsImJjIjozLCJ2diI6Ikdvb2dsZSBJbmMuIChOVklESUEpIiwidnIiOiJBTkdMRSAoTlZJRElBLCBOVklESUEgR2VGb3JjZSBHVFggOTgwIERpcmVjdDNEMTEgdnNfNV8wIHBzXzVfMCksIG9yIHNpbWlsYXIiLCJhYyI6MywiY3QiOiJ1bmtub3duIiwiY2V0IjoidW5rbm93biIsImNkbG0iOi0xLCJjZGwiOi0xLCJjcnR0IjotMSwidG1zIjoxLCJjZSI6dHJ1ZSwiY2QiOjI0LCJvciI6ImxhbmRzY2FwZS1wcmltYXJ5IiwiZHQiOmZhbHNlLCJjbSI6eyJobCI6NCwibWRjIjowLCJtaSI6IiIsInBtaSI6IiIsInB0Ijoibm9uZSIsInNkIjowLCJzdmMiOjAsInN4eSI6IjMsMyJ9fQ&fc=Rz75equ-d35Hoqog2WtMiA&pr=ZaZUfRWZLMxqHpxh193F0RH35Z90NwXY4fwrHe8gR1A&pmf=Qzdq3VOSSo3jTmjqiZ0Xpw",
+      "requestBody": "{\"tvc\":0,\"tvcd\":0,\"round\":0,\"exclude\":{},\"include\":{},\"oExclude\":{},\"oInclude\":{}}",
+      "topLevelKeys": [
+        "url",
+        "ttl",
+        "bid",
+        "domains"
+      ],
+      "samplePreview": "{\"url\":\"https://yw.unfetedaloofly.click/cx/y*uePTgDRfi7V4DBgkHy5z_PNYBED2uu3HJFN78uDjpo8oSujIr1AcJHsr3gKgIKqeVbUQWlgkpfyl91YLAljs55xWJy1UUZRujkTAOnl6NlcPWUW36fpQHNm0RWmnRhnzPCej78S6FjSvdM9kMAsPqAAMUG6B1uohTGbyjYz6n1_TQZ4yadyzoEjth8m1JyPCZMQIl9sz6ReO3SquWqUZKVwntLbAktYmTABhNObjnmoMU19dXLlQxDSe72XSj0kpNNf6ncPjBB9Q*FY6guO_*hMrv6bYvmLFctLljtr0gHCon2NJ5vLwg9slwEyKZwG5tRxo6ZkbDVekterV9Fmq6z8RdvmxYWXTFsNRSBg81f6ym8FMf5RbUY5BIOFGR5yDcYhV2XxWk5l9mmvsZhnIoAOjkg0ueWJRQ2waMQkLjGhCN*m2fxo_s*4AUiu16M91jXpFFTT7yNhlA*b1kzLY1z5KaI_XQaSj9z*CFIZqh2xCfFALYQCP*2zX*IlO4uE*qc89KrVWSJugWdrobb2vh2ZZ2530wJVE74yN_RuxGHN"
     }
   ]
 }
