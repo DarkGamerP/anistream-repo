@@ -1,14 +1,15 @@
 {
   "pageUrl": "https://reanime.cz/watch/one-piece-xamk74?ep=1&lang=sub",
+  "singleVideoMode": false,
   "iframes": [
     {
       "id": "video-player",
-      "src": "https://flixcloud.cc/e/t1l0mvvm0a03?v=2&autoPlay=true&skI=false&skO=false&project_r_ts=1796737490755"
+      "src": "https://flixcloud.cc/e/t1l0mvvm0a03?v=2&autoPlay=true&skI=false&skO=false&project_r_ts=1796739609381"
     }
   ],
   "detectedGrids": [
     {
-      "containerSelector": "div.no-scrollbar > a.episode-grid-stagger",
+      "containerSelector": "[class*=\"episode\"] a[href*=\"?ep=\"]",
       "itemCount": 100,
       "jsoupSelectors": {
         "linkSelector": "a.episode-grid-stagger, a[href*='?ep=']",

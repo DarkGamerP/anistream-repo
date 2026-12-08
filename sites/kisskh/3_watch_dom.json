@@ -1,5 +1,6 @@
 {
   "pageUrl": "",
+  "singleVideoMode": true,
   "iframes": [],
   "detectedGrids": [],
   "pagination": null

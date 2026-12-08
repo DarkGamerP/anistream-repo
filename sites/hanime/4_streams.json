@@ -1,18 +1,30 @@
 {
   "pageUrl": "https://hanime.tv/videos/hentai/shounen-ga-otona-ni-natta-natsu-4",
   "origin": "https://hanime.tv",
-  "referer": "https://engine.trialhd.com/",
+  "referer": "https://cdn.banhq.com/html/7/3/731af6f5119b81e94d765b9c0a641251.html",
   "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:134.0) Gecko/20100101 Firefox/134.0",
   "cookies": "",
   "streams": [
     {
-      "url": "https://cdn.trialhd.com/vjCoTs-poVlE2qOprBgBug/1797465600/mv53n_sb28xzy8.mp4",
+      "url": "https://cdn.banhq.com/mp4/e/2/e222aca3de50a20feacfeba5d4f4a55e.mp4",
       "type": "mp4",
       "deliveryType": "MP4",
       "variants": [],
-      "frameUrl": "https://engine.trialhd.com/?858946311&iframe&sizes=300x250",
+      "frameUrl": "https://cdn.banhq.com/html/7/3/731af6f5119b81e94d765b9c0a641251.html",
       "headers": {
-        "Referer": "https://engine.trialhd.com/",
+        "Referer": "https://cdn.banhq.com/html/7/3/731af6f5119b81e94d765b9c0a641251.html",
+        "Origin": "",
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:134.0) Gecko/20100101 Firefox/134.0"
+      }
+    },
+    {
+      "url": "https://hanime.tv/hls/3616/vdbp2yy8tc2jfhbjsbt2z8dlfqZlncccb80AA6126mkcqhx795xw3sgv86nxtbfd88hxys6yh28m15xcqqf4nhz5tqx84v9hq9dA0AyAp4zxm30sdtsndr1w2ng8rt0dnq",
+      "type": "m3u8",
+      "deliveryType": "HLS_SINGLE",
+      "variants": [],
+      "frameUrl": "https://hanime.tv/videos/hentai/shounen-ga-otona-ni-natta-natsu-4",
+      "headers": {
+        "Referer": "https://hanime.tv/videos/hentai/shounen-ga-otona-ni-natta-natsu-4",
         "Origin": "",
         "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:134.0) Gecko/20100101 Firefox/134.0"
       }
@@ -37,11 +49,11 @@
     ]
   },
   "streamRequirements": {
-    "supportsMultipleStreams": false,
+    "supportsMultipleStreams": true,
     "requiresCookies": false,
     "cookieNames": [],
     "requiresReferer": true,
-    "referer": "https://engine.trialhd.com/",
+    "referer": "https://cdn.banhq.com/html/7/3/731af6f5119b81e94d765b9c0a641251.html",
     "origin": "",
     "requiresAuthHeader": false,
     "authHeaders": [],

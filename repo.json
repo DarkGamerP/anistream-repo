@@ -25,18 +25,18 @@
     {
       "id": "hianime",
       "name": "HiAnime",
-      "baseUrl": "https://hianime.fm",
+      "baseUrl": "https://hianime.at",
       "mirrors": [
-        "https://hianime.at",
+        "https://hianime.fm",
         "https://hianimes.se",
         "https://hianime.ro",
         "https://aniwatchtv.to"
       ],
       "category": "anime",
       "language": "en",
-      "version": 6,
+      "version": 7,
       "enabled": true,
-      "iconUrl": "https://hianime.fm/favicon.ico",
+      "iconUrl": "https://hianime.at/favicon.ico",
       "files": {
         "searchDom": "sites/hianime/1_search_dom.json",
         "filters": "sites/hianime/2_filters.json",
@@ -55,7 +55,7 @@
       ],
       "category": "anime",
       "language": "en",
-      "version": 2,
+      "version": 3,
       "enabled": true,
       "iconUrl": "https://reanime.to/favicon.ico",
       "files": {
@@ -95,7 +95,7 @@
       ],
       "category": "anime",
       "language": "en",
-      "version": 2,
+      "version": 3,
       "enabled": true,
       "iconUrl": "https://hanime.tv/favicon.ico",
       "files": {
@@ -104,6 +104,27 @@
         "watchDom": "sites/hanime/3_watch_dom.json",
         "streams": "sites/hanime/4_streams.json",
         "spaApis": "sites/hanime/5_spa_apis.json"
+      }
+    },
+    {
+      "id": "asiaflix",
+      "name": "AsiaFlix",
+      "baseUrl": "https://asiaflix.in",
+      "mirrors": [
+        "https://asiaflix.org",
+        "https://asiaflix.net"
+      ],
+      "category": "anime",
+      "language": "en",
+      "version": 1,
+      "enabled": true,
+      "iconUrl": "https://asiaflix.in/favicon.ico",
+      "files": {
+        "searchDom": "sites/asiaflix/1_search_dom.json",
+        "filters": "sites/asiaflix/2_filters.json",
+        "watchDom": "sites/asiaflix/3_watch_dom.json",
+        "streams": "sites/asiaflix/4_streams.json",
+        "spaApis": "sites/asiaflix/5_spa_apis.json"
       }
     }
   ]

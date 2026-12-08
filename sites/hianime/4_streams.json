@@ -1,41 +1,10 @@
 {
   "pageUrl": "https://hianime.fm/watch/attack-on-titan-240?ep=4402",
-  "origin": "https://zokoanime.video",
-  "referer": "https://zokoanime.video/",
+  "origin": "https://hianime.fm",
+  "referer": "https://hianime.fm/watch/attack-on-titan-240?ep=4402",
   "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:134.0) Gecko/20100101 Firefox/134.0",
-  "cookies": "GL_UI4=eJw9jctOhTAYBrmDF0i%2BhAfwEVqkpFs3voJL0tKfYxXoSakcfXuJC3ezmMlEUZS0NeKjaJB%2BKYEnzuUge9FJ1k9SdVrLYRBMC8l4J%2BZZ4M7uY1B6oZCh2lflwxiODLn2ajM18tUZWmqU2rvbTr5NkW1qJZSv1tPsvk9DfTiPlD%2F3J9vt5JghcXubNhXKN7uZs2zukXDWPBYRHq6LCrPz62hNESO%2FeGUI8QuqSQW6OP%2BD0tD%2BGdwVcIsZ%2F%2F2%2FcXrjDIWhw06E3IV38r%2BjPUIY; GL_UI4=eJw9jctOhTAYBrmDF0i%2BhAfwEVqkpFs3voJL0tKfYxXoSakcfXuJC3ezmMlEUZS0NeKjaJB%2BKYEnzuUge9FJ1k9SdVrLYRBMC8l4J%2BZZ4M7uY1B6oZCh2lflwxiODLn2ajM18tUZWmqU2rvbTr5NkW1qJZSv1tPsvk9DfTiPlD%2F3J9vt5JghcXubNhXKN7uZs2zukXDWPBYRHq6LCrPz62hNESO%2FeGUI8QuqSQW6OP%2BD0tD%2BGdwVcIsZ%2F%2F2%2FcXrjDIWhw06E3IV38r%2BjPUIY; XSRF-TOKEN=eyJpdiI6IisrNVFlOURST2Q3MTRwZlhCaFV2QXc9PSIsInZhbHVlIjoiUVVsYWM0T0k5d0lqSjdhQTFmeUFOUHVmRk15ejduUlpnZGwweURmbU9Nc3U4U0VoaVZDUDlaWm15TDZmVW1OOGhWMUN4SzlHNmFEWFRjL09hVUlvOHUrbXJiZkl0Q1RyZkhvMDU0QUU2Nzg4Ujdtc2RrcTFTbm1TUTJ6MzE5TUkiLCJtYWMiOiIwYzRmOWZlNDQzZWVkOWE0NTViZGU0NDY0NzRmYzQ5MmUwZDdmMjk0Njg1ZGEzODFkNTNmYjA3NWFiNzRlNDJmIiwidGFnIjoiIn0%3D; hianime-session=eyJpdiI6IlI5VmhNRjNjYVZZU2dXQmlsSW9DQ3c9PSIsInZhbHVlIjoiZVczeEw5TlpPM2FXd3JjWmhwK2MyVVhsUEw5R1c5WEdsMTduWC9udUdQSlpVWnRTWUV1a0kvNW9wOWtqeGZ0aDlTbE13NFY1dERibWhLZVdldUZLSElNWnpRWVpIdm5SQWdjSEIrRDYwTEMwdlQxQS9xSnNGUHQwMkFIVk1YZUoiLCJtYWMiOiJlMGFlMmJhZjE2ZTZlNWQyMDcxYzZiOTZhNWMxNTc1NGQyYzg3MTA5M2E0YjI4NTY5NzY2YjUxMGU5N2MyMzU2IiwidGFnIjoiIn0%3D",
-  "streams": [
-    {
-      "url": "https://hls.dramahot.top/p/scxqicy/me0srwfivs/ibe6onw2kd/sr5zlp1810dncn/master.m3u8?v=743966f4b8",
-      "type": "m3u8",
-      "deliveryType": "HLS_MASTER",
-      "variants": [
-        {
-          "resolution": "1920x1080",
-          "bandwidth": 5300000,
-          "url": "https://hls.dramahot.top/p/scxqicy/me0srwfivs/ibe6onw2kd/sr5zlp1810dncn/1080/index.m3u8"
-        }
-      ],
-      "frameUrl": "https://zokoanime.video/stream/mal/16498/1/sub?autostart=true&asi=0&autonext=0",
-      "headers": {
-        "Referer": "https://zokoanime.video/",
-        "Origin": "https://zokoanime.video",
-        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:134.0) Gecko/20100101 Firefox/134.0"
-      }
-    },
-    {
-      "url": "https://hls.dramahot.top/p/scxqicy/me0srwfivs/ibe6onw2kd/sr5zlp1810dncn/1080/index.m3u8",
-      "type": "m3u8",
-      "deliveryType": "HLS_SINGLE",
-      "variants": [],
-      "frameUrl": "https://zokoanime.video/stream/mal/16498/1/sub?autostart=true&asi=0&autonext=0",
-      "headers": {
-        "Referer": "https://zokoanime.video/",
-        "Origin": "https://zokoanime.video",
-        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:134.0) Gecko/20100101 Firefox/134.0"
-      }
-    }
-  ],
+  "cookies": "XSRF-TOKEN=eyJpdiI6Ii9DR05maHJDY3loV2k2c2ZDN0F5ckE9PSIsInZhbHVlIjoic0duM0lmWmhzL01rdENSV0o1NmY4V2dUanI5akJNWktWSXJDaDZ0R3NmeTRjTEVLR1FmckZ2Uk1KMW9rQjJ0MUFvaWpaTUlNNytXYUU4WWVQOEMzaTZqYkYyWk5xb2c0YmVDMGp2d3lUSXk0UkE3YlRWZHlSTUFPaWVyakN6dEEiLCJtYWMiOiJhZDQ4NzAxNTRkNzM0MjJhOTdiNjhjNTU4NzQ2Y2I2ZjU3ODI4MDFiMWI3NGExN2U2Y2M3YWQwYzVmMjgyMThlIiwidGFnIjoiIn0%3D; hianime-session=eyJpdiI6IkxNdEZrQVYvdDN4QWdyMGhDU1drT0E9PSIsInZhbHVlIjoiSTV2SEt4dDFVQVlGaGVTY0paOW5mSElHZm9sRXFMamhNZTlpbzN4dklleWhIbHZVOW0xVkxRTzlWOEdONGVVemNVN21RMTh2TGtWQzZPamZIdHFndS9YbWZuV2ZEcUlxN25hbm8xMDNsUnhDWStuNDdVdTNUTDF0UitlUFNlY3IiLCJtYWMiOiJkZDVlZTFjOTE2ZGFlMWVhZTJmMWQyMzQ4NjMwN2VhNzc4NWQ1OWY2ZGI2ODJmZmQyMWEwMTg5NDQ0NWMzOWM1IiwidGFnIjoiIn0%3D",
+  "streams": [],
   "playerControls": {
     "audioOptions": [
       {
@@ -79,30 +48,18 @@
         "audio": "Dub"
       }
     ],
-    "qualities": [
-      {
-        "label": "360p"
-      },
-      {
-        "label": "720p"
-      },
-      {
-        "label": "1080p"
-      }
-    ]
+    "qualities": []
   },
   "streamRequirements": {
-    "supportsMultipleStreams": true,
+    "supportsMultipleStreams": false,
     "requiresCookies": true,
     "cookieNames": [
-      "GL_UI4",
-      "GL_UI4",
       "XSRF-TOKEN",
       "hianime-session"
     ],
-    "requiresReferer": true,
-    "referer": "https://zokoanime.video/",
-    "origin": "https://zokoanime.video",
+    "requiresReferer": false,
+    "referer": "",
+    "origin": "",
     "requiresAuthHeader": false,
     "authHeaders": [],
     "hasExpiringUrlTokens": false,

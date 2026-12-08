@@ -2,7 +2,8 @@
   "siteOrigin": "https://kisskh.is",
   "searchUrlPattern": "https://kisskh.is/search?keyword={query}",
   "filterParamKeys": [
-    "carousel-list"
+    "carousel-list",
+    "tags"
   ],
   "forms": [],
   "dropdowns": [],
@@ -24,28 +25,32 @@
           "value": "The Remarried Empress"
         },
         {
+          "label": "Hook Your Heart (2026)",
+          "value": "Hook Your Heart (2026)"
+        },
+        {
+          "label": "kiDnap GAME (2026)",
+          "value": "kiDnap GAME (2026)"
+        },
+        {
           "label": "Shrouding The Heavens",
           "value": "Shrouding The Heavens"
-        },
-        {
-          "label": "Signal: Part 2",
-          "value": "Signal: Part 2"
-        },
-        {
-          "label": "Desire in Reverie (2026)",
-          "value": "Desire in Reverie (2026)"
         }
       ]
     }
   ],
-  "totalTagsFound": 6,
+  "totalTagsFound": 10,
   "tagsAndCategories": [
     "Yunchu's Vengeance (2026)",
     "The Melody of Love (2026)",
     "The Remarried Empress",
+    "Hook Your Heart (2026)",
+    "kiDnap GAME (2026)",
     "Shrouding The Heavens",
-    "Signal: Part 2",
-    "Desire in Reverie (2026)"
+    "Yunchu's Vengeance",
+    "The Melody of Love",
+    "Hook Your Heart",
+    "kiDnap GAME"
   ],
   "filterGroups": {
     "carousel-list": [
@@ -62,16 +67,42 @@
         "value": "The Remarried Empress"
       },
       {
+        "label": "Hook Your Heart (2026)",
+        "value": "Hook Your Heart (2026)"
+      },
+      {
+        "label": "kiDnap GAME (2026)",
+        "value": "kiDnap GAME (2026)"
+      },
+      {
         "label": "Shrouding The Heavens",
         "value": "Shrouding The Heavens"
+      }
+    ],
+    "Tags": [
+      {
+        "label": "Yunchu's Vengeance",
+        "value": "yunchu's-vengeance"
       },
       {
-        "label": "Signal: Part 2",
-        "value": "Signal: Part 2"
+        "label": "The Melody of Love",
+        "value": "the-melody-of-love"
       },
       {
-        "label": "Desire in Reverie (2026)",
-        "value": "Desire in Reverie (2026)"
+        "label": "The Remarried Empress",
+        "value": "the-remarried-empress"
+      },
+      {
+        "label": "Hook Your Heart",
+        "value": "hook-your-heart"
+      },
+      {
+        "label": "kiDnap GAME",
+        "value": "kidnap-game"
+      },
+      {
+        "label": "Shrouding The Heavens",
+        "value": "shrouding-the-heavens"
       }
     ]
   }

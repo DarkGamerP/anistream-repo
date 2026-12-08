@@ -1,5 +1,6 @@
 {
   "pageUrl": "https://hydrahd.org/",
+  "requiresJsRender": true,
   "iframes": [],
   "detectedGrids": [],
   "pagination": null

@@ -1,6 +1,12 @@
 {
-  "pageUrl": "",
-  "iframes": [],
+  "pageUrl": "https://asiaflix.in/drama/our-first-love-2/episode-1",
+  "singleVideoMode": true,
+  "iframes": [
+    {
+      "id": "",
+      "src": "https://vidup.to/tv/340658/1/1?theme=1DB954&autoPlay=true&sub=en&nextButton=false&autoNext=false"
+    }
+  ],
   "detectedGrids": [],
   "pagination": null
 }

@@ -1,13 +1,14 @@
 {
   "pageUrl": "https://reanime.cz/search?q=One%20Piece",
+  "requiresJsRender": false,
   "iframes": [],
   "detectedGrids": [
     {
-      "containerSelector": "div.c-1lw77zl > div",
+      "containerSelector": "div.c-1lw77zl > div.c-1lw77zl",
       "itemCount": 36,
-      "strategy": 5,
+      "strategy": 6,
       "jsoupSelectors": {
-        "linkSelector": "a[href]",
+        "linkSelector": "a.c-yufc76[href]",
         "titleSelector": "h3",
         "image": {
           "selector": "img.object-cover, img",

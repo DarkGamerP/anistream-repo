@@ -2,44 +2,6 @@
   "capturedApis": [
     {
       "method": "GET",
-      "url": "https://firebase.googleapis.com/v1alpha/projects/-/apps/1:769095292978:web:09148f50fdfdcc43bcc42b/webConfig",
-      "requestBody": null,
-      "topLevelKeys": [
-        "projectId",
-        "appId",
-        "storageBucket",
-        "locationId",
-        "authDomain",
-        "messagingSenderId",
-        "measurementId"
-      ],
-      "samplePreview": "{\"projectId\":\"kisskh-ddce8\",\"appId\":\"1:769095292978:web:09148f50fdfdcc43bcc42b\",\"storageBucket\":\"kisskh-ddce8.appspot.com\",\"locationId\":\"asia-southeast1\",\"authDomain\":\"kisskh-ddce8.firebaseapp.com\",\"messagingSenderId\":\"769095292978\",\"measurementId\":\"G-R3CRN9FY5Q\"}"
-    },
-    {
-      "method": "POST",
-      "url": "https://firebaseinstallations.googleapis.com/v1/projects/kisskh-ddce8/installations",
-      "requestBody": "{\"fid\":\"fHqq80-0zOrKPkhzVNewjT\",\"authVersion\":\"FIS_v2\",\"appId\":\"1:769095292978:web:09148f50fdfdcc43bcc42b\",\"sdkVersion\":\"w:0.5.8\"}",
-      "topLevelKeys": [
-        "name",
-        "fid",
-        "refreshToken",
-        "authToken"
-      ],
-      "samplePreview": "{\"name\":\"projects/769095292978/installations/fHqq80-0zOrKPkhzVNewjT\",\"fid\":\"fHqq80-0zOrKPkhzVNewjT\",\"refreshToken\":\"3_AS3qfwJN6xhgz4LYhAU-Is1KUP1lzx3BDuKAAfmNSf5nZ8YG2GxtbsbzxO0X76HMElNgLw3TNva5T0BD-HvovdbBrvvWdIRnG06igDBkHSR8Cg\",\"authToken\":{\"token\":\"eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJhcHBJZCI6IjE6NzY5MDk1MjkyOTc4OndlYjowOTE0OGY1MGZkZmRjYzQzYmNjNDJiIiwiZXhwIjoxNzk3MzQyNDkxLCJmaWQiOiJmSHFxODAtMHpPcktQa2h6Vk5ld2pUIiwicHJvamVjdE51bWJlciI6NzY5MDk1MjkyOTc4fQ.AB2LPV8wRgIhAMNBmNjhLGxLm6bXUkyzOJx0G3JlWTS7fg7xUl-jsEJQAiEA3kcPO0k4Vc9OGGrRwCGvQgWn9u6Y8z0y__NvrvOZAuM\",\"expiresIn\":\"604800s\"}}"
-    },
-    {
-      "method": "POST",
-      "url": "https://firebaseremoteconfig.googleapis.com/v1/projects/kisskh-ddce8/namespaces/firebase:fetch?key=AIzaSyDqUh3Yo8fDkr09_zguzhGpDn71ftdpw-M",
-      "requestBody": "{\"sdk_version\":\"9.6.11\",\"app_instance_id\":\"fHqq80-0zOrKPkhzVNewjT\",\"app_instance_id_token\":\"eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJhcHBJZCI6IjE6NzY5MDk1MjkyOTc4OndlYjowOTE0OGY1MGZkZmRjYzQzYmNjNDJiIiwiZXhwIjoxNzk3MzQyNDkxLCJmaWQiOiJmSHFxODAtMHpPcktQa2h6Vk5ld2pUIiwicHJvamVjdE51bWJlciI6NzY5MDk1MjkyOTc4fQ.AB2LPV8wRgIhAMNBmNjhLGxLm6bXUkyzOJx0G3JlWTS7fg7xUl-jsEJQAiEA3kcPO0k4Vc9OGGrRwCGvQgWn9u6Y8z0y__NvrvOZAuM\",\"app_id\":\"1:769095292978:web:09148f50fdfdcc43bcc42b\",\"language_code\":\"en-US\"}",
-      "topLevelKeys": [
-        "entries",
-        "state",
-        "templateVersion"
-      ],
-      "samplePreview": "{\"entries\":{\"ads\":\"//hilqx.com/5/10541201\",\"app\":\"https://t.kisskh.la/app\",\"appId\":\"me.kisskh.juii\",\"fb_page_info\":\"Help like our Facebook page to get new update and support us.\",\"ms\":\"https://m.me/941528725716685\",\"pg\":\"https://www.facebook.com/profile.php?id=61586575193072\",\"sandbox_notic\":\"Pop ads only have frequency of 1 pop per 1 hour.\",\"version\":\"3.4\",\"video_notice\":\"Pop ads only have frequency of 1 pop per 1 hour.\"},\"state\":\"UPDATE\",\"templateVersion\":\"66\"}"
-    },
-    {
-      "method": "GET",
       "url": "https://kisskh.is/api/DramaList/Show",
       "requestBody": null,
       "topLevelKeys": [
@@ -50,7 +12,7 @@
         "4",
         "5"
       ],
-      "samplePreview": "[{\"thumbnail\":\"http://wsrv.nl/?url=pic4.iqiyipic.com/image/20261202/7c/34/a_100759181_m_601_en_m3_720_405.jpg\",\"id\":14187,\"title\":\"Yunchu's Vengeance (2026)\"},{\"thumbnail\":\"https://media.themoviedb.org/t/p/w1066_and_h600_face/xR50w6vb8wdZomV9XFN5bpVkp8W.jpg\",\"id\":11186,\"title\":\"The Melody of Love (2026)\"},{\"thumbnail\":\"https://media.themoviedb.org/t/p/w1000_and_h563_face/sDz8O6EoKYbO3XvVKFl3x28Sqxc.jpg\",\"id\":13000,\"title\":\"The Remarried Empress\"},{\"thumbnail\":\"https://wsrv.nl/?url=vcover-hz-pic.wetvinfo.com/vcover_hz_pic/0/trgza49c2hkavdx1711519375627/0?imageMogr2/thumbnail/NaNx\",\"id\":7429,\"ti"
+      "samplePreview": "[{\"thumbnail\":\"http://wsrv.nl/?url=pic4.iqiyipic.com/image/20261202/7c/34/a_100759181_m_601_en_m3_720_405.jpg\",\"id\":14187,\"title\":\"Yunchu's Vengeance (2026)\"},{\"thumbnail\":\"https://media.themoviedb.org/t/p/w1066_and_h600_face/xR50w6vb8wdZomV9XFN5bpVkp8W.jpg\",\"id\":11186,\"title\":\"The Melody of Love (2026)\"},{\"thumbnail\":\"https://media.themoviedb.org/t/p/w1000_and_h563_face/sDz8O6EoKYbO3XvVKFl3x28Sqxc.jpg\",\"id\":13000,\"title\":\"The Remarried Empress\"},{\"thumbnail\":\"https://media.themoviedb.org/t/p/w1066_and_h600_face/rtSIFOnU4zPnMDShfNa8Ks3Hnmi.jpg\",\"id\":14198,\"title\":\"Hook Your Heart (2026)\"},{\"th"
     },
     {
       "method": "GET",
@@ -219,6 +181,44 @@
         "19"
       ],
       "samplePreview": "[{\"episodesCount\":22,\"label\":\"\",\"favoriteID\":0,\"thumbnail\":\"https://media.themoviedb.org/t/p/w1066_and_h600_face/xR50w6vb8wdZomV9XFN5bpVkp8W.jpg\",\"id\":11186,\"title\":\"The Melody of Love (2026)\"},{\"episodesCount\":10,\"label\":\"\",\"favoriteID\":0,\"thumbnail\":\"https://media.themoviedb.org/t/p/w1000_and_h563_face/sDz8O6EoKYbO3XvVKFl3x28Sqxc.jpg\",\"id\":13000,\"title\":\"The Remarried Empress\"},{\"episodesCount\":2,\"label\":\" \",\"favoriteID\":0,\"thumbnail\":\"https://media.themoviedb.org/t/p/w1066_and_h600_face/rtSIFOnU4zPnMDShfNa8Ks3Hnmi.jpg\",\"id\":14198,\"title\":\"Hook Your Heart (2026)\"},{\"episodesCount\":10,\"label\""
+    },
+    {
+      "method": "GET",
+      "url": "https://firebase.googleapis.com/v1alpha/projects/-/apps/1:769095292978:web:09148f50fdfdcc43bcc42b/webConfig",
+      "requestBody": null,
+      "topLevelKeys": [
+        "projectId",
+        "appId",
+        "storageBucket",
+        "locationId",
+        "authDomain",
+        "messagingSenderId",
+        "measurementId"
+      ],
+      "samplePreview": "{\"projectId\":\"kisskh-ddce8\",\"appId\":\"1:769095292978:web:09148f50fdfdcc43bcc42b\",\"storageBucket\":\"kisskh-ddce8.appspot.com\",\"locationId\":\"asia-southeast1\",\"authDomain\":\"kisskh-ddce8.firebaseapp.com\",\"messagingSenderId\":\"769095292978\",\"measurementId\":\"G-R3CRN9FY5Q\"}"
+    },
+    {
+      "method": "POST",
+      "url": "https://firebaseinstallations.googleapis.com/v1/projects/kisskh-ddce8/installations",
+      "requestBody": "{\"fid\":\"f4GXcC3vpQmB_D8A6d0Tmy\",\"authVersion\":\"FIS_v2\",\"appId\":\"1:769095292978:web:09148f50fdfdcc43bcc42b\",\"sdkVersion\":\"w:0.5.8\"}",
+      "topLevelKeys": [
+        "name",
+        "fid",
+        "refreshToken",
+        "authToken"
+      ],
+      "samplePreview": "{\"name\":\"projects/769095292978/installations/f4GXcC3vpQmB_D8A6d0Tmy\",\"fid\":\"f4GXcC3vpQmB_D8A6d0Tmy\",\"refreshToken\":\"3_AS3qfwKMpKOgT7yAJiA5KSs77dmvEf8YqxJt-_aqQwUxLyPX36VOyyv6qmz5RezhmzY-7dKbIuiAUv-nIibtdt_FqjzSZPUSQJnU8IO4NH8pt5g\",\"authToken\":{\"token\":\"eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJhcHBJZCI6IjE6NzY5MDk1MjkyOTc4OndlYjowOTE0OGY1MGZkZmRjYzQzYmNjNDJiIiwiZXhwIjoxNzk3MzQ0NTQyLCJmaWQiOiJmNEdYY0MzdnBRbUJfRDhBNmQwVG15IiwicHJvamVjdE51bWJlciI6NzY5MDk1MjkyOTc4fQ.AB2LPV8wRgIhAMnXuJT0fbcL1-PjtYrYlJGLEefRAkJpKY27RS1SHfJuAiEApoxmhzrims7Txq3Qa9XV0YYlA4NwfRiHBAwCfQx80Ww\",\"expiresIn\":\"604800s\"}}"
+    },
+    {
+      "method": "POST",
+      "url": "https://firebaseremoteconfig.googleapis.com/v1/projects/kisskh-ddce8/namespaces/firebase:fetch?key=AIzaSyDqUh3Yo8fDkr09_zguzhGpDn71ftdpw-M",
+      "requestBody": "{\"sdk_version\":\"9.6.11\",\"app_instance_id\":\"f4GXcC3vpQmB_D8A6d0Tmy\",\"app_instance_id_token\":\"eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJhcHBJZCI6IjE6NzY5MDk1MjkyOTc4OndlYjowOTE0OGY1MGZkZmRjYzQzYmNjNDJiIiwiZXhwIjoxNzk3MzQ0NTQyLCJmaWQiOiJmNEdYY0MzdnBRbUJfRDhBNmQwVG15IiwicHJvamVjdE51bWJlciI6NzY5MDk1MjkyOTc4fQ.AB2LPV8wRgIhAMnXuJT0fbcL1-PjtYrYlJGLEefRAkJpKY27RS1SHfJuAiEApoxmhzrims7Txq3Qa9XV0YYlA4NwfRiHBAwCfQx80Ww\",\"app_id\":\"1:769095292978:web:09148f50fdfdcc43bcc42b\",\"language_code\":\"en-US\"}",
+      "topLevelKeys": [
+        "entries",
+        "state",
+        "templateVersion"
+      ],
+      "samplePreview": "{\"entries\":{\"ads\":\"//hilqx.com/5/10541201\",\"app\":\"https://t.kisskh.la/app\",\"appId\":\"me.kisskh.juii\",\"fb_page_info\":\"Help like our Facebook page to get new update and support us.\",\"ms\":\"https://m.me/941528725716685\",\"pg\":\"https://www.facebook.com/profile.php?id=61586575193072\",\"sandbox_notic\":\"Pop ads only have frequency of 1 pop per 1 hour.\",\"version\":\"3.4\",\"video_notice\":\"Pop ads only have frequency of 1 pop per 1 hour.\"},\"state\":\"UPDATE\",\"templateVersion\":\"66\"}"
     }
   ]
 }

@@ -13,33 +13,6 @@
     },
     {
       "method": "GET",
-      "url": "https://hianime.fm/api/theme/anime/qtip?animeId=1395",
-      "requestBody": null,
-      "topLevelKeys": [
-        "html"
-      ],
-      "samplePreview": "{\"html\":\"<div class=\\\"pre-qtip-content\\\">\\n    <div class=\\\"pre-qtip-title\\\">My Hero Academia</div>\\n    <div class=\\\"pre-qtip-detail\\\">\\n                <span class=\\\"pqd-li mr-3\\\"><i class=\\\"fas fa-star mr-1 text-warning\\\"></i>8.18</span>\\n        \\n        <span class=\\\"pqd-li\\\">\\n            <div class=\\\"tick\\\">\\n                <div class=\\\"tick-item tick-quality\\\">HD</div>\\n                                <div class=\\\"tick-item tick-sub\\\"><i class=\\\"fas fa-closed-captioning mr-1\\\"></i>13</div>\\n                                                <div class=\\\"tick-item tick-dub\\\"><i class=\\\"f"
-    },
-    {
-      "method": "GET",
-      "url": "https://hianime.fm/api/theme/anime/qtip?animeId=3620",
-      "requestBody": null,
-      "topLevelKeys": [
-        "html"
-      ],
-      "samplePreview": "{\"html\":\"<div class=\\\"pre-qtip-content\\\">\\n    <div class=\\\"pre-qtip-title\\\">Code Geass: Lelouch of the Rebellion</div>\\n    <div class=\\\"pre-qtip-detail\\\">\\n                <span class=\\\"pqd-li mr-3\\\"><i class=\\\"fas fa-star mr-1 text-warning\\\"></i>8.71</span>\\n        \\n        <span class=\\\"pqd-li\\\">\\n            <div class=\\\"tick\\\">\\n                <div class=\\\"tick-item tick-quality\\\">HD</div>\\n                                <div class=\\\"tick-item tick-sub\\\"><i class=\\\"fas fa-closed-captioning mr-1\\\"></i>25</div>\\n                                                <div class=\\\"tick-item tic"
-    },
-    {
-      "method": "GET",
-      "url": "https://hianime.fm/api/theme/anime/qtip?animeId=1030",
-      "requestBody": null,
-      "topLevelKeys": [
-        "html"
-      ],
-      "samplePreview": "{\"html\":\"<div class=\\\"pre-qtip-content\\\">\\n    <div class=\\\"pre-qtip-title\\\">ERASED</div>\\n    <div class=\\\"pre-qtip-detail\\\">\\n                <span class=\\\"pqd-li mr-3\\\"><i class=\\\"fas fa-star mr-1 text-warning\\\"></i>8.32</span>\\n        \\n        <span class=\\\"pqd-li\\\">\\n            <div class=\\\"tick\\\">\\n                <div class=\\\"tick-item tick-quality\\\">HD</div>\\n                                <div class=\\\"tick-item tick-sub\\\"><i class=\\\"fas fa-closed-captioning mr-1\\\"></i>12</div>\\n                                                <div class=\\\"tick-item tick-dub\\\"><i class=\\\"fas fa-micr"
-    },
-    {
-      "method": "GET",
       "url": "https://hianime.fm/api/theme/auth/state?anime_id=240",
       "requestBody": null,
       "topLevelKeys": [
@@ -69,41 +42,6 @@
         "html"
       ],
       "samplePreview": "{\"status\":true,\"html\":\"<div class=\\\"ps_-status\\\">\\n    <div class=\\\"content\\\">\\n        <div class=\\\"server-notice\\\">\\n            <strong>You are watching <b>Episode 1</b></strong>\\n            If current server doesn't work please try other servers beside.\\n        </div>\\n    </div>\\n</div>\\n\\n<div class=\\\"ps_-block ps_-block-sub servers-sub\\\">\\n    <div class=\\\"ps__-title\\\"><i class=\\\"fas fa-closed-captioning mr-2\\\"></i>SUB:</div>\\n    <div class=\\\"ps__-list\\\">\\n                        <div class=\\\"item server-item\\\" data-type=\\\"sub\\\"\\n            data-server-name=\\\"ZokoAnime\\\"\\n          "
-    },
-    {
-      "method": "GET",
-      "url": "https://hianime.fm/api/theme/episode/downloads?episodeId=4402",
-      "requestBody": null,
-      "topLevelKeys": [
-        "status",
-        "html"
-      ],
-      "samplePreview": "{\"status\":true,\"html\":\"<div class=\\\"ps_-block ps_-block-dl servers-dl\\\">\\n    <div class=\\\"ps__-title\\\"><i class=\\\"fas fa-download mr-2\\\"></i>DL:</div>\\n    <div class=\\\"ps__-list dl-list\\\">\\n                        <div class=\\\"item dl-item dl-grp\\\">\\n            <a href=\\\"javascript:;\\\" class=\\\"btn dl-chip dl-grp-toggle\\\" onclick=\\\"dlGroupToggle(this); return false;\\\" aria-haspopup=\\\"true\\\" aria-expanded=\\\"false\\\">\\n                <i class=\\\"fas fa-download mr-1\\\"></i>Kiwi Sub<i class=\\\"fas fa-chevron-up dl-caret\\\"></i>\\n            </a>\\n            <div class=\\\"dl-grp-items\\\" role=\\\"menu\\"
-    },
-    {
-      "method": "GET",
-      "url": "https://entitlements.jwplayer.com/gz_FBsVMEeWiQBKCk4Wcgw.json",
-      "requestBody": null,
-      "topLevelKeys": [
-        "canPlayAds",
-        "canPlayOutstreamAds",
-        "canUseIdentityScript",
-        "canUseVPB",
-        "overrideAdConfig"
-      ],
-      "samplePreview": "{\"canPlayAds\":true,\"canPlayOutstreamAds\":true,\"canUseIdentityScript\":true,\"canUseVPB\":true,\"overrideAdConfig\":false}"
-    },
-    {
-      "method": "POST",
-      "url": "https://grieves.wheezywharpmold.cyou/gd/157490?md=eyJzIjoiMTUzNng4NjQiLCJiIjoiOTc3eDU1MCIsInIiOiJodHRwczovL2hpYW5pbWUuZm0vIiwicSI6Imh0dHBzOi8vem9rb2FuaW1lLnZpZGVvL3N0cmVhbS9tYWwvMTY0OTgvMS9zdWI%2FYXV0b3N0YXJ0PXRydWUmYXNpPTAmYXV0b25leHQ9MCIsImgiOjQ0MTAsInQiOi0zMzAsInoiOjk4MjYsImsiOjAsInUiOiIiLCJmIjp0cnVlLCJ3aCI6Ijk3N3g1NTAiLCJpaCI6IjEzODB4OTkyIiwiZSI6ImJsMXFweGl6dGs4ZmhhNyIsIm8iOnRydWUsIm0iOjE3OTY3Mzc0NDgxNDcsInciOiIlN0IlMjJ0aXRsZSUyMiUzQSUyMlBsYXllciUyMiUyQyUyMmtleXdvcmRzJTIyJTNBJTVCJTVEJTJDJTIydG9wd29yZHMlMjIlM0ElNUIlNUQlN0QiLCJ0cyI6NSwicHIiOjEsImhjIjo4LCJibCI6LTEsImJjIjozLCJ2diI6Ikdvb2dsZSBJbmMuIChOVklESUEpIiwidnIiOiJBTkdMRSAoTlZJRElBLCBOVklESUEgR2VGb3JjZSBHVFggOTgwIERpcmVjdDNEMTEgdnNfNV8wIHBzXzVfMCksIG9yIHNpbWlsYXIiLCJhYyI6MywiY3QiOiJ1bmtub3duIiwiY2V0IjoidW5rbm93biIsImNkbG0iOi0xLCJjZGwiOi0xLCJjcnR0IjotMSwidG1zIjoxLCJjZSI6dHJ1ZSwiY2QiOjI0LCJvciI6ImxhbmRzY2FwZS1wcmltYXJ5IiwiZHQiOmZhbHNlLCJjbSI6eyJobCI6NSwibWRjIjowLCJtaSI6IiIsInBtaSI6IiIsInB0Ijoibm9uZSIsInNkIjowLCJzdmMiOjAsInN4eSI6IjMsMyJ9fQ&fc=Rz75equ-d35Hoqog2WtMiA&pr=ZaZUfRWZLMxqHpxh193F0RH35Z90NwXY4fwrHe8gR1A&pmf=wWX7guK6hUu3Z2reF0tEng",
-      "requestBody": "{\"tvc\":0,\"tvcd\":0,\"round\":0,\"exclude\":{},\"include\":{},\"oExclude\":{},\"oInclude\":{}}",
-      "topLevelKeys": [
-        "url",
-        "ttl",
-        "bid",
-        "domains"
-      ],
-      "samplePreview": "{\"url\":\"https://yw.unfetedaloofly.click/cx/HuijUQ*YuH9RxRAInjxDNsjtoPaQc2nH5zEkwa3ixDRkLKSNFilMEH7p2jTy3QUvhiyhJ2u_mvBqQt_Bdh10iRdQvHEnCG8IEcSEDFM17NJgDq9dCN*ra_5g150ThD3lfoByH7j9e8go8EG2vP3bs29Cyp53afC0m*92MS9J*Tn5JzWpN_ldfXsIinb0geTkpp57raFxZxS1ijwDU8ao82MB4UziREOqVP077U6*O00FrSj*SvIMCAyCRTBRA1QO8W1n5weVDSoPEcfaFLbVWIdaqq9*30TpcH1F9z_6JnKELetS*KXZT0262Dr*gvosJlCr7qulZMuj*nDQexhIZth8nfbiOywyLHxaUYm9AwAT7REGDWwcfZ4RRaWmkNIOMlCfgw3_0dEHskfXwTb1IvlD4BmyXNPFdEIOP3vulAH1RtKEuee7NFSv_NubcwYUUQwORa4yCLX5Bl9dfgmOVak0wwHV_KaOubSLYCheQ*o3wWpSINos2WpEW0jDjkbim_jXal*JoD7auIbT50qUrSE_T6Q*ZZbG*kbZ6xBdpvdKZ"
     }
   ]
 }

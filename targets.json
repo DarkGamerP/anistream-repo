@@ -28,14 +28,6 @@
     ]
   },
   {
-    "id": "hqporn",
-    "name": "hqporn",
-    "baseUrl": "https://hqporner.com",
-    "mirrors": [
-      "https://hqporner.com/"
-    ]
-  },
-  {
     "id": "asiaflix",
     "name": "AsiaFlix",
     "baseUrl": "https://asiaflix.in",
@@ -58,9 +50,9 @@
   {
     "id": "hydrahd",
     "name": "HydraHD",
-    "baseUrl": "https://hydrahd.gd",
+    "baseUrl": "https://hydrahd.org",
     "mirrors": [
-      "https://hydrahd.org",
+      "https://hydrahd.gd",
       "https://hydrahd.com",
       "https://hydrahd.ws"
     ]

@@ -1,9 +1,10 @@
 {
   "pageUrl": "https://hianime.fm/browse?sort=popularity",
+  "requiresJsRender": false,
   "iframes": [],
   "detectedGrids": [
     {
-      "containerSelector": "div.flw-item",
+      "containerSelector": "div.film_list-wrap > div.flw-item",
       "itemCount": 30,
       "strategy": 2,
       "jsoupSelectors": {

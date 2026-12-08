@@ -1,6 +1,6 @@
 {
   "siteOrigin": "https://reanime.cz",
-  "searchUrlPattern": "https://reanime.cz/search?keyword={query}",
+  "searchUrlPattern": "https://reanime.cz/search?q={query}&limit=36&offset=0",
   "filterParamKeys": [
     "radio-season",
     "radio-format",
@@ -185,7 +185,7 @@
     }
   ],
   "customDataFilters": [],
-  "totalTagsFound": 46,
+  "totalTagsFound": 54,
   "tagsAndCategories": [
     "Winter",
     "Spring",
@@ -232,7 +232,15 @@
     "147 / 0 / 147",
     "6.7 PG-13",
     "7.2 PG-13",
-    "7.6 PG-13"
+    "7.6 PG-13",
+    "6.4 PG-13",
+    "7.0 PG-13",
+    "7.1 PG-13",
+    "21 / 0 / 21",
+    "6.6 PG-13",
+    "0 / 0 / 1",
+    "0 / 0 / 2",
+    "7.4 PG-13"
   ],
   "filterGroups": {
     "Season": [
@@ -433,6 +441,38 @@
       {
         "label": "7.6 PG-13",
         "value": "7.6-pg-13"
+      },
+      {
+        "label": "6.4 PG-13",
+        "value": "6.4-pg-13"
+      },
+      {
+        "label": "7.0 PG-13",
+        "value": "7.0-pg-13"
+      },
+      {
+        "label": "7.1 PG-13",
+        "value": "7.1-pg-13"
+      },
+      {
+        "label": "21 / 0 / 21",
+        "value": "21-/-0-/-21"
+      },
+      {
+        "label": "6.6 PG-13",
+        "value": "6.6-pg-13"
+      },
+      {
+        "label": "0 / 0 / 1",
+        "value": "0-/-0-/-1"
+      },
+      {
+        "label": "0 / 0 / 2",
+        "value": "0-/-0-/-2"
+      },
+      {
+        "label": "7.4 PG-13",
+        "value": "7.4-pg-13"
       }
     ]
   }

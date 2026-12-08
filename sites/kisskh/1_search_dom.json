@@ -1,5 +1,6 @@
 {
   "pageUrl": "https://kisskh.is/",
+  "requiresJsRender": true,
   "iframes": [],
   "detectedGrids": [],
   "pagination": null

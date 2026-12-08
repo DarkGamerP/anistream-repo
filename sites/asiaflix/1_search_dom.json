@@ -1,6 +1,115 @@
 {
-  "pageUrl": "https://asiaflix.in/",
+  "pageUrl": "https://asiaflix.in/shows?country=South%20Korea",
+  "requiresJsRender": false,
   "iframes": [],
-  "detectedGrids": [],
+  "detectedGrids": [
+    {
+      "containerSelector": "div > app-show-item",
+      "itemCount": 90,
+      "strategy": 6,
+      "jsoupSelectors": {
+        "linkSelector": "a[href]",
+        "titleSelector": "a[title], img[alt]",
+        "image": {
+          "selector": "img.object-cover, img",
+          "attribute": "src",
+          "sampleUrl": "https://asianctv.in/wp-content/uploads/2026/12/900014192.jpg"
+        },
+        "visibleTagsSelector": null
+      },
+      "samples": [
+        {
+          "title": "OngoingSouth KoreaOur First Love",
+          "href": "https://asiaflix.in/drama/our-first-love-2",
+          "thumbnail": "https://asianctv.in/wp-content/uploads/2026/12/900014192.jpg",
+          "visibleTags": []
+        },
+        {
+          "title": "OngoingSouth KoreaGift",
+          "href": "https://asiaflix.in/drama/gift-4",
+          "thumbnail": "https://asianctv.in/wp-content/uploads/2026/12/900014193.jpg",
+          "visibleTags": []
+        },
+        {
+          "title": "UpcomingSouth KoreaSleeping Beauty and Dreaming Demon",
+          "href": "https://asiaflix.in/drama/sleeping-beauty-and-dreaming-demon",
+          "thumbnail": "https://dramizo.com/wp-content/uploads/2026/12/sleeping-beauty-and-dreaming-demon-2026.jpg",
+          "visibleTags": []
+        },
+        {
+          "title": "UpcomingSouth KoreaBecause I’m Single Season 2",
+          "href": "https://asiaflix.in/drama/because-i-m-single-season-2",
+          "thumbnail": "https://dramizo.com/wp-content/uploads/2026/12/because-im-single-season-2-2026.jpg",
+          "visibleTags": []
+        },
+        {
+          "title": "UpcomingSouth KoreaTwisted Tie Uncensored",
+          "href": "https://asiaflix.in/drama/twisted-tie-uncensored",
+          "thumbnail": "https://dramizo.com/wp-content/uploads/2026/12/twisted-tie-uncensored-2026.jpg",
+          "visibleTags": []
+        },
+        {
+          "title": "OngoingSouth KoreaThe Village Barber 2",
+          "href": "https://asiaflix.in/drama/the-village-barber-2",
+          "thumbnail": "https://poster.drama123.tv/the-village-barber-2-2026.jpg",
+          "visibleTags": []
+        },
+        {
+          "title": "OngoingSouth KoreaRun Together",
+          "href": "https://asiaflix.in/drama/run-together",
+          "thumbnail": "https://dramizo.com/wp-content/uploads/2026/12/run-together-2026.jpg",
+          "visibleTags": []
+        },
+        {
+          "title": "UpcomingSouth KoreaTantara",
+          "href": "https://asiaflix.in/drama/tantara",
+          "thumbnail": "https://dramizo.com/wp-content/uploads/2026/12/tantara-2026.jpg",
+          "visibleTags": []
+        },
+        {
+          "title": "OngoingSouth KoreaSignal Season 2",
+          "href": "https://asiaflix.in/drama/signal-season-3",
+          "thumbnail": "https://dramizo.com/wp-content/uploads/2026/12/signal-season-2-2026.jpg",
+          "visibleTags": []
+        },
+        {
+          "title": "CompletedSouth KoreaMy Dangerous Cat Roommate",
+          "href": "https://asiaflix.in/drama/my-dangerous-cat-roommate",
+          "thumbnail": "https://dramizo.com/wp-content/uploads/2026/12/my-dangerous-cat-roommate-2026.jpg",
+          "visibleTags": []
+        },
+        {
+          "title": "CompletedSouth KoreaHelp! Trapped in a Crazy BL Novel",
+          "href": "https://asiaflix.in/drama/help-trapped-in-a-crazy-bl-novel",
+          "thumbnail": "https://dramizo.com/wp-content/uploads/2026/12/help-trapped-in-a-crazy-bl-novel-2026.jpg",
+          "visibleTags": []
+        },
+        {
+          "title": "OngoingSouth KoreaThe Village Barber Season 2",
+          "href": "https://asiaflix.in/drama/the-village-barber-season-2",
+          "thumbnail": "https://dramizo.com/wp-content/uploads/2026/11/the-village-barber-season-2-2026.jpg",
+          "visibleTags": []
+        },
+        {
+          "title": "OngoingSouth KoreaJust Human Friends",
+          "href": "https://asiaflix.in/drama/just-human-friends",
+          "thumbnail": "https://dramizo.com/wp-content/uploads/2026/11/just-human-friends-2026.jpg",
+          "visibleTags": []
+        },
+        {
+          "title": "CompletedSouth KoreaMy Sibling's Romance Season 2",
+          "href": "https://asiaflix.in/drama/my-sibling-s-romance-season-3",
+          "thumbnail": "https://poster.drama123.tv/my-siblings-romance-season-2-2026.jpg",
+          "visibleTags": []
+        },
+        {
+          "title": "OngoingSouth KoreaJust Makeup Season 2",
+          "href": "https://asiaflix.in/drama/just-makeup-season-2",
+          "thumbnail": "https://dramizo.com/wp-content/uploads/2026/11/just-makeup-season-2-2026.jpg",
+          "visibleTags": []
+        }
+      ]
+    }
+  ],
   "pagination": null
 }

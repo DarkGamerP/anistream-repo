@@ -2,6 +2,18 @@
   "capturedApis": [
     {
       "method": "GET",
+      "url": "https://consumeririssalary.com/ntv.json?key=565d7d17476706a918cd0ed198c8aa62&vstc=4&uuid=01a25607-78fa-7d4f-9eda-0a868414a000&custom=%7B%22d37e3bc4%22%3A%22a%22%7D&rb=e",
+      "requestBody": null,
+      "topLevelKeys": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "samplePreview": "[{\"title\":\"100% Satisfaction guaranteed\",\"imageUrl\":\"https://cdn.storageimagedisplay.com/cti/33/c9/62/33c962c4d52161745d9c1e70f754355d/1796221420.png\",\"impr\":\"/impr.gif?sid=H4sIAAAAAAAC_1xSv2_kxB8dR8m3-RZIxwkoLUQBErsZ_1jby1EhfqUgnLiDE6L6eGa8N1mv7Xjs3dxWFw4hUZGCAonG-za5IB2coKJFGyqQkHCBFKRLw_9Ah4R2b0VOuPh8nueN3rz3mfl0Vl-wLmo6v_5OPtVpStu9LrdfvKUzmU-MvXvTdniXX7Nv6Szwr9kHy1KOX3E8v8tfst9SYphvu9zh3OGO_aYuVZIfbK9Y6OKh73Yd7nddN-g6foSD8r8rprZgyIIcX7Ar0LJ96s_kI2ixQDb67nVlhlVevPzGqE6pykuM5en72TDLJxlGlzApLSTZ6Xo3ctMy9uUG8ux0nQL5-HiZArFu2cYzjxBnp2uriMcnj93GKVSGWP4fk_ECKl1A0wIivwctBxASO7vIRic7mdT0mKIl1bKtYh9"
+    },
+    {
+      "method": "GET",
       "url": "https://api.asiaflix.net/v1/tracking/recommendations",
       "requestBody": null,
       "topLevelKeys": [
@@ -11,19 +23,8 @@
       "samplePreview": "{\"dramas\":[],\"because\":null}"
     },
     {
-      "method": "POST",
-      "url": "https://rushloiters.qpon/WYYQ6_Mb7ej8ZRWXE9Q7QvgFm9ApcyCi1vGnjHyQuCgN92C9MJUu4Q*LwvWSzBrS8RmWHT_w36qOYuYH0yVRYZLadQ9c1*ZxbNggZ2qhgy5BvhqcGfZ3c992jWb_01uFHdIqIdb_D71uVDdS0vz5gepEkEjQZpiHhUjW0EG*Z9rjQlrqs5sXY5H3qb2JztosjlGi4RQjx_YQ1ucFROlEJwcAndBoeCp?ck9=eyJzIjoiMTUzNng4NjQiLCJiIjoiMTM2Nng5MDAiLCJyIjoiIiwicSI6Imh0dHBzOi8vYXNpYWZsaXguaW4vIiwiaCI6NTg4NSwidCI6LTMzMCwieiI6NzIwNSwiayI6MCwidSI6IiIsImYiOmZhbHNlLCJ3aCI6Im5vdCBpbiBpZnJhbWUiLCJpaCI6IjEzODB4OTkyIiwiZSI6Inl0cm1ia2FocXYzNHU2aiIsIm8iOnRydWUsIm0iOjE3OTY3Mzc2MTk5NjAsInciOiIlN0IlMjJ0aXRsZSUyMiUzQSUyMkFzaWFmbGl4JTIwJTdDJTIwRHJhbWFjb29sJTIwJTdDJTIwV2F0Y2glMjBGcmVlJTIwS2RyYW1hcyUyQyUyMENkcmFtYXMlMjIlMkMlMjJrZXl3b3JkcyUyMiUzQSU1QiUyMkFzaWFmbGl4JTIyJTJDJTIyd2F0Y2glMjBhc2lhbiUyMGRyYW1hJTIwb25saW5lJTIyJTJDJTIyZnJlZSUyMGtkcmFtYSUyMiU1RCUyQyUyMnRvcHdvcmRzJTIyJTNBJTVCJTIyb3VyJTNBNiUyMiUyQyUyMnRoZSUzQTUlMjIlMkMlMjJ2aWRlbyUzQTQlMjIlNUQlN0QiLCJ0cyI6NSwicHIiOjEsImhjIjo4LCJibCI6LTEsImJjIjozLCJ2diI6Ikdvb2dsZSBJbmMuIChOVklESUEpIiwidnIiOiJBTkdMRSAoTlZJRElBLCBOVklESUEgR2VGb3JjZSBHVFggOTgwIERpcmVjdDNEMTEgdnNfNV8wIHBzXzVfMCksIG9yIHNpbWlsYXIiLCJhYyI6MywiY3QiOiJ1bmtub3duIiwiY2V0IjoidW5rbm93biIsImNkbG0iOi0xLCJjZGwiOi0xLCJjcnR0IjotMSwidG1zIjoxLCJjZSI6dHJ1ZSwiY2QiOjI0LCJvciI6ImxhbmRzY2FwZS1wcmltYXJ5IiwiZHQiOmZhbHNlLCJjbSI6eyJmYyI6NTYsImhsIjoxLCJtZGMiOjAsIm1pIjoiIiwicG1pIjoiIiwicHQiOiJub25lIiwic2QiOjAsInN2YyI6MCwic3h5IjoiMywzIn19",
-      "requestBody": "{\"t\":0,\"td\":0,\"r\":0,\"e\":{},\"i\":{},\"oE\":{},\"oI\":{}}",
-      "topLevelKeys": [
-        "t",
-        "u",
-        "b"
-      ],
-      "samplePreview": "{\"t\":1200,\"u\":\"https://nevoyclines.rest/i6lcGyMpftdwSz550YQbgAz_q40UWgMxxCHqNrJbeP3OHhJoP6l*PYCnigOn2S_sY6OjVsnXRkNfe6BiZd98DVXJHO8Mdh67fGsro7L6eWIKGEm0sZ21pt1gNmr17nMdm7fHCqAyG_xAnNNqhLZdnacc5T*JHGqao1sJKuVqEuZi7JpUubxjMpUxpUWFqjl6F2SaRmH23x9zq95RKKg*rg7WIQIwJwUcxtEHkE69IIFDqWyWj2J17YrTZ4leONcjYFxQjsVvdy8aANEtnyN89LYx38WcRQResC7hDjdvbsDl5DSF0xpxgAdOOIwTucjfQI6I*fHsdGnHQivm9_0*arigXdZHbMhVA*XBy4OqSe_Wq9IbCuNnnuhGDyd_16biaMfmLy27dv6dwYZXmUncyaqpM_DCXdhjFnFWKRvdK8tkGWbiKlojSsDPn4MlS1jnSJjInzyEjrv4xa6pQhj2pnXVQyL_g4UtvpDjfQCK3txBwAt*fnJEdvq29eNq*dsUZNtE39XuBx*KmUCNbENBCHz7g3JuRmZ*kuFA*cMriJMpz5QX"
-    },
-    {
       "method": "GET",
-      "url": "https://furiousexpansion.com/ntv.json?key=565d7d17476706a918cd0ed198c8aa62&vstc=4&uuid=01a255e8-0d57-701c-853f-e9b19086d6f1&custom=%7B%22d37e3bc4%22%3A%22a%22%7D&rb=e",
+      "url": "https://furiousexpansion.com/ntv.json?key=565d7d17476706a918cd0ed198c8aa62&vstc=4&uuid=01a25607-78fa-7d4f-9eda-0a868414a000&custom=%7B%22d37e3bc4%22%3A%22a%22%7D&rb=e",
       "requestBody": null,
       "topLevelKeys": [
         "0",
@@ -31,7 +32,18 @@
         "2",
         "3"
       ],
-      "samplePreview": "[{\"title\":\"Play Passion Industry Now!\",\"imageUrl\":\"https://cdn.storageimagedisplay.com/cti/a9/6f/d0/a96fd0adf231c692326eb8ace44b2ec3/1795789116.png\",\"impr\":\"/impr.gif?sid=H4sIAAAAAAAC_1xSv48bRRQeW3cBQYEEEVCuEAVI2Lezu94fhArxQ1cQAglEiALNzsz6Jl7v7u3M2hdXHAEkKq6goFx_9t1FSoigogWHCiQEWyBdkStIxX-B7LO4iCnee_N9T2--9-Z9Oa1OSRcVO7nyTj5Racq2el3beum6ykQ-1tblaxa1u_Yl67rKfO-Stbc05ehV6npd-2XrbckH-ZZjU9umNrXeUqVM8r2tFQtV3POcLrW9ruP4XeqF2Cv_j-iqDc3aEKNT8jSUaJ56mHwMxRfIht-_IfXA5MUrbw6rlJm8xEgcf5ANsnycYXgeJmULSXa8zkauG0K-bSPPjtddIB_Nl10gVg1pP_sAcXa8lop4dHimNk4hM8TiSYxHC8h0AcUW4PktKNEHF9i-jGx4uJ0Jxc4otqQaslnsQo0bs"
+      "samplePreview": "[{\"title\":\"Your new game for 2027-2028\",\"imageUrl\":\"https://cdn.storageimagedisplay.com/cti/fc/2b/f0/fc2bf0a41f771b1d990ce0069cb2a9fe/1795789212.png\",\"impr\":\"/impr.gif?sid=H4sIAAAAAAAC_1xSP48cxRPtud_dj4AAyVhAOEIEILHr-bczs5gI8UcXYAw2WIiountm3bezPXPTM7vnjXwYIRFxAQHh7Ns7H5LBAokPAHtEICEYAdIFvgAivgXa9Yqz6OBVdb9W1Xul-nhWn7Euajq9-mY-VVlGl3pdx37-htIynxj7ynXbdbrOZfuG0mFw2d5bQjl-yfWDrvOC_UYihvklz3Edx3Vc-3VVJmm-d2nFQhX3A6_rOkHX88KuG8TYK__7YmoLhizI8Rm7ACXbJ_5KP4ASC-jR168mZljlxYuvjeqMqrzEWB6_q4c6n2iMztO0tJDq4_Vv5KZl7PMN5Pp47QL5-HDpAly1bOOpB-D6eC0VfHz0UC3PkGhw-Tgm4wWSbAFFC4j8DpQcQEhsX4EeHW1rqeghRUuqZVvFLtSk"
+    },
+    {
+      "method": "POST",
+      "url": "https://rushloiters.qpon/m80gpS9XJHWvrj3CoulUZN*D9_3ooEhSfNLhWFeLaYY2vUarshgy6LSiS328D2x*fFYG79WXshi2xdVzLWy0HErC2fx9NykACpVnqYkKbbqPvyi3G2VuttdEDuJowO2hBio*VXX18kDoLz*Rhw03_yg4wpTjK4luNffjEbl70GF1V69KK5VaunoGdaIZdtf2Ofw8VU8v1y6zz45fbtaVtAAm2Bn3Co4?ck9=eyJzIjoiMTUzNng4NjQiLCJiIjoiMTM2Nng5MDAiLCJyIjoiIiwicSI6Imh0dHBzOi8vYXNpYWZsaXguaW4vc2hvd3M%2FY291bnRyeT1Tb3V0aCUyMEtvcmVhIiwiaCI6MTQ2NCwidCI6LTMzMCwieiI6ODgwMSwiayI6MCwidSI6IiIsImYiOmZhbHNlLCJ3aCI6Im5vdCBpbiBpZnJhbWUiLCJpaCI6IjEzODB4OTkyIiwiZSI6InljZXpub2JqdnM1dWwycSIsIm8iOnRydWUsIm0iOjE3OTY3Mzk2ODE5MTcsInciOiIlN0IlMjJ0aXRsZSUyMiUzQSUyMkFzaWFmbGl4JTIwLSUyMERyYW1hcyUyQyUyMG1vdmllcyUyMGFuZCUyMHNob3dzJTIwJTdDJTIwS2RyYW1hJTJDJTIwQ2RyYSUyMiUyQyUyMmtleXdvcmRzJTIyJTNBJTVCJTIyQXNpYWZsaXglMjIlMkMlMjJ3YXRjaCUyMGFzaWFuJTIwZHJhbWElMjBvbmxpbmUlMjIlMkMlMjJmcmVlJTIwa2RyYW1hJTIyJTVEJTJDJTIydG9wd29yZHMlMjIlM0ElNUIlMjJvdXIlM0E3JTIyJTJDJTIydGhlJTNBNSUyMiUyQyUyMnZpZGVvJTNBNCUyMiU1RCU3RCIsInRzIjo1LCJwciI6MSwiaGMiOjgsImJsIjotMSwiYmMiOjMsInZ2IjoiR29vZ2xlIEluYy4gKE5WSURJQSkiLCJ2ciI6IkFOR0xFIChOVklESUEsIE5WSURJQSBHZUZvcmNlIEdUWCA5ODAgRGlyZWN0M0QxMSB2c181XzAgcHNfNV8wKSwgb3Igc2ltaWxhciIsImFjIjozLCJjdCI6InVua25vd24iLCJjZXQiOiJ1bmtub3duIiwiY2RsbSI6LTEsImNkbCI6LTEsImNydHQiOi0xLCJ0bXMiOjEsImNlIjp0cnVlLCJjZCI6MjQsIm9yIjoibGFuZHNjYXBlLXByaW1hcnkiLCJkdCI6ZmFsc2UsImNtIjp7ImZjIjo1NiwiaGwiOjIsIm1kYyI6MCwibWkiOiIiLCJwbWkiOiIiLCJwdCI6Im5vbmUiLCJzZCI6MCwic3ZjIjo1LCJzeHkiOiIzLDMifX0",
+      "requestBody": "{\"t\":0,\"td\":0,\"r\":0,\"e\":{},\"i\":{},\"oE\":{},\"oI\":{}}",
+      "topLevelKeys": [
+        "t",
+        "u",
+        "b"
+      ],
+      "samplePreview": "{\"t\":1200,\"u\":\"https://nevoyclines.rest/DBOMzuF5WobPr2*HU8ih0VEYke7RXLVZhyPj9zplxN*kKP*qp8VEgd_CI70XKDFYuflomLb*j7_f5kkJaZLZxG_lau7mYNvIRr3Kck3vTe_pPFe9PsxLOqySqAaWZ6OHJw*H*9fc6DCKY8uIFoA0nijLIjJ6WR7Xutbd5Lgc9r1ANQa13ETPth8b61J1E4CQSVq5HsZAPHWqsY2ufQyEXlkPai6lw9ifQsj_3_fkj*fFvt_Yb0*zPzAMi1WYVBppzSxE6AyTVbwrfPS4zZTmeFlcglV*qr6FEjleRmHSXPS5V7w2at*uGMOQUboyy5*BGZvraDu7mojr6chdam9d4Y6Q9ZeIkdt0lt9BVMoHdwmV_8hVHDydbnzspR2WmaqnbmHhZFunOq6Mix524HOTF*YDNWBCf3bHIqvNmzvJaJPW0mhqtiHwuilXb6osJ9RGJ3G6u99HsVwixVtiMpbaxwUMV641GmgsRrHeQSffxAuTH_Kaq9Gve2jolRKP9_A7X8x3fs7CptKe_lbW_IHldsNX07k5*mA4xBth_*x9WCt3XBCT"
     },
     {
       "method": "GET",
@@ -62,8 +74,31 @@
       "samplePreview": "{\"currentPage\":3,\"nextPage\":4,\"hasNext\":true,\"hasPrevious\":true,\"totalPages\":371,\"body\":[{\"_id\":\"6ad89fdfec8691f03286b9a2\",\"name\":\"Happy Together Season 5\",\"normalizedName\":\"happy-together-season-5\",\"slug\":\"happy-together-season-5\",\"image\":\"https://dramizo.com/wp-content/uploads/2026/09/happy-together-season-5-2026.jpg\",\"coverImage\":null,\"country\":\"South Korea\",\"status\":\"Completed\",\"releaseYear\":\"2026\"},{\"_id\":\"6ad89fdfec8691f03286b97d\",\"name\":\"Not a Family\",\"normalizedName\":\"not-a-family\",\"slug\":\"not-a-family\",\"image\":\"https://dramizo.com/wp-content/uploads/2026/10/not-a-family-2026.jpg\",\"cov"
     },
     {
+      "method": "POST",
+      "url": "https://api.asiaflix.net/v1/tracking/track",
+      "requestBody": "{\"sessionId\":\"6c5fab0e-bd8b-415a-b679-ea8ce0c8115b\",\"dramaId\":\"6b17052ebd2d4b539dfdae47\",\"event\":\"DRAMA_VIEW\"}",
+      "topLevelKeys": [
+        "ok"
+      ],
+      "samplePreview": "{\"ok\":true}"
+    },
+    {
       "method": "GET",
-      "url": "https://fizzyacerbitymellow.com/ntv.json?key=565d7d17476706a918cd0ed198c8aa62&vstc=4&uuid=01a255e8-0d57-701c-853f-e9b19086d6f1&custom=%7B%22d37e3bc4%22%3A%22a%22%7D&rb=e",
+      "url": "https://api.asiaflix.net/v1/drama/list?country=South%20Korea&limit=20",
+      "requestBody": null,
+      "topLevelKeys": [
+        "currentPage",
+        "nextPage",
+        "hasNext",
+        "hasPrevious",
+        "totalPages",
+        "body"
+      ],
+      "samplePreview": "{\"currentPage\":1,\"nextPage\":2,\"hasNext\":true,\"hasPrevious\":false,\"totalPages\":557,\"body\":[{\"_id\":\"6b17052ebd2d4b539dfdae47\",\"name\":\"Our First Love\",\"normalizedName\":\"our-first-love\",\"slug\":\"our-first-love-2\",\"image\":\"https://asianctv.in/wp-content/uploads/2026/12/900014192.jpg\",\"coverImage\":null,\"country\":\"South Korea\",\"status\":\"Ongoing\",\"releaseYear\":\"2026\"},{\"_id\":\"6b17052dbd2d4b539dfdae39\",\"name\":\"Gift\",\"normalizedName\":\"gift\",\"slug\":\"gift-4\",\"image\":\"https://asianctv.in/wp-content/uploads/2026/12/900014193.jpg\",\"coverImage\":null,\"country\":\"South Korea\",\"status\":\"Ongoing\",\"releaseYear\":\"202"
+    },
+    {
+      "method": "GET",
+      "url": "https://fizzyacerbitymellow.com/ntv.json?key=565d7d17476706a918cd0ed198c8aa62&vstc=4&uuid=01a25607-78fa-7d4f-9eda-0a868414a000&custom=%7B%22d37e3bc4%22%3A%22a%22%7D&rb=e",
       "requestBody": null,
       "topLevelKeys": [
         "0",
@@ -71,7 +106,7 @@
         "2",
         "3"
       ],
-      "samplePreview": "[{\"title\":\"Play Passion Industry Now!\",\"imageUrl\":\"https://cdn.storageimagedisplay.com/cti/a9/6f/d0/a96fd0adf231c692326eb8ace44b2ec3/1795789116.png\",\"impr\":\"/impr.gif?sid=H4sIAAAAAAAC_1xSS4scVRi9NcwoKCJoUJeFuFCwO_Xorqo2rsQHszBGEw3B1X12brq6bk3dW92TBiFjRHDlLFy4rD49DyEm6D-QnqwURHshzCKzceW_kO40TrAW5_vqnsu553x8X0_rM9JGTU-vfGgmOs_pxW478F-_rgthxta_fM0Pg3Zwyb-ui6Rzyd9dQjV6K4w77eAN_wPJB-ZiFIRBEAah_76upDK7F1csdPmgE7XDoNOOoqQddjLsVv8_sbUHSz2I0Rl5AVosnv9bfQ7N5yiGP70r7cCZ8s33hnVOnakwEsefFoPCjAsMz1tVeVDF8fo2jF0Q8v0GTHG8TgEzOlimANMLsvHSI7DieG0VbHT42C3LIQsw8SzGozlkPoemc3BzF1r0wQW2L6MYHm4XQtPHFF1SC7JV7kCPF2Tr6"
+      "samplePreview": "[{\"title\":\"XXX Game that will make you cum\",\"imageUrl\":\"https://cdn.storageimagedisplay.com/cti/72/49/84/7249840a9d6849e41144ba6fada25187/1796221259.png\",\"impr\":\"/impr.gif?sid=H4sIAAAAAAAC_1xSy2sk1Re-nUl-8MOFEAd1WYgLBbtTr66H40p8kIXjjDM6iAu5dR-dm66uqtS91Z3plXFUEASzcOGy-utOMjAP9D-QHlcKgrUQIkw28x-4cC3daSbiXZxz7vkO3_3OueerSXVGOqjo6bX38rFKU7rV7djWK7dUxvORtq7etBy7Y1-xbqks8K9Y-wtTDl93PL9jv2q9K1g_33Jtx7Yd27HeUaWQ-f7WEoUqHvpux7H9jusGHcePsF_-N6OrS9D0EvjwjGxC8ebZJ_ITKDZHNvjhLaH7Ji9ee3tQpdTkJYb85MOsn-WjDIOLUJYtyOxkVY1cN4R8v4Y8O1l1gXw4W3SBRDVk7fnHSLKTlVQkw6NztUkKkSHhz2A0nEOkcyg6B8vvQPEeGMf2VWSDo-2MK3oO0QXU"
     }
   ]
 }

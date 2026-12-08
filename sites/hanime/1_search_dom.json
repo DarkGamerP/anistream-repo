@@ -1,13 +1,14 @@
 {
   "pageUrl": "https://hanime.tv/browse/trending",
+  "requiresJsRender": false,
   "iframes": [],
   "detectedGrids": [
     {
       "containerSelector": "div > div",
       "itemCount": 24,
-      "strategy": 5,
+      "strategy": 6,
       "jsoupSelectors": {
-        "linkSelector": "a[href]",
+        "linkSelector": "a.select-none[href]",
         "titleSelector": "h3",
         "image": {
           "selector": "img.no-fade, img",

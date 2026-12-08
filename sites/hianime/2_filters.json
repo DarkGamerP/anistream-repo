@@ -12,6 +12,7 @@
     "ey",
     "sort",
     "genres",
+    "categories",
     "tags"
   ],
   "forms": [
@@ -1298,7 +1299,7 @@
       ]
     }
   ],
-  "totalTagsFound": 258,
+  "totalTagsFound": 266,
   "tagsAndCategories": [
     "TV",
     "Movie",
@@ -1501,13 +1502,24 @@
     "Villainess",
     "Visual Arts",
     "Workplace",
-    "Expand",
+    "Movies",
+    "Watch now",
     "Add to List",
     "Watching",
     "On-Hold",
     "Plan to Watch",
     "Dropped",
     "Completed",
+    "Wit Studio",
+    "Mainichi Broadcasting System",
+    "Pony Canyon",
+    "Dentsu",
+    "Funimation",
+    "Production I.G",
+    "Kodansha",
+    "Pony Canyon Enterprise",
+    "Mad Box",
+    "Expand",
     "Watch2getherLive",
     "Prev",
     "Next",
@@ -1515,11 +1527,6 @@
     "ZokoAnime",
     "HD-1",
     "ZokoStream",
-    "Kiwi Sub",
-    "360p",
-    "720p",
-    "1080p",
-    "Kiwi Dub",
     "Season 1",
     "Season 2",
     "Season 3",
@@ -1551,13 +1558,15 @@
     "24 Mercy",
     "25 Wall",
     "Attack on Titan",
-    "Wit Studio",
     "View detail",
     "122 Comments",
     "24m",
     "23m",
     "MOVIE",
-    "106m"
+    "106m",
+    "130m",
+    "25m",
+    "22m"
   ],
   "filterGroups": {
     "Type": [
@@ -2660,10 +2669,24 @@
         "value": "workplace"
       }
     ],
+    "Categories": [
+      {
+        "label": "Movies",
+        "value": "movie"
+      },
+      {
+        "label": "Drama",
+        "value": "drama"
+      },
+      {
+        "label": "Hentai",
+        "value": "hentai"
+      }
+    ],
     "Tags": [
       {
-        "label": "Expand",
-        "value": "javascript:;"
+        "label": "Watch now",
+        "value": "attack-on-titan-240"
       },
       {
         "label": "Add to List",
@@ -2687,6 +2710,90 @@
       },
       {
         "label": "Completed",
+        "value": "javascript:;"
+      },
+      {
+        "label": "Wit Studio",
+        "value": "wit-studio"
+      },
+      {
+        "label": "Fantasy",
+        "value": "fantasy"
+      },
+      {
+        "label": "Shounen",
+        "value": "shounen"
+      },
+      {
+        "label": "Drama",
+        "value": "drama"
+      },
+      {
+        "label": "Suspense",
+        "value": "suspense"
+      },
+      {
+        "label": "Mystery",
+        "value": "mystery"
+      },
+      {
+        "label": "Super Power",
+        "value": "super-power"
+      },
+      {
+        "label": "Gore",
+        "value": "gore"
+      },
+      {
+        "label": "Military",
+        "value": "military"
+      },
+      {
+        "label": "Award Winning",
+        "value": "award-winning"
+      },
+      {
+        "label": "Survival",
+        "value": "survival"
+      },
+      {
+        "label": "Action",
+        "value": "action"
+      },
+      {
+        "label": "Mainichi Broadcasting System",
+        "value": "mainichi-broadcasting-system"
+      },
+      {
+        "label": "Pony Canyon",
+        "value": "pony-canyon"
+      },
+      {
+        "label": "Dentsu",
+        "value": "dentsu"
+      },
+      {
+        "label": "Funimation",
+        "value": "funimation"
+      },
+      {
+        "label": "Production I.G",
+        "value": "production-ig"
+      },
+      {
+        "label": "Kodansha",
+        "value": "kodansha"
+      },
+      {
+        "label": "Pony Canyon Enterprise",
+        "value": "pony-canyon-enterprise"
+      },
+      {
+        "label": "Mad Box",
+        "value": "mad-box"
+      },
+      {
+        "label": "Expand",
         "value": "javascript:;"
       },
       {
@@ -2715,26 +2822,6 @@
       },
       {
         "label": "ZokoStream",
-        "value": "javascript:;"
-      },
-      {
-        "label": "Kiwi Sub",
-        "value": "javascript:;"
-      },
-      {
-        "label": "360p",
-        "value": "OtrUN"
-      },
-      {
-        "label": "720p",
-        "value": "xWMwb"
-      },
-      {
-        "label": "1080p",
-        "value": "ENxxw"
-      },
-      {
-        "label": "Kiwi Dub",
         "value": "javascript:;"
       },
       {
@@ -2862,10 +2949,6 @@
         "value": "attack-on-titan-240"
       },
       {
-        "label": "Wit Studio",
-        "value": "wit-studio"
-      },
-      {
         "label": "View detail",
         "value": "attack-on-titan-240"
       },
@@ -2892,6 +2975,18 @@
       {
         "label": "106m",
         "value": "106m"
+      },
+      {
+        "label": "130m",
+        "value": "130m"
+      },
+      {
+        "label": "25m",
+        "value": "25m"
+      },
+      {
+        "label": "22m",
+        "value": "22m"
       }
     ]
   }

@@ -1,22 +1,22 @@
 {
-  "generatedAt": "2026-12-08T13:49:28.022Z",
+  "generatedAt": "2026-12-08T14:23:16.996Z",
   "summary": {
-    "total": 7,
-    "working": 3,
+    "total": 6,
+    "working": 4,
     "catalogOnly": 0,
-    "broken": 4
+    "broken": 2
   },
   "results": [
     {
       "id": "hianime",
       "name": "HiAnime",
       "status": "WORKING",
-      "resolvedUrl": "https://hianime.fm",
+      "resolvedUrl": "https://hianime.at",
       "cardsCount": 15,
-      "filterGroupsCount": 11,
+      "filterGroupsCount": 12,
       "episodesCount": 25,
-      "streamsCount": 2,
-      "apisCount": 10,
+      "streamsCount": 0,
+      "apisCount": 4,
       "error": null
     },
     {
@@ -27,8 +27,8 @@
       "cardsCount": 15,
       "filterGroupsCount": 8,
       "episodesCount": 100,
-      "streamsCount": 3,
-      "apisCount": 7,
+      "streamsCount": 0,
+      "apisCount": 6,
       "error": null
     },
     {
@@ -37,35 +37,23 @@
       "status": "WORKING",
       "resolvedUrl": "https://hanime.tv",
       "cardsCount": 15,
-      "filterGroupsCount": 1,
+      "filterGroupsCount": 2,
       "episodesCount": 0,
-      "streamsCount": 1,
-      "apisCount": 33,
+      "streamsCount": 2,
+      "apisCount": 48,
       "error": null
-    },
-    {
-      "id": "hqporn",
-      "name": "hqporn",
-      "status": "BROKEN",
-      "resolvedUrl": null,
-      "cardsCount": 0,
-      "filterGroupsCount": 0,
-      "episodesCount": 0,
-      "streamsCount": 0,
-      "apisCount": 0,
-      "error": "all mirrors failed"
     },
     {
       "id": "asiaflix",
       "name": "AsiaFlix",
-      "status": "BROKEN",
+      "status": "WORKING",
       "resolvedUrl": "https://asiaflix.in",
-      "cardsCount": 0,
-      "filterGroupsCount": 0,
+      "cardsCount": 15,
+      "filterGroupsCount": 2,
       "episodesCount": 0,
       "streamsCount": 0,
-      "apisCount": 6,
-      "error": "insufficient cards (<4)"
+      "apisCount": 9,
+      "error": null
     },
     {
       "id": "kisskh",
@@ -73,7 +61,7 @@
       "status": "BROKEN",
       "resolvedUrl": "https://kisskh.co",
       "cardsCount": 0,
-      "filterGroupsCount": 1,
+      "filterGroupsCount": 2,
       "episodesCount": 0,
       "streamsCount": 0,
       "apisCount": 10,
