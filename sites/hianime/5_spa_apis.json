@@ -2,46 +2,124 @@
   "capturedApis": [
     {
       "method": "GET",
-      "url": "https://hianime.fm/api/theme/auth/state",
+      "url": "https://animehot.cc/api/community/channels",
       "requestBody": null,
       "topLevelKeys": [
-        "authenticated",
-        "user",
-        "settings"
+        "success",
+        "channels"
       ],
-      "samplePreview": "{\"authenticated\":false,\"user\":null,\"settings\":{}}"
+      "samplePreview": "{\"success\":true,\"channels\":[{\"_id\":\"6a58ff173ebdf8dd752e6422\",\"__v\":0,\"createdAt\":\"2026-07-16T15:56:07.499Z\",\"description\":\"Platform announcements and news\",\"isActive\":true,\"name\":\"Updates\",\"order\":1,\"postCount\":2,\"slug\":\"updates\"},{\"_id\":\"6a58ff173ebdf8dd752e6423\",\"__v\":0,\"createdAt\":\"2026-07-16T15:56:07.500Z\",\"description\":\"Open conversations about anything\",\"isActive\":true,\"name\":\"General\",\"order\":2,\"postCount\":6,\"slug\":\"general\"},{\"_id\":\"6a58ff173ebdf8dd752e6424\",\"__v\":0,\"createdAt\":\"2026-07-16T15:56:07.500Z\",\"description\":\"User ideas and feature requests\",\"isActive\":true,\"name\":\"Suggestio"
     },
     {
       "method": "GET",
-      "url": "https://hianime.fm/api/theme/auth/state?anime_id=240",
+      "url": "https://animehot.cc/api/community/posts/all?page=1&sort=latest",
       "requestBody": null,
       "topLevelKeys": [
-        "authenticated",
-        "user",
-        "settings"
+        "success",
+        "posts",
+        "total",
+        "page",
+        "totalPages"
       ],
-      "samplePreview": "{\"authenticated\":false,\"user\":null,\"settings\":{}}"
+      "samplePreview": "{\"success\":true,\"posts\":[{\"_id\":\"6ae37b114e1a627ba01ae14c\",\"title\":\"animes slice of life\",\"content\":\"eu sempre gostei de animes do tipo slice of life tipo azaumanga daioh entre outros um dia vou assitir todos os slices of lifes existentes, quem mais gosta de um like nesse post\",\"author\":{\"_id\":\"6ae34d4a33988c0d81d100c7\",\"username\":\"voidapenas0\",\"avatar\":\"https://cdn.myanimelist.net/images/characters/14/198519.jpg\",\"badges\":[],\"discussionPoints\":7},\"channel\":{\"_id\":\"6a58ff173ebdf8dd752e6423\",\"name\":\"General\",\"slug\":\"general\"},\"likes\":[\"6afc429b62278b422d205825\"],\"likesCount\":1,\"repliesCount\":0,"
     },
     {
       "method": "GET",
-      "url": "https://hianime.fm/api/theme/episode/list/240",
+      "url": "https://animehot.cc/api/domain-content/by-url/hianimes.se",
       "requestBody": null,
       "topLevelKeys": [
-        "status",
-        "totalItems",
-        "html"
+        "success",
+        "data"
       ],
-      "samplePreview": "{\"status\":true,\"totalItems\":1,\"html\":\"<div class=\\\"seasons-block \\\">\\n    <div id=\\\"detail-ss-list\\\" class=\\\"detail-seasons\\\">\\n        <div class=\\\"detail-infor-content\\\">\\n            <div class=\\\"ss-choice\\\">\\n                <div class=\\\"ssc-list\\\">\\n                    <div id=\\\"ssc-list\\\" class=\\\"ssc-button\\\">\\n                        <div class=\\\"ssc-label\\\">List of episodes:</div>\\n                                            </div>\\n                </div>\\n                <div class=\\\"ssc-quick\\\">\\n                    <div class=\\\"sscq-icon\\\"><i class=\\\"fas fa-search\\\"></i></div>\\n    "
+      "samplePreview": "{\"success\":true,\"data\":{\"_id\":\"6a5a8ec3f10e0917e1d11d03\",\"__v\":0,\"createdAt\":\"2026-07-17T20:21:23.651Z\",\"domainName\":\"Hianimes se\",\"domainUrl\":\"https://hianimes.se\",\"htmlContent\":\"<div class=\\\"space-y-3 px-4 md:px-0 leading-7 font-poppins text-[#ccc]\\\">\\n                    <h1 class=\\\"text-xl md:text-[1.8rem] leading-8 text-[#fff] font-bold\\\">\\n                        HiAnime - The best site to watch anime online for Free\\n                    </h1>\\n\\n                    <p>\\n                        Do you know that according to Google, the monthly search volume for anime related topics is up"
+    },
+    {
+      "method": "POST",
+      "url": "https://animehot.cc/api/filter",
+      "requestBody": "{\"page\":1,\"limit\":20,\"type\":\"Movie\"}",
+      "topLevelKeys": [
+        "total",
+        "page",
+        "limit",
+        "totalPages",
+        "results"
+      ],
+      "samplePreview": "{\"total\":406,\"page\":1,\"limit\":20,\"totalPages\":21,\"results\":[{\"_id\":\"6b14135be6d7327064b27b18\",\"title\":\"Goblin Slayer: GOBLIN'S CROWN\",\"mal_id\":39576,\"alternateTitle\":\"Goblin Slayer: GOBLIN'S CROWN\",\"image\":\"https://animehot.cc/storage/media/2026/12/6b14135be6d7327064b27b18-poster.jpg\",\"landScapeImage\":\"https://animehot.cc/storage/media/2026/12/6b14135be6d7327064b27b18-landscape.jpg\",\"synopsis\":\"“Please find any information on the Noble Fencer that disappeared after leaving to slay some goblins.”\\n\\n\\n\\nGoblin Slayer and his party head up to the snowy mountains in the north after receiving that"
     },
     {
       "method": "GET",
-      "url": "https://hianime.fm/api/theme/episode/servers?episodeId=4402",
+      "url": "https://animehot.cc/api/blogs/slug/hianimes-se",
       "requestBody": null,
       "topLevelKeys": [
-        "status",
-        "html"
+        "error"
       ],
-      "samplePreview": "{\"status\":true,\"html\":\"<div class=\\\"ps_-status\\\">\\n    <div class=\\\"content\\\">\\n        <div class=\\\"server-notice\\\">\\n            <strong>You are watching <b>Episode 1</b></strong>\\n            If current server doesn't work please try other servers beside.\\n        </div>\\n    </div>\\n</div>\\n\\n<div class=\\\"ps_-block ps_-block-sub servers-sub\\\">\\n    <div class=\\\"ps__-title\\\"><i class=\\\"fas fa-closed-captioning mr-2\\\"></i>SUB:</div>\\n    <div class=\\\"ps__-list\\\">\\n                        <div class=\\\"item server-item\\\" data-type=\\\"sub\\\"\\n            data-server-name=\\\"ZokoAnime\\\"\\n          "
+      "samplePreview": "{\"error\":\"Blog not found\"}"
+    },
+    {
+      "method": "GET",
+      "url": "https://animehot.cc/api/anime?limit=12",
+      "requestBody": null,
+      "topLevelKeys": [
+        "animes",
+        "nextCursor",
+        "hasNextPage",
+        "pageSize"
+      ],
+      "samplePreview": "{\"animes\":[{\"_id\":\"68e4d1e664d200c87068a484\",\"Aired\":\"Oct 7, 2025 to ?\",\"Broadcast\":\"Tuesdays at 01:30 (JST)\",\"Duration\":\"Unknown\",\"English\":\"My Status as an Assassin Obviously Exceeds the Hero's\",\"Favorites\":\"131\",\"Japanese\":\"Ansatsusha de Aru Ore no Status ga Yuusha yori mo Akiraka ni Tsuyoi no da ga\",\"Licensors\":\"\",\"Members\":\"35951\",\"Popularity\":\"4124\",\"Premiered\":\"\",\"Producers\":\"\",\"Ranked\":\"19833\",\"Rating\":\"\",\"Score\":null,\"Source\":\"Light novel\",\"Status\":\"Currently Airing\",\"Type\":\"TV\",\"alternateTitle\":\"\",\"characters\":[],\"comments\":[],\"createdAt\":\"2025-10-07T08:40:06.698Z\",\"episodes\":[{\"epis"
+    },
+    {
+      "method": "GET",
+      "url": "https://animehot.cc/api/latest/anime",
+      "requestBody": null,
+      "topLevelKeys": [
+        "animes",
+        "page",
+        "totalPages",
+        "total"
+      ],
+      "samplePreview": "{\"animes\":[{\"_id\":\"6b151e95e6d7327064c27417\",\"title\":\"Digital Juice\",\"mal_id\":1105,\"alternateTitle\":\"Digital Juice\",\"image\":\"https://animehot.cc/storage/media/2026/12/6b151e95e6d7327064c27417-poster.png\",\"landScapeImage\":\"https://animehot.cc/storage/media/2026/12/6b151e95e6d7327064c27417-landscape.jpg\",\"synopsis\":\"A series of short animations that show different worlds and different characters. These episodes are designed to take the viewer into a psychological world of fantasy and mystery.\\n\\n\\nThe shorts are as follows:\\n\\n\\n\\n1) Keikaku (圭角)\\n\\n2) Chicken hoken ni kanyuu kudasai (チキン保険に加入くだ"
+    },
+    {
+      "method": "GET",
+      "url": "https://animehot.cc/api/comment/39576",
+      "requestBody": null,
+      "topLevelKeys": [],
+      "samplePreview": "[]"
+    },
+    {
+      "method": "GET",
+      "url": "https://animehot.cc/api/episodes/6b14135be6d7327064b27b18?start=1&end=1",
+      "requestBody": null,
+      "topLevelKeys": [
+        "total",
+        "episodes"
+      ],
+      "samplePreview": "{\"total\":1,\"episodes\":[{\"link\":{\"sub\":[\"https://zokoanime.video/stream/mal/39576/1/sub?autostart=true&asi=0&autonext=0\"],\"dub\":[\"https://zokoanime.video/stream/mal/39576/1/dub?autostart=true&asi=0&autonext=0\"]},\"_id\":\"6b14135be6d7327064b27b19\",\"episodeNumber\":1,\"title\":\"Episode 1\",\"slugs\":[\"episode-1-episode-1-780g9t\",null,null,null,null,null,null,null,null,null,\"episode-1-episode-1-780g9t\"],\"slug\":\"episode-1-episode-1-780g9t\"}]}"
+    },
+    {
+      "method": "GET",
+      "url": "https://entitlements.jwplayer.com/gz_FBsVMEeWiQBKCk4Wcgw.json",
+      "requestBody": null,
+      "topLevelKeys": [
+        "canPlayAds",
+        "canPlayOutstreamAds",
+        "canUseIdentityScript",
+        "canUseVPB",
+        "overrideAdConfig"
+      ],
+      "samplePreview": "{\"canPlayAds\":true,\"canPlayOutstreamAds\":true,\"canUseIdentityScript\":true,\"canUseVPB\":true,\"overrideAdConfig\":false}"
+    },
+    {
+      "method": "POST",
+      "url": "https://shunter.linseysmakaridiotry.cfd/gd/157490?md=eyJzIjoiMTUzNng4NjQiLCJiIjoiOTM4eDc4MCIsInIiOiIiLCJxIjoiaHR0cHM6Ly96b2tvYW5pbWUudmlkZW8vc3RyZWFtL21hbC8zOTU3Ni8xL3N1Yj9hdXRvc3RhcnQ9dHJ1ZSZhc2k9MCZhdXRvbmV4dD0wIiwiaCI6NjY5MiwidCI6LTMzMCwieiI6NDM0MiwiayI6MCwidSI6IiIsImYiOnRydWUsIndoIjoiOTM4eDc4MCIsImloIjoiMTM4MHg5OTIiLCJlIjoid29nbHB6Y2VtNHg2M3JxIiwibyI6dHJ1ZSwibSI6MTc5Njc0MzI2Njg0NCwidyI6IiU3QiUyMnRpdGxlJTIyJTNBJTIyUGxheWVyJTIyJTJDJTIya2V5d29yZHMlMjIlM0ElNUIlNUQlMkMlMjJ0b3B3b3JkcyUyMiUzQSU1QiU1RCU3RCIsInRzIjo1LCJwciI6MSwiaGMiOjgsImJsIjotMSwiYmMiOjMsInZ2IjoiR29vZ2xlIEluYy4gKE5WSURJQSkiLCJ2ciI6IkFOR0xFIChOVklESUEsIE5WSURJQSBHZUZvcmNlIEdUWCA5ODAgRGlyZWN0M0QxMSB2c181XzAgcHNfNV8wKSwgb3Igc2ltaWxhciIsImFjIjozLCJjdCI6InVua25vd24iLCJjZXQiOiJ1bmtub3duIiwiY2RsbSI6LTEsImNkbCI6LTEsImNydHQiOi0xLCJ0bXMiOjEsImNlIjp0cnVlLCJjZCI6MjQsIm9yIjoibGFuZHNjYXBlLXByaW1hcnkiLCJkdCI6ZmFsc2UsImNtIjp7ImhsIjozLCJtZGMiOjAsIm1pIjoiIiwicG1pIjoiIiwicHQiOiJub25lIiwic2QiOjAsInN2YyI6NSwic3h5IjoiMywzIn19&fc=Rz75equ-d35Hoqog2WtMiA&pr=ZaZUfRWZLMxqHpxh193F0RH35Z90NwXY4fwrHe8gR1A&pmf=Qzdq3VOSSo3jTmjqiZ0Xpw",
+      "requestBody": "{\"tvc\":0,\"tvcd\":0,\"round\":0,\"exclude\":{},\"include\":{},\"oExclude\":{},\"oInclude\":{}}",
+      "topLevelKeys": [
+        "url",
+        "ttl",
+        "bid",
+        "domains"
+      ],
+      "samplePreview": "{\"url\":\"https://ag.cucuyogregal.rest/cx/RAKJQkdF9ieBQtGk5JHGT_u8x8AnnrO9yjym*O*sdx2KhYblCfdJ*GQuKK8NI5P7Kw5plCus37kHMcg2Z1*FVs6E3zWxfR*W6mlhM*M4WsFFqsdm6_m6wZ*U0hkta5bwZzkJEDtHu0SjaMP29XLS74yeysyowzdVIodXRxf*_HO1H0zzl4nVm8V9VavBbCDL8zA7A8Tvg9ljkWKdwSWZDddnmeCeThoNsj8T9ADmWb*ttygh7Ecwcf9xXmEE4znCbCl2*dnAigclEah1IZqWiOMUWGGSDK1qtvJHi7N50OX1ZbpEWpGnu_QFbIV0Tzhw*9HvOKl47NVyCDK4Bwt_SE6tXBV1q2rSUzN6FGURnWxSf13VKKNL4imZKE6owcC5yHoZ2aRDHYjQstgcd3tnGlWKjauRmIeCS2k9tO2aNkbbv*33epJXYh3xixQ*Ml2wGaTc3DS1G4D_GWq17gEpy3HZgQ*3LaN7z_HPaGspliN49wASTS1u89Y6iajoHY6ruMU_Le2RMG*9xmZjiL9_hUHvQ*KBLDXEmsvQolQnWlzHHfiJ"
     }
   ]
 }

@@ -1,62 +1,19 @@
 {
-  "pageUrl": "https://hianime.fm/watch/attack-on-titan-240?ep=4402",
-  "origin": "https://hianime.fm",
-  "referer": "https://hianime.fm/watch/attack-on-titan-240?ep=4402",
+  "pageUrl": "https://hianimes.se/watch/episode-1-episode-1-780g9t",
+  "origin": "https://hianimes.se",
+  "referer": "https://hianimes.se/watch/episode-1-episode-1-780g9t",
   "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:134.0) Gecko/20100101 Firefox/134.0",
-  "cookies": "XSRF-TOKEN=eyJpdiI6Ii9DR05maHJDY3loV2k2c2ZDN0F5ckE9PSIsInZhbHVlIjoic0duM0lmWmhzL01rdENSV0o1NmY4V2dUanI5akJNWktWSXJDaDZ0R3NmeTRjTEVLR1FmckZ2Uk1KMW9rQjJ0MUFvaWpaTUlNNytXYUU4WWVQOEMzaTZqYkYyWk5xb2c0YmVDMGp2d3lUSXk0UkE3YlRWZHlSTUFPaWVyakN6dEEiLCJtYWMiOiJhZDQ4NzAxNTRkNzM0MjJhOTdiNjhjNTU4NzQ2Y2I2ZjU3ODI4MDFiMWI3NGExN2U2Y2M3YWQwYzVmMjgyMThlIiwidGFnIjoiIn0%3D; hianime-session=eyJpdiI6IkxNdEZrQVYvdDN4QWdyMGhDU1drT0E9PSIsInZhbHVlIjoiSTV2SEt4dDFVQVlGaGVTY0paOW5mSElHZm9sRXFMamhNZTlpbzN4dklleWhIbHZVOW0xVkxRTzlWOEdONGVVemNVN21RMTh2TGtWQzZPamZIdHFndS9YbWZuV2ZEcUlxN25hbm8xMDNsUnhDWStuNDdVdTNUTDF0UitlUFNlY3IiLCJtYWMiOiJkZDVlZTFjOTE2ZGFlMWVhZTJmMWQyMzQ4NjMwN2VhNzc4NWQ1OWY2ZGI2ODJmZmQyMWEwMTg5NDQ0NWMzOWM1IiwidGFnIjoiIn0%3D",
+  "cookies": "",
   "streams": [],
   "playerControls": {
-    "audioOptions": [
-      {
-        "label": "Sub",
-        "active": true
-      },
-      {
-        "label": "Dub",
-        "active": false
-      }
-    ],
-    "servers": [
-      {
-        "id": "zokoanime",
-        "label": "ZokoAnime",
-        "audio": "Sub"
-      },
-      {
-        "id": "hd-1",
-        "label": "HD-1",
-        "audio": "Sub"
-      },
-      {
-        "id": "zokostream",
-        "label": "ZokoStream",
-        "audio": "Sub"
-      },
-      {
-        "id": "zokoanime",
-        "label": "ZokoAnime",
-        "audio": "Dub"
-      },
-      {
-        "id": "hd-1",
-        "label": "HD-1",
-        "audio": "Dub"
-      },
-      {
-        "id": "zokostream",
-        "label": "ZokoStream",
-        "audio": "Dub"
-      }
-    ],
+    "audioOptions": [],
+    "servers": [],
     "qualities": []
   },
   "streamRequirements": {
     "supportsMultipleStreams": false,
-    "requiresCookies": true,
-    "cookieNames": [
-      "XSRF-TOKEN",
-      "hianime-session"
-    ],
+    "requiresCookies": false,
+    "cookieNames": [],
     "requiresReferer": false,
     "referer": "",
     "origin": "",

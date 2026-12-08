@@ -1,2298 +1,389 @@
 {
-  "siteOrigin": "https://hianime.fm",
-  "searchUrlPattern": "https://hianime.fm/search?keyword={query}",
+  "siteOrigin": "https://hianimes.se",
+  "searchUrlPattern": "https://hianimes.se/filter?keyword={query}",
   "filterParamKeys": [
-    "type",
-    "status",
-    "rating",
-    "score",
-    "season",
-    "language",
-    "sy",
-    "ey",
-    "sort",
-    "genres",
+    "select_0",
+    "select_1",
+    "select_2",
+    "select_3",
+    "select_4",
+    "select_5",
     "categories",
-    "tags"
+    "genres"
   ],
   "forms": [
     {
-      "action": "https://hianime.fm/search",
+      "action": "https://hianimes.se/filter?type=Movie",
       "method": "get",
-      "inputs": [
-        {
-          "name": "keyword",
-          "type": "text"
-        }
-      ]
+      "inputs": []
     },
     {
-      "action": "https://hianime.fm/browse",
+      "action": "https://hianimes.se/filter?type=Movie",
       "method": "get",
-      "inputs": [
-        {
-          "name": "type",
-          "type": "select-one"
-        },
-        {
-          "name": "status",
-          "type": "select-one"
-        },
-        {
-          "name": "rating",
-          "type": "select-one"
-        },
-        {
-          "name": "score",
-          "type": "select-one"
-        },
-        {
-          "name": "season",
-          "type": "select-one"
-        },
-        {
-          "name": "language",
-          "type": "select-one"
-        },
-        {
-          "name": "sy",
-          "type": "select-one"
-        },
-        {
-          "name": "sm",
-          "type": "select-one"
-        },
-        {
-          "name": "sd",
-          "type": "select-one"
-        },
-        {
-          "name": "ey",
-          "type": "select-one"
-        },
-        {
-          "name": "em",
-          "type": "select-one"
-        },
-        {
-          "name": "ed",
-          "type": "select-one"
-        },
-        {
-          "name": "sort",
-          "type": "select-one"
-        }
-      ]
-    },
-    {
-      "action": "https://hianime.fm/browse?sort=popularity",
-      "method": "post",
-      "inputs": [
-        {
-          "name": "username",
-          "type": "text"
-        },
-        {
-          "name": "password",
-          "type": "password"
-        }
-      ]
-    },
-    {
-      "action": "https://hianime.fm/browse?sort=popularity",
-      "method": "post",
-      "inputs": [
-        {
-          "name": "display_name",
-          "type": "text"
-        },
-        {
-          "name": "email",
-          "type": "email"
-        },
-        {
-          "name": "password",
-          "type": "password"
-        },
-        {
-          "name": "password_confirmation",
-          "type": "password"
-        }
-      ]
-    },
-    {
-      "action": "https://hianime.fm/browse?sort=popularity",
-      "method": "post",
-      "inputs": [
-        {
-          "name": "account",
-          "type": "text"
-        }
-      ]
-    },
-    {
-      "action": "https://hianime.fm/browse?sort=popularity",
-      "method": "post",
-      "inputs": [
-        {
-          "name": "email",
-          "type": "email"
-        }
-      ]
-    },
-    {
-      "action": "https://hianime.fm/browse?sort=popularity",
-      "method": "get",
-      "inputs": [
-        {
-          "name": "title",
-          "type": "text"
-        },
-        {
-          "name": "ref_url",
-          "type": "text"
-        }
-      ]
+      "inputs": []
     }
   ],
   "dropdowns": [
     {
-      "name": "type",
+      "name": "select_0",
       "id": "",
       "options": [
         {
           "label": "TV",
-          "value": "tv"
+          "value": "TV"
         },
         {
           "label": "Movie",
-          "value": "movie"
+          "value": "Movie"
         },
         {
           "label": "OVA",
-          "value": "ova"
-        },
-        {
-          "label": "ONA",
-          "value": "ona"
+          "value": "OVA"
         },
         {
           "label": "Special",
-          "value": "special"
+          "value": "Special"
+        },
+        {
+          "label": "ONA",
+          "value": "ONA"
         },
         {
           "label": "Music",
-          "value": "music"
+          "value": "Music"
         }
       ]
     },
     {
-      "name": "status",
+      "name": "select_1",
       "id": "",
       "options": [
         {
-          "label": "Finished Airing",
-          "value": "completed"
+          "label": "Airing",
+          "value": "Airing"
         },
         {
-          "label": "Currently Airing",
-          "value": "releasing"
+          "label": "Completed",
+          "value": "Completed"
         },
         {
-          "label": "Not yet aired",
-          "value": "not_yet_aired"
+          "label": "Upcoming",
+          "value": "Upcoming"
         }
       ]
     },
     {
-      "name": "rating",
+      "name": "select_2",
       "id": "",
       "options": [
         {
-          "label": "G",
-          "value": "g"
+          "label": "G - All Ages",
+          "value": "G - All Ages"
         },
         {
-          "label": "PG",
-          "value": "pg"
+          "label": "PG - Children",
+          "value": "PG - Children"
         },
         {
-          "label": "PG-13",
-          "value": "pg_13"
+          "label": "PG-13 - Teens 13 or older",
+          "value": "PG-13 - Teens 13 or older"
         },
         {
-          "label": "R",
-          "value": "r_17"
+          "label": "R - 17+ (violence & profanity)",
+          "value": "R - 17+ (violence & profanity)"
         },
         {
-          "label": "R+",
-          "value": "r_plus"
+          "label": "R+ - Mild Nudity",
+          "value": "R+ - Mild Nudity"
         },
         {
-          "label": "Rx",
-          "value": "rx"
+          "label": "Rx - Hentai",
+          "value": "Rx - Hentai"
         }
       ]
     },
     {
-      "name": "score",
+      "name": "select_3",
       "id": "",
       "options": [
         {
-          "label": "(10) Masterpiece",
-          "value": "10"
+          "label": "1",
+          "value": "1"
         },
         {
-          "label": "(9) Great",
-          "value": "9"
-        },
-        {
-          "label": "(8) Very Good",
-          "value": "8"
-        },
-        {
-          "label": "(7) Good",
-          "value": "7"
-        },
-        {
-          "label": "(6) Fine",
-          "value": "6"
-        },
-        {
-          "label": "(5) Average",
-          "value": "5"
-        },
-        {
-          "label": "(4) Bad",
-          "value": "4"
-        },
-        {
-          "label": "(3) Very Bad",
-          "value": "3"
-        },
-        {
-          "label": "(2) Horrible",
+          "label": "2",
           "value": "2"
         },
         {
-          "label": "(1) Appalling",
-          "value": "1"
+          "label": "3",
+          "value": "3"
+        },
+        {
+          "label": "4",
+          "value": "4"
+        },
+        {
+          "label": "5",
+          "value": "5"
+        },
+        {
+          "label": "6",
+          "value": "6"
+        },
+        {
+          "label": "7",
+          "value": "7"
+        },
+        {
+          "label": "8",
+          "value": "8"
+        },
+        {
+          "label": "9",
+          "value": "9"
+        },
+        {
+          "label": "10",
+          "value": "10"
         }
       ]
     },
     {
-      "name": "season",
+      "name": "select_4",
       "id": "",
       "options": [
         {
-          "label": "Spring",
-          "value": "spring"
+          "label": "English",
+          "value": "English"
         },
         {
-          "label": "Summer",
-          "value": "summer"
-        },
-        {
-          "label": "Fall",
-          "value": "fall"
-        },
-        {
-          "label": "Winter",
-          "value": "winter"
+          "label": "Japanese",
+          "value": "Japanese"
         }
       ]
     },
     {
-      "name": "language",
+      "name": "select_5",
       "id": "",
       "options": [
-        {
-          "label": "SUB",
-          "value": "sub"
-        },
-        {
-          "label": "DUB",
-          "value": "dub"
-        }
-      ]
-    },
-    {
-      "name": "sy",
-      "id": "",
-      "options": [
-        {
-          "label": "2027",
-          "value": "2027"
-        },
-        {
-          "label": "2026",
-          "value": "2026"
-        },
-        {
-          "label": "2025",
-          "value": "2025"
-        },
-        {
-          "label": "2024",
-          "value": "2024"
-        },
-        {
-          "label": "2023",
-          "value": "2023"
-        },
-        {
-          "label": "2022",
-          "value": "2022"
-        },
-        {
-          "label": "2021",
-          "value": "2021"
-        },
-        {
-          "label": "2020",
-          "value": "2020"
-        },
-        {
-          "label": "2019",
-          "value": "2019"
-        },
-        {
-          "label": "2018",
-          "value": "2018"
-        },
-        {
-          "label": "2017",
-          "value": "2017"
-        },
-        {
-          "label": "2016",
-          "value": "2016"
-        },
-        {
-          "label": "2015",
-          "value": "2015"
-        },
-        {
-          "label": "2014",
-          "value": "2014"
-        },
-        {
-          "label": "2013",
-          "value": "2013"
-        },
-        {
-          "label": "2012",
-          "value": "2012"
-        },
-        {
-          "label": "2011",
-          "value": "2011"
-        },
-        {
-          "label": "2010",
-          "value": "2010"
-        },
-        {
-          "label": "2009",
-          "value": "2009"
-        },
-        {
-          "label": "2008",
-          "value": "2008"
-        },
-        {
-          "label": "2007",
-          "value": "2007"
-        },
-        {
-          "label": "2006",
-          "value": "2006"
-        },
-        {
-          "label": "2005",
-          "value": "2005"
-        },
-        {
-          "label": "2004",
-          "value": "2004"
-        },
-        {
-          "label": "2003",
-          "value": "2003"
-        },
-        {
-          "label": "2002",
-          "value": "2002"
-        },
-        {
-          "label": "2001",
-          "value": "2001"
-        },
-        {
-          "label": "2000",
-          "value": "2000"
-        },
-        {
-          "label": "1999",
-          "value": "1999"
-        },
-        {
-          "label": "1998",
-          "value": "1998"
-        },
-        {
-          "label": "1997",
-          "value": "1997"
-        },
-        {
-          "label": "1996",
-          "value": "1996"
-        },
-        {
-          "label": "1995",
-          "value": "1995"
-        },
-        {
-          "label": "1994",
-          "value": "1994"
-        },
-        {
-          "label": "1993",
-          "value": "1993"
-        },
-        {
-          "label": "1992",
-          "value": "1992"
-        },
-        {
-          "label": "1991",
-          "value": "1991"
-        },
-        {
-          "label": "1990",
-          "value": "1990"
-        },
-        {
-          "label": "1989",
-          "value": "1989"
-        },
-        {
-          "label": "1988",
-          "value": "1988"
-        },
-        {
-          "label": "1987",
-          "value": "1987"
-        },
-        {
-          "label": "1986",
-          "value": "1986"
-        },
-        {
-          "label": "1985",
-          "value": "1985"
-        },
-        {
-          "label": "1984",
-          "value": "1984"
-        },
-        {
-          "label": "1983",
-          "value": "1983"
-        },
-        {
-          "label": "1982",
-          "value": "1982"
-        },
-        {
-          "label": "1981",
-          "value": "1981"
-        },
-        {
-          "label": "1980",
-          "value": "1980"
-        },
-        {
-          "label": "1979",
-          "value": "1979"
-        },
-        {
-          "label": "1978",
-          "value": "1978"
-        },
-        {
-          "label": "1977",
-          "value": "1977"
-        },
-        {
-          "label": "1976",
-          "value": "1976"
-        },
-        {
-          "label": "1975",
-          "value": "1975"
-        },
-        {
-          "label": "1974",
-          "value": "1974"
-        },
-        {
-          "label": "1973",
-          "value": "1973"
-        },
-        {
-          "label": "1972",
-          "value": "1972"
-        },
-        {
-          "label": "1971",
-          "value": "1971"
-        },
-        {
-          "label": "1970",
-          "value": "1970"
-        },
-        {
-          "label": "1969",
-          "value": "1969"
-        },
-        {
-          "label": "1968",
-          "value": "1968"
-        },
-        {
-          "label": "1967",
-          "value": "1967"
-        },
-        {
-          "label": "1966",
-          "value": "1966"
-        },
-        {
-          "label": "1965",
-          "value": "1965"
-        },
-        {
-          "label": "1964",
-          "value": "1964"
-        },
-        {
-          "label": "1963",
-          "value": "1963"
-        },
-        {
-          "label": "1962",
-          "value": "1962"
-        },
-        {
-          "label": "1961",
-          "value": "1961"
-        },
-        {
-          "label": "1960",
-          "value": "1960"
-        }
-      ]
-    },
-    {
-      "name": "ey",
-      "id": "",
-      "options": [
-        {
-          "label": "2027",
-          "value": "2027"
-        },
-        {
-          "label": "2026",
-          "value": "2026"
-        },
-        {
-          "label": "2025",
-          "value": "2025"
-        },
-        {
-          "label": "2024",
-          "value": "2024"
-        },
-        {
-          "label": "2023",
-          "value": "2023"
-        },
-        {
-          "label": "2022",
-          "value": "2022"
-        },
-        {
-          "label": "2021",
-          "value": "2021"
-        },
-        {
-          "label": "2020",
-          "value": "2020"
-        },
-        {
-          "label": "2019",
-          "value": "2019"
-        },
-        {
-          "label": "2018",
-          "value": "2018"
-        },
-        {
-          "label": "2017",
-          "value": "2017"
-        },
-        {
-          "label": "2016",
-          "value": "2016"
-        },
-        {
-          "label": "2015",
-          "value": "2015"
-        },
-        {
-          "label": "2014",
-          "value": "2014"
-        },
-        {
-          "label": "2013",
-          "value": "2013"
-        },
-        {
-          "label": "2012",
-          "value": "2012"
-        },
-        {
-          "label": "2011",
-          "value": "2011"
-        },
-        {
-          "label": "2010",
-          "value": "2010"
-        },
-        {
-          "label": "2009",
-          "value": "2009"
-        },
-        {
-          "label": "2008",
-          "value": "2008"
-        },
-        {
-          "label": "2007",
-          "value": "2007"
-        },
-        {
-          "label": "2006",
-          "value": "2006"
-        },
-        {
-          "label": "2005",
-          "value": "2005"
-        },
-        {
-          "label": "2004",
-          "value": "2004"
-        },
-        {
-          "label": "2003",
-          "value": "2003"
-        },
-        {
-          "label": "2002",
-          "value": "2002"
-        },
-        {
-          "label": "2001",
-          "value": "2001"
-        },
-        {
-          "label": "2000",
-          "value": "2000"
-        },
-        {
-          "label": "1999",
-          "value": "1999"
-        },
-        {
-          "label": "1998",
-          "value": "1998"
-        },
-        {
-          "label": "1997",
-          "value": "1997"
-        },
-        {
-          "label": "1996",
-          "value": "1996"
-        },
-        {
-          "label": "1995",
-          "value": "1995"
-        },
-        {
-          "label": "1994",
-          "value": "1994"
-        },
-        {
-          "label": "1993",
-          "value": "1993"
-        },
-        {
-          "label": "1992",
-          "value": "1992"
-        },
-        {
-          "label": "1991",
-          "value": "1991"
-        },
-        {
-          "label": "1990",
-          "value": "1990"
-        },
-        {
-          "label": "1989",
-          "value": "1989"
-        },
-        {
-          "label": "1988",
-          "value": "1988"
-        },
-        {
-          "label": "1987",
-          "value": "1987"
-        },
-        {
-          "label": "1986",
-          "value": "1986"
-        },
-        {
-          "label": "1985",
-          "value": "1985"
-        },
-        {
-          "label": "1984",
-          "value": "1984"
-        },
-        {
-          "label": "1983",
-          "value": "1983"
-        },
-        {
-          "label": "1982",
-          "value": "1982"
-        },
-        {
-          "label": "1981",
-          "value": "1981"
-        },
-        {
-          "label": "1980",
-          "value": "1980"
-        },
-        {
-          "label": "1979",
-          "value": "1979"
-        },
-        {
-          "label": "1978",
-          "value": "1978"
-        },
-        {
-          "label": "1977",
-          "value": "1977"
-        },
-        {
-          "label": "1976",
-          "value": "1976"
-        },
-        {
-          "label": "1975",
-          "value": "1975"
-        },
-        {
-          "label": "1974",
-          "value": "1974"
-        },
-        {
-          "label": "1973",
-          "value": "1973"
-        },
-        {
-          "label": "1972",
-          "value": "1972"
-        },
-        {
-          "label": "1971",
-          "value": "1971"
-        },
-        {
-          "label": "1970",
-          "value": "1970"
-        },
-        {
-          "label": "1969",
-          "value": "1969"
-        },
-        {
-          "label": "1968",
-          "value": "1968"
-        },
-        {
-          "label": "1967",
-          "value": "1967"
-        },
-        {
-          "label": "1966",
-          "value": "1966"
-        },
-        {
-          "label": "1965",
-          "value": "1965"
-        },
-        {
-          "label": "1964",
-          "value": "1964"
-        },
-        {
-          "label": "1963",
-          "value": "1963"
-        },
-        {
-          "label": "1962",
-          "value": "1962"
-        },
-        {
-          "label": "1961",
-          "value": "1961"
-        },
-        {
-          "label": "1960",
-          "value": "1960"
-        }
-      ]
-    },
-    {
-      "name": "sort",
-      "id": "",
-      "options": [
-        {
-          "label": "Recently Updated",
-          "value": "updated_date"
-        },
         {
           "label": "Recently Added",
-          "value": "added_date"
+          "value": "Recently Added"
         },
         {
-          "label": "Released Date",
-          "value": "release_date"
+          "label": "Recently Updated",
+          "value": "Recently Updated"
         },
         {
-          "label": "Trending",
-          "value": "trending"
-        },
-        {
-          "label": "Name A-Z",
-          "value": "title_az"
+          "label": "Popularity",
+          "value": "Popularity"
         },
         {
           "label": "Score",
-          "value": "avg_score"
+          "value": "Score"
         },
         {
-          "label": "MAL Score",
-          "value": "mal_score"
-        },
-        {
-          "label": "Most Watched",
-          "value": "most_viewed"
-        },
-        {
-          "label": "Most Followed",
-          "value": "most_followed"
-        },
-        {
-          "label": "Number of Episodes",
-          "value": "episode_count"
+          "label": "Alphabetical",
+          "value": "Alphabetical"
         }
       ]
     }
   ],
   "inputGroups": [],
-  "customDataFilters": [
-    {
-      "name": "Genres",
-      "options": [
-        {
-          "label": "Action",
-          "value": "action"
-        },
-        {
-          "label": "Action & Adventure",
-          "value": "action-adventure"
-        },
-        {
-          "label": "Action , Adventure , Supernatural",
-          "value": "action-adventure-supernatural"
-        },
-        {
-          "label": "Adult Cast",
-          "value": "adult-cast"
-        },
-        {
-          "label": "Adventure",
-          "value": "adventure"
-        },
-        {
-          "label": "Animation",
-          "value": "animation"
-        },
-        {
-          "label": "Anthropomorphic",
-          "value": "anthropomorphic"
-        },
-        {
-          "label": "Avant Garde",
-          "value": "avant-garde"
-        },
-        {
-          "label": "Award Winning",
-          "value": "award-winning"
-        },
-        {
-          "label": "Boys Love",
-          "value": "boys-love"
-        },
-        {
-          "label": "Cars",
-          "value": "cars"
-        },
-        {
-          "label": "CGDCT",
-          "value": "cgdct"
-        },
-        {
-          "label": "Childcare",
-          "value": "childcare"
-        },
-        {
-          "label": "Combat Sports",
-          "value": "combat-sports"
-        },
-        {
-          "label": "Comedy",
-          "value": "comedy"
-        },
-        {
-          "label": "Crossdressing",
-          "value": "crossdressing"
-        },
-        {
-          "label": "Delinquents",
-          "value": "delinquents"
-        },
-        {
-          "label": "Dementia",
-          "value": "dementia"
-        },
-        {
-          "label": "Demons",
-          "value": "demons"
-        },
-        {
-          "label": "Detective",
-          "value": "detective"
-        },
-        {
-          "label": "Drama",
-          "value": "drama"
-        },
-        {
-          "label": "Drama , Action & Adventure , Animation",
-          "value": "drama-action-adventure-animation"
-        },
-        {
-          "label": "Ecchi",
-          "value": "ecchi"
-        },
-        {
-          "label": "Educational",
-          "value": "educational"
-        },
-        {
-          "label": "Erotica",
-          "value": "erotica"
-        },
-        {
-          "label": "Fantasy",
-          "value": "fantasy"
-        },
-        {
-          "label": "Gag Humor",
-          "value": "gag-humor"
-        },
-        {
-          "label": "Game",
-          "value": "game"
-        },
-        {
-          "label": "Girls Love",
-          "value": "girls-love"
-        },
-        {
-          "label": "Gore",
-          "value": "gore"
-        },
-        {
-          "label": "Gourmet",
-          "value": "gourmet"
-        },
-        {
-          "label": "Harem",
-          "value": "harem"
-        },
-        {
-          "label": "Hentai",
-          "value": "hentai"
-        },
-        {
-          "label": "High Stakes Game",
-          "value": "high-stakes-game"
-        },
-        {
-          "label": "Historical",
-          "value": "historical"
-        },
-        {
-          "label": "Horror",
-          "value": "horror"
-        },
-        {
-          "label": "Idols (Female)",
-          "value": "idols-female"
-        },
-        {
-          "label": "Idols (Male)",
-          "value": "idols-male"
-        },
-        {
-          "label": "Isekai",
-          "value": "isekai"
-        },
-        {
-          "label": "Iyashikei",
-          "value": "iyashikei"
-        },
-        {
-          "label": "Josei",
-          "value": "josei"
-        },
-        {
-          "label": "Kids",
-          "value": "kids"
-        },
-        {
-          "label": "Love Polygon",
-          "value": "love-polygon"
-        },
-        {
-          "label": "Love Status Quo",
-          "value": "love-status-quo"
-        },
-        {
-          "label": "Magic",
-          "value": "magic"
-        },
-        {
-          "label": "Magical Sex Shift",
-          "value": "magical-sex-shift"
-        },
-        {
-          "label": "Mahou Shoujo",
-          "value": "mahou-shoujo"
-        },
-        {
-          "label": "Martial Arts",
-          "value": "martial-arts"
-        },
-        {
-          "label": "Mecha",
-          "value": "mecha"
-        },
-        {
-          "label": "Medical",
-          "value": "medical"
-        },
-        {
-          "label": "Military",
-          "value": "military"
-        },
-        {
-          "label": "Music",
-          "value": "music"
-        },
-        {
-          "label": "Mystery",
-          "value": "mystery"
-        },
-        {
-          "label": "Mythology",
-          "value": "mythology"
-        },
-        {
-          "label": "Organized Crime",
-          "value": "organized-crime"
-        },
-        {
-          "label": "Otaku Culture",
-          "value": "otaku-culture"
-        },
-        {
-          "label": "Parody",
-          "value": "parody"
-        },
-        {
-          "label": "Performing Arts",
-          "value": "performing-arts"
-        },
-        {
-          "label": "Pets",
-          "value": "pets"
-        },
-        {
-          "label": "Police",
-          "value": "police"
-        },
-        {
-          "label": "Psychological",
-          "value": "psychological"
-        },
-        {
-          "label": "Racing",
-          "value": "racing"
-        },
-        {
-          "label": "Reincarnation",
-          "value": "reincarnation"
-        },
-        {
-          "label": "Reverse Harem",
-          "value": "reverse-harem"
-        },
-        {
-          "label": "Romance",
-          "value": "romance"
-        },
-        {
-          "label": "Samurai",
-          "value": "samurai"
-        },
-        {
-          "label": "School",
-          "value": "school"
-        },
-        {
-          "label": "Sci-Fi",
-          "value": "sci-fi"
-        },
-        {
-          "label": "Sci-Fi & Fantasy",
-          "value": "sci-fi-fantasy"
-        },
-        {
-          "label": "Seinen",
-          "value": "seinen"
-        },
-        {
-          "label": "Shoujo",
-          "value": "shoujo"
-        },
-        {
-          "label": "Shoujo Ai",
-          "value": "shoujo-ai"
-        },
-        {
-          "label": "Shounen",
-          "value": "shounen"
-        },
-        {
-          "label": "Shounen Ai",
-          "value": "shounen-ai"
-        },
-        {
-          "label": "Showbiz",
-          "value": "showbiz"
-        },
-        {
-          "label": "Slice of Life",
-          "value": "slice-of-life"
-        },
-        {
-          "label": "Space",
-          "value": "space"
-        },
-        {
-          "label": "Sports",
-          "value": "sports"
-        },
-        {
-          "label": "Strategy Game",
-          "value": "strategy-game"
-        },
-        {
-          "label": "Supernatural",
-          "value": "supernatural"
-        },
-        {
-          "label": "Super Power",
-          "value": "super-power"
-        },
-        {
-          "label": "Survival",
-          "value": "survival"
-        },
-        {
-          "label": "Suspense",
-          "value": "suspense"
-        },
-        {
-          "label": "Team Sports",
-          "value": "team-sports"
-        },
-        {
-          "label": "Thriller",
-          "value": "thriller"
-        },
-        {
-          "label": "Time Travel",
-          "value": "time-travel"
-        },
-        {
-          "label": "unknown",
-          "value": "unknown"
-        },
-        {
-          "label": "Urban Fantasy",
-          "value": "urban-fantasy"
-        },
-        {
-          "label": "Vampire",
-          "value": "vampire"
-        },
-        {
-          "label": "Video Game",
-          "value": "video-game"
-        },
-        {
-          "label": "Villainess",
-          "value": "villainess"
-        },
-        {
-          "label": "Visual Arts",
-          "value": "visual-arts"
-        },
-        {
-          "label": "Workplace",
-          "value": "workplace"
-        }
-      ]
-    }
-  ],
-  "totalTagsFound": 266,
+  "customDataFilters": [],
+  "totalTagsFound": 41,
   "tagsAndCategories": [
     "TV",
     "Movie",
     "OVA",
-    "ONA",
     "Special",
+    "ONA",
     "Music",
-    "Finished Airing",
-    "Currently Airing",
-    "Not yet aired",
-    "G",
-    "PG",
-    "PG-13",
-    "R",
-    "R+",
-    "Rx",
-    "(10) Masterpiece",
-    "(9) Great",
-    "(8) Very Good",
-    "(7) Good",
-    "(6) Fine",
-    "(5) Average",
-    "(4) Bad",
-    "(3) Very Bad",
-    "(2) Horrible",
-    "(1) Appalling",
-    "Spring",
-    "Summer",
-    "Fall",
-    "Winter",
-    "SUB",
-    "DUB",
-    "2027",
-    "2026",
-    "2025",
-    "2024",
-    "2023",
-    "2022",
-    "2021",
-    "2020",
-    "2019",
-    "2018",
-    "2017",
-    "2016",
-    "2015",
-    "2014",
-    "2013",
-    "2012",
-    "2011",
-    "2010",
-    "2009",
-    "2008",
-    "2007",
-    "2006",
-    "2005",
-    "2004",
-    "2003",
-    "2002",
-    "2001",
-    "2000",
-    "1999",
-    "1998",
-    "1997",
-    "1996",
-    "1995",
-    "1994",
-    "1993",
-    "1992",
-    "1991",
-    "1990",
-    "1989",
-    "1988",
-    "1987",
-    "1986",
-    "1985",
-    "1984",
-    "1983",
-    "1982",
-    "1981",
-    "1980",
-    "1979",
-    "1978",
-    "1977",
-    "1976",
-    "1975",
-    "1974",
-    "1973",
-    "1972",
-    "1971",
-    "1970",
-    "1969",
-    "1968",
-    "1967",
-    "1966",
-    "1965",
-    "1964",
-    "1963",
-    "1962",
-    "1961",
-    "1960",
-    "Recently Updated",
+    "Airing",
+    "Completed",
+    "Upcoming",
+    "G - All Ages",
+    "PG - Children",
+    "PG-13 - Teens 13 or older",
+    "R - 17+ (violence & profanity)",
+    "R+ - Mild Nudity",
+    "Rx - Hentai",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "English",
+    "Japanese",
     "Recently Added",
-    "Released Date",
-    "Trending",
-    "Name A-Z",
+    "Recently Updated",
+    "Popularity",
     "Score",
-    "MAL Score",
-    "Most Watched",
-    "Most Followed",
-    "Number of Episodes",
+    "Alphabetical",
+    "Movies",
+    "Drama",
     "Action",
-    "Action & Adventure",
-    "Action , Adventure , Supernatural",
-    "Adult Cast",
     "Adventure",
-    "Animation",
-    "Anthropomorphic",
-    "Avant Garde",
-    "Award Winning",
-    "Boys Love",
     "Cars",
-    "CGDCT",
-    "Childcare",
-    "Combat Sports",
     "Comedy",
-    "Crossdressing",
-    "Delinquents",
     "Dementia",
     "Demons",
-    "Detective",
-    "Drama",
-    "Drama , Action & Adventure , Animation",
-    "Ecchi",
-    "Educational",
-    "Erotica",
-    "Fantasy",
-    "Gag Humor",
-    "Game",
-    "Girls Love",
-    "Gore",
-    "Gourmet",
-    "Harem",
-    "Hentai",
-    "High Stakes Game",
-    "Historical",
-    "Horror",
-    "Idols (Female)",
-    "Idols (Male)",
-    "Isekai",
-    "Iyashikei",
-    "Josei",
-    "Kids",
-    "Love Polygon",
-    "Love Status Quo",
-    "Magic",
-    "Magical Sex Shift",
-    "Mahou Shoujo",
-    "Martial Arts",
-    "Mecha",
-    "Medical",
-    "Military",
-    "Mystery",
-    "Mythology",
-    "Organized Crime",
-    "Otaku Culture",
-    "Parody",
-    "Performing Arts",
-    "Pets",
-    "Police",
-    "Psychological",
-    "Racing",
-    "Reincarnation",
-    "Reverse Harem",
-    "Romance",
-    "Samurai",
-    "School",
-    "Sci-Fi",
-    "Sci-Fi & Fantasy",
-    "Seinen",
-    "Shoujo",
-    "Shoujo Ai",
-    "Shounen",
-    "Shounen Ai",
-    "Showbiz",
-    "Slice of Life",
-    "Space",
-    "Sports",
-    "Strategy Game",
-    "Supernatural",
-    "Super Power",
-    "Survival",
-    "Suspense",
-    "Team Sports",
-    "Thriller",
-    "Time Travel",
-    "unknown",
-    "Urban Fantasy",
-    "Vampire",
-    "Video Game",
-    "Villainess",
-    "Visual Arts",
-    "Workplace",
-    "Movies",
-    "Watch now",
-    "Add to List",
-    "Watching",
-    "On-Hold",
-    "Plan to Watch",
-    "Dropped",
-    "Completed",
-    "Wit Studio",
-    "Mainichi Broadcasting System",
-    "Pony Canyon",
-    "Dentsu",
-    "Funimation",
-    "Production I.G",
-    "Kodansha",
-    "Pony Canyon Enterprise",
-    "Mad Box",
-    "Expand",
-    "Watch2getherLive",
-    "Prev",
-    "Next",
-    "Report",
-    "ZokoAnime",
-    "HD-1",
-    "ZokoStream",
-    "Season 1",
-    "Season 2",
-    "Season 3",
-    "Season 4: Part 1",
-    "Season 4: Part 2",
-    "Season 4: Part 3 (1st Half)",
-    "1 To You Two Thousand Years Later",
-    "2 That Day",
-    "4 Night of the Disbanding",
-    "5 First Battle",
-    "6 The World She Saw",
-    "7 The Small Blade",
-    "8 Hearing the Heartbeat",
-    "9 The Left Arm's Trace",
-    "10 Answer",
-    "11 Idol",
-    "12 Wound",
-    "13 Primordial Desire",
-    "14 Can't Look Into His Eyes",
-    "15 Special Operations Squad",
-    "16 What To Do Now",
-    "17 The Female Titan",
-    "18 The Forest of Giant Trees",
-    "19 Bite",
-    "20 Erwin Smith",
-    "21 Crushing Blow",
-    "22 The Defeated",
-    "23 Smile",
-    "24 Mercy",
-    "25 Wall",
-    "Attack on Titan",
-    "View detail",
-    "122 Comments",
-    "24m",
-    "23m",
-    "MOVIE",
-    "106m",
-    "130m",
-    "25m",
-    "22m"
+    "Ecchi"
   ],
   "filterGroups": {
-    "Type": [
+    "select_0": [
       {
         "label": "TV",
-        "value": "tv"
+        "value": "TV"
       },
       {
         "label": "Movie",
-        "value": "movie"
+        "value": "Movie"
       },
       {
         "label": "OVA",
-        "value": "ova"
-      },
-      {
-        "label": "ONA",
-        "value": "ona"
+        "value": "OVA"
       },
       {
         "label": "Special",
-        "value": "special"
+        "value": "Special"
+      },
+      {
+        "label": "ONA",
+        "value": "ONA"
       },
       {
         "label": "Music",
-        "value": "music"
+        "value": "Music"
       }
     ],
-    "Status": [
+    "select_1": [
       {
-        "label": "Finished Airing",
-        "value": "completed"
+        "label": "Airing",
+        "value": "Airing"
       },
       {
-        "label": "Currently Airing",
-        "value": "releasing"
+        "label": "Completed",
+        "value": "Completed"
       },
       {
-        "label": "Not yet aired",
-        "value": "not_yet_aired"
+        "label": "Upcoming",
+        "value": "Upcoming"
       }
     ],
-    "Rating": [
+    "select_2": [
       {
-        "label": "G",
-        "value": "g"
+        "label": "G - All Ages",
+        "value": "G - All Ages"
       },
       {
-        "label": "PG",
-        "value": "pg"
+        "label": "PG - Children",
+        "value": "PG - Children"
       },
       {
-        "label": "PG-13",
-        "value": "pg_13"
+        "label": "PG-13 - Teens 13 or older",
+        "value": "PG-13 - Teens 13 or older"
       },
       {
-        "label": "R",
-        "value": "r_17"
+        "label": "R - 17+ (violence & profanity)",
+        "value": "R - 17+ (violence & profanity)"
       },
       {
-        "label": "R+",
-        "value": "r_plus"
+        "label": "R+ - Mild Nudity",
+        "value": "R+ - Mild Nudity"
       },
       {
-        "label": "Rx",
-        "value": "rx"
+        "label": "Rx - Hentai",
+        "value": "Rx - Hentai"
       }
     ],
-    "Score": [
+    "select_3": [
       {
-        "label": "(10) Masterpiece",
-        "value": "10"
+        "label": "1",
+        "value": "1"
       },
       {
-        "label": "(9) Great",
-        "value": "9"
-      },
-      {
-        "label": "(8) Very Good",
-        "value": "8"
-      },
-      {
-        "label": "(7) Good",
-        "value": "7"
-      },
-      {
-        "label": "(6) Fine",
-        "value": "6"
-      },
-      {
-        "label": "(5) Average",
-        "value": "5"
-      },
-      {
-        "label": "(4) Bad",
-        "value": "4"
-      },
-      {
-        "label": "(3) Very Bad",
-        "value": "3"
-      },
-      {
-        "label": "(2) Horrible",
+        "label": "2",
         "value": "2"
       },
       {
-        "label": "(1) Appalling",
-        "value": "1"
+        "label": "3",
+        "value": "3"
+      },
+      {
+        "label": "4",
+        "value": "4"
+      },
+      {
+        "label": "5",
+        "value": "5"
+      },
+      {
+        "label": "6",
+        "value": "6"
+      },
+      {
+        "label": "7",
+        "value": "7"
+      },
+      {
+        "label": "8",
+        "value": "8"
+      },
+      {
+        "label": "9",
+        "value": "9"
+      },
+      {
+        "label": "10",
+        "value": "10"
       }
     ],
-    "Season": [
+    "select_4": [
       {
-        "label": "Spring",
-        "value": "spring"
+        "label": "English",
+        "value": "English"
       },
       {
-        "label": "Summer",
-        "value": "summer"
-      },
-      {
-        "label": "Fall",
-        "value": "fall"
-      },
-      {
-        "label": "Winter",
-        "value": "winter"
+        "label": "Japanese",
+        "value": "Japanese"
       }
     ],
-    "Language": [
-      {
-        "label": "SUB",
-        "value": "sub"
-      },
-      {
-        "label": "DUB",
-        "value": "dub"
-      }
-    ],
-    "sy": [
-      {
-        "label": "2027",
-        "value": "2027"
-      },
-      {
-        "label": "2026",
-        "value": "2026"
-      },
-      {
-        "label": "2025",
-        "value": "2025"
-      },
-      {
-        "label": "2024",
-        "value": "2024"
-      },
-      {
-        "label": "2023",
-        "value": "2023"
-      },
-      {
-        "label": "2022",
-        "value": "2022"
-      },
-      {
-        "label": "2021",
-        "value": "2021"
-      },
-      {
-        "label": "2020",
-        "value": "2020"
-      },
-      {
-        "label": "2019",
-        "value": "2019"
-      },
-      {
-        "label": "2018",
-        "value": "2018"
-      },
-      {
-        "label": "2017",
-        "value": "2017"
-      },
-      {
-        "label": "2016",
-        "value": "2016"
-      },
-      {
-        "label": "2015",
-        "value": "2015"
-      },
-      {
-        "label": "2014",
-        "value": "2014"
-      },
-      {
-        "label": "2013",
-        "value": "2013"
-      },
-      {
-        "label": "2012",
-        "value": "2012"
-      },
-      {
-        "label": "2011",
-        "value": "2011"
-      },
-      {
-        "label": "2010",
-        "value": "2010"
-      },
-      {
-        "label": "2009",
-        "value": "2009"
-      },
-      {
-        "label": "2008",
-        "value": "2008"
-      },
-      {
-        "label": "2007",
-        "value": "2007"
-      },
-      {
-        "label": "2006",
-        "value": "2006"
-      },
-      {
-        "label": "2005",
-        "value": "2005"
-      },
-      {
-        "label": "2004",
-        "value": "2004"
-      },
-      {
-        "label": "2003",
-        "value": "2003"
-      },
-      {
-        "label": "2002",
-        "value": "2002"
-      },
-      {
-        "label": "2001",
-        "value": "2001"
-      },
-      {
-        "label": "2000",
-        "value": "2000"
-      },
-      {
-        "label": "1999",
-        "value": "1999"
-      },
-      {
-        "label": "1998",
-        "value": "1998"
-      },
-      {
-        "label": "1997",
-        "value": "1997"
-      },
-      {
-        "label": "1996",
-        "value": "1996"
-      },
-      {
-        "label": "1995",
-        "value": "1995"
-      },
-      {
-        "label": "1994",
-        "value": "1994"
-      },
-      {
-        "label": "1993",
-        "value": "1993"
-      },
-      {
-        "label": "1992",
-        "value": "1992"
-      },
-      {
-        "label": "1991",
-        "value": "1991"
-      },
-      {
-        "label": "1990",
-        "value": "1990"
-      },
-      {
-        "label": "1989",
-        "value": "1989"
-      },
-      {
-        "label": "1988",
-        "value": "1988"
-      },
-      {
-        "label": "1987",
-        "value": "1987"
-      },
-      {
-        "label": "1986",
-        "value": "1986"
-      },
-      {
-        "label": "1985",
-        "value": "1985"
-      },
-      {
-        "label": "1984",
-        "value": "1984"
-      },
-      {
-        "label": "1983",
-        "value": "1983"
-      },
-      {
-        "label": "1982",
-        "value": "1982"
-      },
-      {
-        "label": "1981",
-        "value": "1981"
-      },
-      {
-        "label": "1980",
-        "value": "1980"
-      },
-      {
-        "label": "1979",
-        "value": "1979"
-      },
-      {
-        "label": "1978",
-        "value": "1978"
-      },
-      {
-        "label": "1977",
-        "value": "1977"
-      },
-      {
-        "label": "1976",
-        "value": "1976"
-      },
-      {
-        "label": "1975",
-        "value": "1975"
-      },
-      {
-        "label": "1974",
-        "value": "1974"
-      },
-      {
-        "label": "1973",
-        "value": "1973"
-      },
-      {
-        "label": "1972",
-        "value": "1972"
-      },
-      {
-        "label": "1971",
-        "value": "1971"
-      },
-      {
-        "label": "1970",
-        "value": "1970"
-      },
-      {
-        "label": "1969",
-        "value": "1969"
-      },
-      {
-        "label": "1968",
-        "value": "1968"
-      },
-      {
-        "label": "1967",
-        "value": "1967"
-      },
-      {
-        "label": "1966",
-        "value": "1966"
-      },
-      {
-        "label": "1965",
-        "value": "1965"
-      },
-      {
-        "label": "1964",
-        "value": "1964"
-      },
-      {
-        "label": "1963",
-        "value": "1963"
-      },
-      {
-        "label": "1962",
-        "value": "1962"
-      },
-      {
-        "label": "1961",
-        "value": "1961"
-      },
-      {
-        "label": "1960",
-        "value": "1960"
-      }
-    ],
-    "ey": [
-      {
-        "label": "2027",
-        "value": "2027"
-      },
-      {
-        "label": "2026",
-        "value": "2026"
-      },
-      {
-        "label": "2025",
-        "value": "2025"
-      },
-      {
-        "label": "2024",
-        "value": "2024"
-      },
-      {
-        "label": "2023",
-        "value": "2023"
-      },
-      {
-        "label": "2022",
-        "value": "2022"
-      },
-      {
-        "label": "2021",
-        "value": "2021"
-      },
-      {
-        "label": "2020",
-        "value": "2020"
-      },
-      {
-        "label": "2019",
-        "value": "2019"
-      },
-      {
-        "label": "2018",
-        "value": "2018"
-      },
-      {
-        "label": "2017",
-        "value": "2017"
-      },
-      {
-        "label": "2016",
-        "value": "2016"
-      },
-      {
-        "label": "2015",
-        "value": "2015"
-      },
-      {
-        "label": "2014",
-        "value": "2014"
-      },
-      {
-        "label": "2013",
-        "value": "2013"
-      },
-      {
-        "label": "2012",
-        "value": "2012"
-      },
-      {
-        "label": "2011",
-        "value": "2011"
-      },
-      {
-        "label": "2010",
-        "value": "2010"
-      },
-      {
-        "label": "2009",
-        "value": "2009"
-      },
-      {
-        "label": "2008",
-        "value": "2008"
-      },
-      {
-        "label": "2007",
-        "value": "2007"
-      },
-      {
-        "label": "2006",
-        "value": "2006"
-      },
-      {
-        "label": "2005",
-        "value": "2005"
-      },
-      {
-        "label": "2004",
-        "value": "2004"
-      },
-      {
-        "label": "2003",
-        "value": "2003"
-      },
-      {
-        "label": "2002",
-        "value": "2002"
-      },
-      {
-        "label": "2001",
-        "value": "2001"
-      },
-      {
-        "label": "2000",
-        "value": "2000"
-      },
-      {
-        "label": "1999",
-        "value": "1999"
-      },
-      {
-        "label": "1998",
-        "value": "1998"
-      },
-      {
-        "label": "1997",
-        "value": "1997"
-      },
-      {
-        "label": "1996",
-        "value": "1996"
-      },
-      {
-        "label": "1995",
-        "value": "1995"
-      },
-      {
-        "label": "1994",
-        "value": "1994"
-      },
-      {
-        "label": "1993",
-        "value": "1993"
-      },
-      {
-        "label": "1992",
-        "value": "1992"
-      },
-      {
-        "label": "1991",
-        "value": "1991"
-      },
-      {
-        "label": "1990",
-        "value": "1990"
-      },
-      {
-        "label": "1989",
-        "value": "1989"
-      },
-      {
-        "label": "1988",
-        "value": "1988"
-      },
-      {
-        "label": "1987",
-        "value": "1987"
-      },
-      {
-        "label": "1986",
-        "value": "1986"
-      },
-      {
-        "label": "1985",
-        "value": "1985"
-      },
-      {
-        "label": "1984",
-        "value": "1984"
-      },
-      {
-        "label": "1983",
-        "value": "1983"
-      },
-      {
-        "label": "1982",
-        "value": "1982"
-      },
-      {
-        "label": "1981",
-        "value": "1981"
-      },
-      {
-        "label": "1980",
-        "value": "1980"
-      },
-      {
-        "label": "1979",
-        "value": "1979"
-      },
-      {
-        "label": "1978",
-        "value": "1978"
-      },
-      {
-        "label": "1977",
-        "value": "1977"
-      },
-      {
-        "label": "1976",
-        "value": "1976"
-      },
-      {
-        "label": "1975",
-        "value": "1975"
-      },
-      {
-        "label": "1974",
-        "value": "1974"
-      },
-      {
-        "label": "1973",
-        "value": "1973"
-      },
-      {
-        "label": "1972",
-        "value": "1972"
-      },
-      {
-        "label": "1971",
-        "value": "1971"
-      },
-      {
-        "label": "1970",
-        "value": "1970"
-      },
-      {
-        "label": "1969",
-        "value": "1969"
-      },
-      {
-        "label": "1968",
-        "value": "1968"
-      },
-      {
-        "label": "1967",
-        "value": "1967"
-      },
-      {
-        "label": "1966",
-        "value": "1966"
-      },
-      {
-        "label": "1965",
-        "value": "1965"
-      },
-      {
-        "label": "1964",
-        "value": "1964"
-      },
-      {
-        "label": "1963",
-        "value": "1963"
-      },
-      {
-        "label": "1962",
-        "value": "1962"
-      },
-      {
-        "label": "1961",
-        "value": "1961"
-      },
-      {
-        "label": "1960",
-        "value": "1960"
-      }
-    ],
-    "Sort": [
-      {
-        "label": "Recently Updated",
-        "value": "updated_date"
-      },
+    "select_5": [
       {
         "label": "Recently Added",
-        "value": "added_date"
+        "value": "Recently Added"
       },
       {
-        "label": "Released Date",
-        "value": "release_date"
+        "label": "Recently Updated",
+        "value": "Recently Updated"
       },
       {
-        "label": "Trending",
-        "value": "trending"
-      },
-      {
-        "label": "Name A-Z",
-        "value": "title_az"
+        "label": "Popularity",
+        "value": "Popularity"
       },
       {
         "label": "Score",
-        "value": "avg_score"
+        "value": "Score"
       },
       {
-        "label": "MAL Score",
-        "value": "mal_score"
+        "label": "Alphabetical",
+        "value": "Alphabetical"
+      }
+    ],
+    "Categories": [
+      {
+        "label": "Movies",
+        "value": "Movie"
       },
       {
-        "label": "Most Watched",
-        "value": "most_viewed"
-      },
-      {
-        "label": "Most Followed",
-        "value": "most_followed"
-      },
-      {
-        "label": "Number of Episodes",
-        "value": "episode_count"
+        "label": "Drama",
+        "value": "drama"
       }
     ],
     "Genres": [
@@ -2301,68 +392,16 @@
         "value": "action"
       },
       {
-        "label": "Action & Adventure",
-        "value": "action-adventure"
-      },
-      {
-        "label": "Action , Adventure , Supernatural",
-        "value": "action-adventure-supernatural"
-      },
-      {
-        "label": "Adult Cast",
-        "value": "adult-cast"
-      },
-      {
         "label": "Adventure",
         "value": "adventure"
-      },
-      {
-        "label": "Animation",
-        "value": "animation"
-      },
-      {
-        "label": "Anthropomorphic",
-        "value": "anthropomorphic"
-      },
-      {
-        "label": "Avant Garde",
-        "value": "avant-garde"
-      },
-      {
-        "label": "Award Winning",
-        "value": "award-winning"
-      },
-      {
-        "label": "Boys Love",
-        "value": "boys-love"
       },
       {
         "label": "Cars",
         "value": "cars"
       },
       {
-        "label": "CGDCT",
-        "value": "cgdct"
-      },
-      {
-        "label": "Childcare",
-        "value": "childcare"
-      },
-      {
-        "label": "Combat Sports",
-        "value": "combat-sports"
-      },
-      {
         "label": "Comedy",
         "value": "comedy"
-      },
-      {
-        "label": "Crossdressing",
-        "value": "crossdressing"
-      },
-      {
-        "label": "Delinquents",
-        "value": "delinquents"
       },
       {
         "label": "Dementia",
@@ -2373,620 +412,8 @@
         "value": "demons"
       },
       {
-        "label": "Detective",
-        "value": "detective"
-      },
-      {
-        "label": "Drama",
-        "value": "drama"
-      },
-      {
-        "label": "Drama , Action & Adventure , Animation",
-        "value": "drama-action-adventure-animation"
-      },
-      {
         "label": "Ecchi",
         "value": "ecchi"
-      },
-      {
-        "label": "Educational",
-        "value": "educational"
-      },
-      {
-        "label": "Erotica",
-        "value": "erotica"
-      },
-      {
-        "label": "Fantasy",
-        "value": "fantasy"
-      },
-      {
-        "label": "Gag Humor",
-        "value": "gag-humor"
-      },
-      {
-        "label": "Game",
-        "value": "game"
-      },
-      {
-        "label": "Girls Love",
-        "value": "girls-love"
-      },
-      {
-        "label": "Gore",
-        "value": "gore"
-      },
-      {
-        "label": "Gourmet",
-        "value": "gourmet"
-      },
-      {
-        "label": "Harem",
-        "value": "harem"
-      },
-      {
-        "label": "Hentai",
-        "value": "hentai"
-      },
-      {
-        "label": "High Stakes Game",
-        "value": "high-stakes-game"
-      },
-      {
-        "label": "Historical",
-        "value": "historical"
-      },
-      {
-        "label": "Horror",
-        "value": "horror"
-      },
-      {
-        "label": "Idols (Female)",
-        "value": "idols-female"
-      },
-      {
-        "label": "Idols (Male)",
-        "value": "idols-male"
-      },
-      {
-        "label": "Isekai",
-        "value": "isekai"
-      },
-      {
-        "label": "Iyashikei",
-        "value": "iyashikei"
-      },
-      {
-        "label": "Josei",
-        "value": "josei"
-      },
-      {
-        "label": "Kids",
-        "value": "kids"
-      },
-      {
-        "label": "Love Polygon",
-        "value": "love-polygon"
-      },
-      {
-        "label": "Love Status Quo",
-        "value": "love-status-quo"
-      },
-      {
-        "label": "Magic",
-        "value": "magic"
-      },
-      {
-        "label": "Magical Sex Shift",
-        "value": "magical-sex-shift"
-      },
-      {
-        "label": "Mahou Shoujo",
-        "value": "mahou-shoujo"
-      },
-      {
-        "label": "Martial Arts",
-        "value": "martial-arts"
-      },
-      {
-        "label": "Mecha",
-        "value": "mecha"
-      },
-      {
-        "label": "Medical",
-        "value": "medical"
-      },
-      {
-        "label": "Military",
-        "value": "military"
-      },
-      {
-        "label": "Music",
-        "value": "music"
-      },
-      {
-        "label": "Mystery",
-        "value": "mystery"
-      },
-      {
-        "label": "Mythology",
-        "value": "mythology"
-      },
-      {
-        "label": "Organized Crime",
-        "value": "organized-crime"
-      },
-      {
-        "label": "Otaku Culture",
-        "value": "otaku-culture"
-      },
-      {
-        "label": "Parody",
-        "value": "parody"
-      },
-      {
-        "label": "Performing Arts",
-        "value": "performing-arts"
-      },
-      {
-        "label": "Pets",
-        "value": "pets"
-      },
-      {
-        "label": "Police",
-        "value": "police"
-      },
-      {
-        "label": "Psychological",
-        "value": "psychological"
-      },
-      {
-        "label": "Racing",
-        "value": "racing"
-      },
-      {
-        "label": "Reincarnation",
-        "value": "reincarnation"
-      },
-      {
-        "label": "Reverse Harem",
-        "value": "reverse-harem"
-      },
-      {
-        "label": "Romance",
-        "value": "romance"
-      },
-      {
-        "label": "Samurai",
-        "value": "samurai"
-      },
-      {
-        "label": "School",
-        "value": "school"
-      },
-      {
-        "label": "Sci-Fi",
-        "value": "sci-fi"
-      },
-      {
-        "label": "Sci-Fi & Fantasy",
-        "value": "sci-fi-fantasy"
-      },
-      {
-        "label": "Seinen",
-        "value": "seinen"
-      },
-      {
-        "label": "Shoujo",
-        "value": "shoujo"
-      },
-      {
-        "label": "Shoujo Ai",
-        "value": "shoujo-ai"
-      },
-      {
-        "label": "Shounen",
-        "value": "shounen"
-      },
-      {
-        "label": "Shounen Ai",
-        "value": "shounen-ai"
-      },
-      {
-        "label": "Showbiz",
-        "value": "showbiz"
-      },
-      {
-        "label": "Slice of Life",
-        "value": "slice-of-life"
-      },
-      {
-        "label": "Space",
-        "value": "space"
-      },
-      {
-        "label": "Sports",
-        "value": "sports"
-      },
-      {
-        "label": "Strategy Game",
-        "value": "strategy-game"
-      },
-      {
-        "label": "Supernatural",
-        "value": "supernatural"
-      },
-      {
-        "label": "Super Power",
-        "value": "super-power"
-      },
-      {
-        "label": "Survival",
-        "value": "survival"
-      },
-      {
-        "label": "Suspense",
-        "value": "suspense"
-      },
-      {
-        "label": "Team Sports",
-        "value": "team-sports"
-      },
-      {
-        "label": "Thriller",
-        "value": "thriller"
-      },
-      {
-        "label": "Time Travel",
-        "value": "time-travel"
-      },
-      {
-        "label": "unknown",
-        "value": "unknown"
-      },
-      {
-        "label": "Urban Fantasy",
-        "value": "urban-fantasy"
-      },
-      {
-        "label": "Vampire",
-        "value": "vampire"
-      },
-      {
-        "label": "Video Game",
-        "value": "video-game"
-      },
-      {
-        "label": "Villainess",
-        "value": "villainess"
-      },
-      {
-        "label": "Visual Arts",
-        "value": "visual-arts"
-      },
-      {
-        "label": "Workplace",
-        "value": "workplace"
-      }
-    ],
-    "Categories": [
-      {
-        "label": "Movies",
-        "value": "movie"
-      },
-      {
-        "label": "Drama",
-        "value": "drama"
-      },
-      {
-        "label": "Hentai",
-        "value": "hentai"
-      }
-    ],
-    "Tags": [
-      {
-        "label": "Watch now",
-        "value": "attack-on-titan-240"
-      },
-      {
-        "label": "Add to List",
-        "value": "Add to List"
-      },
-      {
-        "label": "Watching",
-        "value": "javascript:;"
-      },
-      {
-        "label": "On-Hold",
-        "value": "javascript:;"
-      },
-      {
-        "label": "Plan to Watch",
-        "value": "javascript:;"
-      },
-      {
-        "label": "Dropped",
-        "value": "javascript:;"
-      },
-      {
-        "label": "Completed",
-        "value": "javascript:;"
-      },
-      {
-        "label": "Wit Studio",
-        "value": "wit-studio"
-      },
-      {
-        "label": "Fantasy",
-        "value": "fantasy"
-      },
-      {
-        "label": "Shounen",
-        "value": "shounen"
-      },
-      {
-        "label": "Drama",
-        "value": "drama"
-      },
-      {
-        "label": "Suspense",
-        "value": "suspense"
-      },
-      {
-        "label": "Mystery",
-        "value": "mystery"
-      },
-      {
-        "label": "Super Power",
-        "value": "super-power"
-      },
-      {
-        "label": "Gore",
-        "value": "gore"
-      },
-      {
-        "label": "Military",
-        "value": "military"
-      },
-      {
-        "label": "Award Winning",
-        "value": "award-winning"
-      },
-      {
-        "label": "Survival",
-        "value": "survival"
-      },
-      {
-        "label": "Action",
-        "value": "action"
-      },
-      {
-        "label": "Mainichi Broadcasting System",
-        "value": "mainichi-broadcasting-system"
-      },
-      {
-        "label": "Pony Canyon",
-        "value": "pony-canyon"
-      },
-      {
-        "label": "Dentsu",
-        "value": "dentsu"
-      },
-      {
-        "label": "Funimation",
-        "value": "funimation"
-      },
-      {
-        "label": "Production I.G",
-        "value": "production-ig"
-      },
-      {
-        "label": "Kodansha",
-        "value": "kodansha"
-      },
-      {
-        "label": "Pony Canyon Enterprise",
-        "value": "pony-canyon-enterprise"
-      },
-      {
-        "label": "Mad Box",
-        "value": "mad-box"
-      },
-      {
-        "label": "Expand",
-        "value": "javascript:;"
-      },
-      {
-        "label": "Watch2getherLive",
-        "value": "4402"
-      },
-      {
-        "label": "Prev",
-        "value": "javascript:;"
-      },
-      {
-        "label": "Next",
-        "value": "javascript:;"
-      },
-      {
-        "label": "Report",
-        "value": "javascript:;"
-      },
-      {
-        "label": "ZokoAnime",
-        "value": "javascript:;"
-      },
-      {
-        "label": "HD-1",
-        "value": "javascript:;"
-      },
-      {
-        "label": "ZokoStream",
-        "value": "javascript:;"
-      },
-      {
-        "label": "Season 1",
-        "value": "attack-on-titan-240"
-      },
-      {
-        "label": "Season 2",
-        "value": "attack-on-titan-season-2-865"
-      },
-      {
-        "label": "Season 3",
-        "value": "attack-on-titan-season-3-866"
-      },
-      {
-        "label": "Season 4: Part 1",
-        "value": "attack-on-titan-final-season-1372"
-      },
-      {
-        "label": "Season 4: Part 2",
-        "value": "attack-on-titan-final-season-part-2-868"
-      },
-      {
-        "label": "Season 4: Part 3 (1st Half)",
-        "value": "attack-on-titan-final-season-the-final-chapters-867"
-      },
-      {
-        "label": "1 To You Two Thousand Years Later",
-        "value": "attack-on-titan-240"
-      },
-      {
-        "label": "2 That Day",
-        "value": "attack-on-titan-240"
-      },
-      {
-        "label": "4 Night of the Disbanding",
-        "value": "attack-on-titan-240"
-      },
-      {
-        "label": "5 First Battle",
-        "value": "attack-on-titan-240"
-      },
-      {
-        "label": "6 The World She Saw",
-        "value": "attack-on-titan-240"
-      },
-      {
-        "label": "7 The Small Blade",
-        "value": "attack-on-titan-240"
-      },
-      {
-        "label": "8 Hearing the Heartbeat",
-        "value": "attack-on-titan-240"
-      },
-      {
-        "label": "9 The Left Arm's Trace",
-        "value": "attack-on-titan-240"
-      },
-      {
-        "label": "10 Answer",
-        "value": "attack-on-titan-240"
-      },
-      {
-        "label": "11 Idol",
-        "value": "attack-on-titan-240"
-      },
-      {
-        "label": "12 Wound",
-        "value": "attack-on-titan-240"
-      },
-      {
-        "label": "13 Primordial Desire",
-        "value": "attack-on-titan-240"
-      },
-      {
-        "label": "14 Can't Look Into His Eyes",
-        "value": "attack-on-titan-240"
-      },
-      {
-        "label": "15 Special Operations Squad",
-        "value": "attack-on-titan-240"
-      },
-      {
-        "label": "16 What To Do Now",
-        "value": "attack-on-titan-240"
-      },
-      {
-        "label": "17 The Female Titan",
-        "value": "attack-on-titan-240"
-      },
-      {
-        "label": "18 The Forest of Giant Trees",
-        "value": "attack-on-titan-240"
-      },
-      {
-        "label": "19 Bite",
-        "value": "attack-on-titan-240"
-      },
-      {
-        "label": "20 Erwin Smith",
-        "value": "attack-on-titan-240"
-      },
-      {
-        "label": "21 Crushing Blow",
-        "value": "attack-on-titan-240"
-      },
-      {
-        "label": "22 The Defeated",
-        "value": "attack-on-titan-240"
-      },
-      {
-        "label": "23 Smile",
-        "value": "attack-on-titan-240"
-      },
-      {
-        "label": "24 Mercy",
-        "value": "attack-on-titan-240"
-      },
-      {
-        "label": "25 Wall",
-        "value": "attack-on-titan-240"
-      },
-      {
-        "label": "Attack on Titan",
-        "value": "attack-on-titan-240"
-      },
-      {
-        "label": "View detail",
-        "value": "attack-on-titan-240"
-      },
-      {
-        "label": "122 Comments",
-        "value": "javascript:;"
-      },
-      {
-        "label": "TV",
-        "value": "tv"
-      },
-      {
-        "label": "24m",
-        "value": "24m"
-      },
-      {
-        "label": "23m",
-        "value": "23m"
-      },
-      {
-        "label": "MOVIE",
-        "value": "movie"
-      },
-      {
-        "label": "106m",
-        "value": "106m"
-      },
-      {
-        "label": "130m",
-        "value": "130m"
-      },
-      {
-        "label": "25m",
-        "value": "25m"
-      },
-      {
-        "label": "22m",
-        "value": "22m"
       }
     ]
   }

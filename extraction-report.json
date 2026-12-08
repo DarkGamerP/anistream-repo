@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T14:23:16.996Z",
+  "generatedAt": "2026-12-08T15:27:21.862Z",
   "summary": {
     "total": 6,
     "working": 4,
@@ -11,12 +11,12 @@
       "id": "hianime",
       "name": "HiAnime",
       "status": "WORKING",
-      "resolvedUrl": "https://hianime.at",
+      "resolvedUrl": "https://hianimes.se",
       "cardsCount": 15,
-      "filterGroupsCount": 12,
-      "episodesCount": 25,
+      "filterGroupsCount": 8,
+      "episodesCount": 0,
       "streamsCount": 0,
-      "apisCount": 4,
+      "apisCount": 11,
       "error": null
     },
     {
@@ -27,8 +27,8 @@
       "cardsCount": 15,
       "filterGroupsCount": 8,
       "episodesCount": 100,
-      "streamsCount": 0,
-      "apisCount": 6,
+      "streamsCount": 1,
+      "apisCount": 7,
       "error": null
     },
     {
@@ -40,7 +40,7 @@
       "filterGroupsCount": 2,
       "episodesCount": 0,
       "streamsCount": 2,
-      "apisCount": 48,
+      "apisCount": 50,
       "error": null
     },
     {
@@ -52,7 +52,7 @@
       "filterGroupsCount": 2,
       "episodesCount": 0,
       "streamsCount": 0,
-      "apisCount": 9,
+      "apisCount": 6,
       "error": null
     },
     {

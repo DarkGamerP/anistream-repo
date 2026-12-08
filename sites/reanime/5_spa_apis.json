@@ -11,18 +11,6 @@
     },
     {
       "method": "GET",
-      "url": "https://reanime.cz/api/v1/anime/one-piece-xamk74/rating",
-      "requestBody": null,
-      "topLevelKeys": [
-        "animeId",
-        "average",
-        "count",
-        "userScore"
-      ],
-      "samplePreview": "{\"animeId\":\"xamk74\",\"average\":9.6,\"count\":6966,\"userScore\":0}"
-    },
-    {
-      "method": "GET",
       "url": "https://reanime.cz/api/v1/anime/comments/one-piece-xamk74/1?page=1&sort=new",
       "requestBody": null,
       "topLevelKeys": [
@@ -38,6 +26,38 @@
     },
     {
       "method": "GET",
+      "url": "https://reanime.cz/api/flix/21/1?mal=21",
+      "requestBody": null,
+      "topLevelKeys": [
+        "success",
+        "servers"
+      ],
+      "samplePreview": "{\"success\":true,\"servers\":[{\"$id\":\"hd1-t1l0mvvm0a03-sub\",\"serverName\":\"HD-1\",\"dataLink\":\"https://flixcloud.cc/e/t1l0mvvm0a03?v=1\",\"dataType\":\"sub\",\"continue\":false,\"softsub\":false,\"hardsub\":false},{\"$id\":\"hd1-t1l0mvvm0a03-dub\",\"serverName\":\"HD-1\",\"dataLink\":\"https://flixcloud.cc/e/t1l0mvvm0a03?v=1\",\"dataType\":\"dub\",\"continue\":false,\"softsub\":false,\"hardsub\":false},{\"$id\":\"hd2-t1l0mvvm0a03-sub\",\"serverName\":\"HD-2\",\"dataLink\":\"https://flixcloud.cc/e/t1l0mvvm0a03?v=2\",\"dataType\":\"sub\",\"continue\":false,\"softsub\":false,\"hardsub\":false},{\"$id\":\"hd2-t1l0mvvm0a03-dub\",\"serverName\":\"HD-2\",\"dataLink\":\"h"
+    },
+    {
+      "method": "GET",
+      "url": "https://reanime.cz/api/v1/anime/one-piece-xamk74/rating",
+      "requestBody": null,
+      "topLevelKeys": [
+        "animeId",
+        "average",
+        "count",
+        "userScore"
+      ],
+      "samplePreview": "{\"animeId\":\"xamk74\",\"average\":9.6,\"count\":6972,\"userScore\":0}"
+    },
+    {
+      "method": "GET",
+      "url": "https://reanime.cz/api/v1/anime/one-piece-xamk74/recommendations",
+      "requestBody": null,
+      "topLevelKeys": [
+        "recommendations",
+        "success"
+      ],
+      "samplePreview": "{\"recommendations\":[{\"id\":\"98jbak\",\"title\":{\"english\":\"Digimon: Digital Monsters\",\"romaji\":\"Digimon Adventure\"},\"cover_image\":{\"color\":\"#e4bb43\",\"extra_large\":\"https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx552-zad0ts5hylQJ.jpg\",\"large\":\"https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx552-zad0ts5hylQJ.jpg\",\"medium\":\"https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx552-zad0ts5hylQJ.jpg\"},\"format\":\"TV\",\"year\":1999,\"status\":\"Finished\",\"episodeCount\":54,\"genres\":[\"Action\",\"Adventure\",\"Comedy\",\"Drama\",\"Fantasy\",\"Sci-Fi\"],\"average_score\":75,\"rating\":\""
+    },
+    {
+      "method": "GET",
       "url": "https://reanime.cz/api/thumbnails/21?mal=21",
       "requestBody": null,
       "topLevelKeys": [
@@ -49,23 +69,17 @@
     },
     {
       "method": "GET",
-      "url": "https://reanime.cz/api/flix/21/1?mal=21",
+      "url": "https://flixcloud.cc/api/m3u8/1ef82033265f102f934dacea",
       "requestBody": null,
       "topLevelKeys": [
-        "success",
-        "servers"
+        "cb7a50c184",
+        "8a72a9fc73",
+        "hbgcvodou6o",
+        "kanb1wuz2ik",
+        "qhnt6yarzap",
+        "metadata"
       ],
-      "samplePreview": "{\"success\":true,\"servers\":[{\"$id\":\"hd1-t1l0mvvm0a03-sub\",\"serverName\":\"HD-1\",\"dataLink\":\"https://flixcloud.cc/e/t1l0mvvm0a03?v=1\",\"dataType\":\"sub\",\"continue\":false,\"softsub\":false,\"hardsub\":false},{\"$id\":\"hd1-t1l0mvvm0a03-dub\",\"serverName\":\"HD-1\",\"dataLink\":\"https://flixcloud.cc/e/t1l0mvvm0a03?v=1\",\"dataType\":\"dub\",\"continue\":false,\"softsub\":false,\"hardsub\":false},{\"$id\":\"hd2-t1l0mvvm0a03-sub\",\"serverName\":\"HD-2\",\"dataLink\":\"https://flixcloud.cc/e/t1l0mvvm0a03?v=2\",\"dataType\":\"sub\",\"continue\":false,\"softsub\":false,\"hardsub\":false},{\"$id\":\"hd2-t1l0mvvm0a03-dub\",\"serverName\":\"HD-2\",\"dataLink\":\"h"
-    },
-    {
-      "method": "GET",
-      "url": "https://reanime.cz/api/v1/anime/one-piece-xamk74/recommendations",
-      "requestBody": null,
-      "topLevelKeys": [
-        "recommendations",
-        "success"
-      ],
-      "samplePreview": "{\"recommendations\":[{\"id\":\"98jbak\",\"title\":{\"english\":\"Digimon: Digital Monsters\",\"romaji\":\"Digimon Adventure\"},\"cover_image\":{\"color\":\"#e4bb43\",\"extra_large\":\"https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx552-zad0ts5hylQJ.jpg\",\"large\":\"https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx552-zad0ts5hylQJ.jpg\",\"medium\":\"https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx552-zad0ts5hylQJ.jpg\"},\"format\":\"TV\",\"year\":1999,\"status\":\"Finished\",\"episodeCount\":54,\"genres\":[\"Action\",\"Adventure\",\"Comedy\",\"Drama\",\"Fantasy\",\"Sci-Fi\"],\"average_score\":75,\"rating\":\""
+      "samplePreview": "{\"cb7a50c184\":\"j3fvLXHdldaqJjYyrz2LrAw07jb6R9Qrob1953JhZ5ewQ2CoacIPe0tQkNgWYZGOifiap7RCZw5aFpnPW1u4KoBt29gYX3jEeWwYDMoFaXtrg5Vv4/RovJd5WzebRI0Nuq+7p72eg/ouve62nNQ3NQ==\",\"8a72a9fc73\":\"X7ZXgmZvgsJp69flXR/lH5E1oJydTvZ773cXxGenIQc=\",\"hbgcvodou6o\":\"0.tninmws7j6b\",\"kanb1wuz2ik\":\"1796743343079\",\"qhnt6yarzap\":\"dsl3j9cqq9r\",\"metadata\":{\"timestamp\":1796743343079,\"version\":\"2.1\"}}"
     }
   ]
 }

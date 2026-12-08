@@ -1,10 +1,10 @@
 {
-  "pageUrl": "https://reanime.cz/watch/one-piece-xamk74?ep=1&lang=sub",
+  "pageUrl": "https://reanime.cz/watch/one-piece-xamk74?ep=1&lang=sub&server=HD-2",
   "singleVideoMode": false,
   "iframes": [
     {
       "id": "video-player",
-      "src": "https://flixcloud.cc/e/t1l0mvvm0a03?v=2&autoPlay=true&skI=false&skO=false&project_r_ts=1796739609381"
+      "src": "https://flixcloud.cc/e/t1l0mvvm0a03?v=2&autoPlay=true&skI=false&skO=false&project_r_ts=1796743341429"
     }
   ],
   "detectedGrids": [

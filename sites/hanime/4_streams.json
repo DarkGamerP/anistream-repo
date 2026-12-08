@@ -1,31 +1,31 @@
 {
   "pageUrl": "https://hanime.tv/videos/hentai/shounen-ga-otona-ni-natta-natsu-4",
-  "origin": "https://hanime.tv",
-  "referer": "https://cdn.banhq.com/html/7/3/731af6f5119b81e94d765b9c0a641251.html",
+  "origin": "https://cdn.banhq.com",
+  "referer": "https://cdn.banhq.com/html/9/6/96541c7ebec99a0531c5f8f891d4a22f.html",
   "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:134.0) Gecko/20100101 Firefox/134.0",
   "cookies": "",
   "streams": [
     {
-      "url": "https://cdn.banhq.com/mp4/e/2/e222aca3de50a20feacfeba5d4f4a55e.mp4",
+      "url": "https://cdn.banhq.com/mp4/d/a/da6ede2b9a0355caa6a85178decb60f9.mp4",
       "type": "mp4",
       "deliveryType": "MP4",
       "variants": [],
-      "frameUrl": "https://cdn.banhq.com/html/7/3/731af6f5119b81e94d765b9c0a641251.html",
+      "frameUrl": "https://cdn.banhq.com/html/9/6/96541c7ebec99a0531c5f8f891d4a22f.html",
       "headers": {
-        "Referer": "https://cdn.banhq.com/html/7/3/731af6f5119b81e94d765b9c0a641251.html",
-        "Origin": "",
+        "Referer": "https://cdn.banhq.com/html/9/6/96541c7ebec99a0531c5f8f891d4a22f.html",
+        "Origin": "https://cdn.banhq.com",
         "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:134.0) Gecko/20100101 Firefox/134.0"
       }
     },
     {
-      "url": "https://hanime.tv/hls/3616/vdbp2yy8tc2jfhbjsbt2z8dlfqZlncccb80AA6126mkcqhx795xw3sgv86nxtbfd88hxys6yh28m15xcqqf4nhz5tqx84v9hq9dA0AyAp4zxm30sdtsndr1w2ng8rt0dnq",
+      "url": "https://hanime.tv/hls/3616/Aw1mj3lp0r6wr3xjz8bz2bb3A1Zhcx0g732s54qvwvklmpdbxhgtA99n818nAkx6ht7cdd35zc48wmr031gckbvnjllhp1ygjndbqggbk5y5bzw802sdhgtrrcmkrk032y",
       "type": "m3u8",
       "deliveryType": "HLS_SINGLE",
       "variants": [],
       "frameUrl": "https://hanime.tv/videos/hentai/shounen-ga-otona-ni-natta-natsu-4",
       "headers": {
         "Referer": "https://hanime.tv/videos/hentai/shounen-ga-otona-ni-natta-natsu-4",
-        "Origin": "",
+        "Origin": "https://hanime.tv",
         "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:134.0) Gecko/20100101 Firefox/134.0"
       }
     }
@@ -53,8 +53,8 @@
     "requiresCookies": false,
     "cookieNames": [],
     "requiresReferer": true,
-    "referer": "https://cdn.banhq.com/html/7/3/731af6f5119b81e94d765b9c0a641251.html",
-    "origin": "",
+    "referer": "https://cdn.banhq.com/html/9/6/96541c7ebec99a0531c5f8f891d4a22f.html",
+    "origin": "https://cdn.banhq.com",
     "requiresAuthHeader": false,
     "authHeaders": [],
     "hasExpiringUrlTokens": false,

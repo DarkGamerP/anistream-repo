@@ -1,11 +1,11 @@
 {
   "pageUrl": "https://asiaflix.in/shows?country=South%20Korea",
-  "requiresJsRender": false,
+  "requiresJsRender": true,
   "iframes": [],
   "detectedGrids": [
     {
       "containerSelector": "div > app-show-item",
-      "itemCount": 90,
+      "itemCount": 30,
       "strategy": 6,
       "jsoupSelectors": {
         "linkSelector": "a[href]",

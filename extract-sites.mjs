@@ -70,6 +70,22 @@ const isAd = (u, resourceType = '', siteHost = '') => {
 const writeJson = (p, d) => fs.writeFileSync(p, JSON.stringify(d, null, 2));
 
 const targets = JSON.parse(fs.readFileSync('targets.json', 'utf8'));
+const args = process.argv.slice(2);
+let siteId;
+let interactive = false;
+for (let i = 0; i < args.length; i++) {
+  if (args[i] === '--interactive') interactive = true;
+  else if (args[i] === '--site' && !siteId && args[i + 1] && !args[i + 1].startsWith('--')) siteId = args[++i];
+  else {
+    console.error('Usage: node extract-sites.mjs [--site <id>] [--interactive]');
+    process.exit(1);
+  }
+}
+const selectedTargets = siteId ? targets.filter((site) => site.id === siteId) : targets;
+if (siteId && !selectedTargets.length) {
+  console.error(`Unknown site: ${siteId}. Available sites: ${targets.map((site) => site.id).join(', ')}`);
+  process.exit(1);
+}
 const repoPath = path.resolve('repo.json');
 const repo = fs.existsSync(repoPath)
   ? JSON.parse(fs.readFileSync(repoPath, 'utf8'))
@@ -108,7 +124,7 @@ async function openWithMirrorFallback(browser, site, onPage) {
   let unknownHostFailures = 0;
   for (const base of bases) {
     const clean = base.replace(/\/$/, '');
-    const url = clean + (site.searchPath || '');
+    const url = clean + (interactive ? '' : site.searchPath || '');
     let siteHost = '';
     try { siteHost = new URL(clean).hostname.toLowerCase(); } catch { /* ignore */ }
     let context;
@@ -116,9 +132,9 @@ async function openWithMirrorFallback(browser, site, onPage) {
       context = await newContext(browser, siteHost);
       const page = await context.newPage();
       page.on('popup', (popup) => popup.close().catch(() => {}));
-      const capture = onPage(page);
+      const capture = await onPage(page);
       const requiresJsRender = await navigate(page, url, true);
-      await page.waitForLoadState('networkidle', { timeout: 8000 }).catch(() => {});
+      if (!interactive) await waitForCatalog(page);
       console.log(`  OK ${url}`);
       return { context, page, baseUrl: clean, requiresJsRender, capture };
     } catch (e) {
@@ -133,6 +149,11 @@ async function openWithMirrorFallback(browser, site, onPage) {
   throw err;
 }
 
+async function waitForCatalog(page) {
+  await page.waitForLoadState('networkidle', { timeout: 8000 }).catch(() => {});
+  await page.waitForSelector('mat-card, img[src*="http"]', { state: 'attached', timeout: 5000 }).catch(() => {});
+}
+
 function checkInitialStaticSpa(source) {
   const staticDoc = new DOMParser().parseFromString(source, 'text/html');
   const html = staticDoc.body.innerHTML;
@@ -145,9 +166,10 @@ function checkInitialStaticSpa(source) {
     if (inChrome(a)) return [];
     try {
       const url = new URL(a.getAttribute('href'), location.href);
-      const hasPoster = a.querySelector('img, picture, [style*="background-image"]');
+      const hasPoster = a.querySelector('img, picture, [style*="background-image"]') ||
+        a.closest('mat-card, [class*="drama-item"], [class*="movie-item"]');
       const route = url.hash.startsWith('#/') ? url.hash.slice(1) : url.pathname;
-      const mediaPath = /\/(watch|anime|movie|series|drama|video|episode|play)s?\//i.test(route);
+      const mediaPath = /\/(watch|anime|movie|tv|series|drama|video|episode|play)s?\//i.test(route);
       if (url.origin === location.origin && route !== '/' && !BAD_LINK.test(route) &&
           (hasPoster || mediaPath)) return [route + url.search];
     } catch { /* ignore invalid URLs */ }
@@ -227,7 +249,7 @@ function detectLazyImgAttr() {
   return 'src';
 }
 
-function analyzeGrid(lazyAttr) {
+function analyzeGrid(lazyAttr, clicked = null) {
   const BAD_PATH = /\/(sign[-_]?in|create[-_]?account|login|register|signup|w\.?2\.?g|watch2gether|random|news|community|trending|popular|home|search|browse|categories|tags|genres|images|gallery|apps|download[-_]?apk|premium|membership|live[-_]?tv|sports|tv[-_]?channels|discord|contact|dmca|terms|privacy|faq|about)(\/|$|\?)/i;
   const BAD_HOST = /(discord\.|myanimelist\.|anilist\.co|(^|\.)mal\.)/i;
   const BAD_TEXT = /^(sign in|create account|login|register|signup|w\.?2\.?g|watch2gether|random|news|community|trending|popular|home|search|browse|categories|tags|genres|images|gallery|apps|download apk|premium|membership|livetv|live tv|sports|tv channels|discord|mal|anilist|contact|dmca|terms|privacy|faq|about)$/i;
@@ -260,8 +282,11 @@ function analyzeGrid(lazyAttr) {
   const hasS2img = (el) => !!el.querySelector('img');
   const hasS3 = (el) => !!bgOf(el) || !!el.querySelector('[style*="background-image"]');
   const hasS4 = (el) => !!el.querySelector('picture source[srcset], picture source[data-srcset]');
-  const isCardTag = (el) => el.matches('div.flw-item, article, li, figure, mat-grid-tile, div[class*="item"], div[class*="card"], div[class*="poster"], div[class*="movie"], div[class*="drama"], div[class*="show"], div[class*="video"], div[class*="tile"]');
-  const linkOf = (el) => (el.tagName === 'A' ? el : [...el.querySelectorAll('a[href]')].find(goodLink));
+  const explicitCards = 'mat-card, [class*="drama-item"], [class*="movie-item"]';
+  const mediaLinks = 'a[href*="/Drama/" i], a[href*="/Movie/" i], a[href*="/TV/" i], a[href*="/Series/" i]';
+  const isCardTag = (el) => el.matches(`${explicitCards}, div.flw-item, article, li, figure, mat-grid-tile, div[class*="item"], div[class*="card"], div[class*="poster"], div[class*="movie"], div[class*="drama"], div[class*="show"], div[class*="video"], div[class*="tile"]`);
+  const linkOf = (el) => el.tagName === 'A' ? el :
+    [...el.querySelectorAll(mediaLinks)].find(goodLink) || [...el.querySelectorAll('a[href]')].find(goodLink);
   const hasMediaSlug = (a) => {
     try {
       const p = new URL(a.getAttribute('href'), location.href).pathname.replace(/\/+$/, '');
@@ -270,14 +295,20 @@ function analyzeGrid(lazyAttr) {
   };
   const isPlainSib = (el) => el.matches('div, a, article, li, figure');
   const strategies = [
-    { id: 1, ok: (el) => hasS1(el) && goodLink(el) },
-    { id: 2, ok: (el) => isCardTag(el) && hasS2img(el) && !!linkOf(el) && goodLink(linkOf(el)) },
+    { id: 1, ok: (el) => (hasS1(el) || el.matches(mediaLinks)) && goodLink(el) },
+    { id: 2, ok: (el) => isCardTag(el) && (el.matches(explicitCards) || hasS2img(el)) && goodLink(linkOf(el)) },
     { id: 3, ok: (el) => hasS3(el) && !!linkOf(el) && goodLink(linkOf(el)) },
     { id: 4, ok: (el) => hasS4(el) && !!linkOf(el) && goodLink(linkOf(el)) },
     { id: 5, ok: (el) => isPlainSib(el) && (hasS2img(el) || hasS3(el)) && !!linkOf(el) && goodLink(linkOf(el)) && hasMediaSlug(linkOf(el)) }
   ];
-  const seeds = [...document.querySelectorAll('img, [style*="background-image"], picture')].filter((e) => !inChrome(e));
+  const seeds = [...document.querySelectorAll(`img, [style*="background-image"], picture, ${explicitCards}, ${mediaLinks}`)].filter((e) => !inChrome(e));
   let best = null;
+  const clickedCard = clicked?.closest(explicitCards);
+  const scoreGroup = (items, score) => {
+    if (clickedCard && items.includes(clickedCard)) return score + 2e6;
+    if (clicked && items.some((item) => item.contains(clicked))) return score + 1e6;
+    return score;
+  };
   for (const st of strategies) {
     const groups = new Map();
     for (const seed of seeds) {
@@ -294,8 +325,8 @@ function analyzeGrid(lazyAttr) {
     for (const [parent, pm] of groups) {
       for (const [key, set] of pm) {
         const items = [...set].filter((e) => (st.id === 5 ? e.tagName.toLowerCase() : sel(e)) === key);
-        if (items.length < 4) continue;
-        const score = items.length + (st.id === 2 ? 0.5 : 0) + (st.id === 5 ? -0.2 : 0) + (key.includes('flw-item') ? 1 : 0);
+        const score = scoreGroup(items, items.length + (st.id === 2 ? 0.5 : 0) + (st.id === 5 ? -0.2 : 0) + (key.includes('flw-item') ? 1 : 0));
+        if (items.length < 4 && score < 1e6) continue;
         if (!best || score > best.score) best = { score, items, key, parent, strat: st.id };
       }
     }
@@ -323,13 +354,17 @@ function analyzeGrid(lazyAttr) {
   for (const [parent, pm] of s6Groups) {
     for (const [key, set] of pm) {
       const items = [...set].filter((e) => sel(e) === key);
-      if (items.length < 4) continue;
-      const score = items.length + 0.6 + (items.some((item) => item.querySelector('h2, h3, h4, [class*="title"]')) ? 0.5 : 0);
+      const score = scoreGroup(items, items.length + 0.6 + (items.some((item) => item.querySelector('h2, h3, h4, [class*="title"]')) ? 0.5 : 0));
+      if (items.length < 4 && score < 1e6) continue;
       if (!best || score > best.score) best = { score, items, key, parent, strat: 6 };
     }
   }
-  if (!best) return { detectedGrids: [], pagination: null };
+  if (!best || (clicked && best.score < 1e6)) return { detectedGrids: [], pagination: null };
   const { items, key, parent, strat } = best;
+  if (clicked) {
+    const index = items.findIndex((item) => item.contains(clicked));
+    if (index > 0) items.unshift(...items.splice(index, 1));
+  }
   const probe = items.slice(0, 5);
   const find = (it, selector) => it.matches(selector) ? it : it.querySelector(selector);
   const present = (cands) => cands.filter((c) => probe.some((it) => find(it, c)));
@@ -608,11 +643,11 @@ function analyzeControls() {
 }
 
 async function fetchVariants(context, url, h) {
+  let res;
   try {
-    const res = await context.request.get(url, { headers: h, timeout: 6000 });
+    res = await context.request.get(url, { headers: h, timeout: 6000 });
     if (!res.ok()) return null;
     const lines = (await res.text()).split(/\r?\n/);
-    await res.dispose();
     if (!lines[0]?.trim().startsWith('#EXTM3U')) {
       return lines.join('\n').slice(0, 1000).match(/<MPD[\s>]/i) ? { deliveryType: 'DASH', variants: [] } : null;
     }
@@ -627,6 +662,8 @@ async function fetchVariants(context, url, h) {
     return { deliveryType: variants.length ? 'HLS_MASTER' : 'HLS_SINGLE', variants };
   } catch {
     return null;
+  } finally {
+    await res?.dispose().catch(() => {});
   }
 }
 
@@ -675,7 +712,7 @@ async function probeLiveSearch(context, pageUrl) {
 
 async function extractDomVideos(page, streams, fallbackReferer) {
   for (const fr of page.frames()) {
-    const fUrl = fr.url() || fallbackReferer;
+    const fUrl = /^https?:\/\//i.test(fr.url()) ? fr.url() : fallbackReferer;
     const urls = await fr.evaluate(() => {
       const out = [];
       for (const el of document.querySelectorAll('video, video source')) {
@@ -702,6 +739,38 @@ async function extractDomVideos(page, streams, fallbackReferer) {
 const streamPath = /\.(m3u8|mpd|mp4)(?:[?#]|$)|\/(?:manifest|playlist)(?:[/?#.]|$)|\/master\.txt(?:[?#]|$)/i;
 const mediaType = /mpegurl|dash\+xml|video\/mp4/i;
 
+async function waitForPlayer(page, streams) {
+  const deadline = Date.now() + 8000;
+  const clicked = new Map();
+  const playSelectors = ['.jw-icon-display', '.plyr__control--overlaid', 'button[class*="play"]', '.play-btn', 'video'];
+  const serverSelector = '.servers-sub .server-item:visible, [data-server-id]:visible, [class*="server"] button:visible';
+  let selectedServer = false;
+  while (!streams.size && !page.isClosed() && Date.now() < deadline) {
+    const pollStarted = Date.now();
+    for (const frame of page.frames().reverse()) {
+      if (streams.size || Date.now() >= deadline) break;
+      const url = frame.url();
+      if (!/^https?:\/\//i.test(url) || isAd(url) || clicked.get(frame) === url) continue;
+      for (const selector of playSelectors) {
+        const trigger = frame.locator(`${selector}:visible`).first();
+        if (Date.now() >= deadline || streams.size) break;
+        if (!await trigger.isVisible().catch(() => false)) continue;
+        const played = await trigger.click({ timeout: Math.max(1, Math.min(300, deadline - Date.now())) })
+          .then(() => true, () => false);
+        if (played) { clicked.set(frame, url); break; }
+      }
+    }
+    if (!streams.size && !selectedServer && deadline - Date.now() < 6000 && Date.now() < deadline) {
+      const server = page.locator(serverSelector).first();
+      if (await server.isVisible().catch(() => false)) {
+        selectedServer = await server.click({ timeout: Math.max(1, Math.min(300, deadline - Date.now())) })
+          .then(() => true, () => false);
+      }
+    }
+    if (!streams.size) await sleep(Math.max(0, Math.min(deadline - Date.now(), pollStarted + 300 - Date.now())));
+  }
+}
+
 function captureTraffic(page) {
   const streams = new Map(); const apis = []; const pending = new Set();
   const capture = { streams, apis, pending, watch: false };
@@ -712,7 +781,8 @@ function captureTraffic(page) {
     let frameUrl = '';
     try { frameUrl = req.frame().url(); } catch { /* frame may have detached */ }
     const previous = streams.get(url);
-    streams.set(url, { url, mime: mime || previous?.mime || '', headers: req.headers(), frameUrl });
+    if (!/^https?:\/\//i.test(frameUrl)) frameUrl = previous?.frameUrl || page.url();
+    streams.set(url, { url, mime: mime || previous?.mime || '', headers: { ...previous?.headers, ...req.headers() }, frameUrl });
   };
   page.on('request', (req) => {
     if (capture.watch && streamPath.test(req.url())) recordStream(req);
@@ -723,7 +793,6 @@ function captureTraffic(page) {
         const mime = res.headers()['content-type'] || '';
         if (capture.watch && (streamPath.test(u) || mediaType.test(mime))) {
           if (res.ok()) recordStream(req, mime);
-          else if (res.status() >= 400) streams.delete(u);
         }
         if (isAd(u) || !['fetch', 'xhr'].includes(req.resourceType())) return;
         if (!mime.includes('json') && !SPA_RE.test(u)) return;
@@ -744,44 +813,81 @@ function captureTraffic(page) {
   return capture;
 }
 
+async function startCapture(page) {
+  const capture = captureTraffic(page);
+  if (!interactive) return capture;
+  capture.watch = true;
+  await page.exposeBinding('recordExtractorCard', ({ frame }, catalog) => {
+    if (frame === page.mainFrame() && !capture.catalog) capture.catalog = catalog;
+  });
+  await page.addInitScript({ content: `
+    if (window === window.top) {
+      ${[analyzeGrid, detectLazyImgAttr, analyzeFilters, extractTaxonomyFromPage].map(String).join('\n')}
+      let learnedCard = false;
+      document.addEventListener('click', (event) => {
+        const target = event.target;
+        if (learnedCard || !event.isTrusted || !(target instanceof Element) || target.closest('header, nav, footer, aside')) return;
+        const grid = analyzeGrid(detectLazyImgAttr(), target);
+        if (!grid.detectedGrids[0]?.samples.length) return;
+        learnedCard = true;
+        void window.recordExtractorCard({ pageUrl: location.href, grid, filters: analyzeFilters(), taxonomy: extractTaxonomyFromPage() });
+      }, { capture: true });
+    }
+  ` });
+  return capture;
+}
+
 async function extractSite(browser, site) {
   const siteDir = path.resolve('sites', site.id);
-  const opened = await openWithMirrorFallback(browser, site, captureTraffic);
+  const opened = await openWithMirrorFallback(browser, site, startCapture);
   const { context, page, baseUrl, capture } = opened;
   const { streams, apis, pending } = capture;
   try {
     fs.mkdirSync(siteDir, { recursive: true });
     let spaDetected = opened.requiresJsRender;
     const landingUrl = page.url();
-    const landingTaxLinks = await page.evaluate(discoverTaxonomyLinks).catch(() => []);
-    if (!site.searchPath) {
+    let catalog;
+    if (interactive) {
+      console.log('INTERACTIVE MODE: Browse to a show/video and press Play in the Firefox window (waiting up to 35s)...');
+      const inspectLanding = Promise.all([
+        page.evaluate(analyzeGrid, 'src'), page.evaluate(analyzeFilters), page.evaluate(extractTaxonomyFromPage)
+      ]).then(([grid, filters, taxonomy]) => ({ pageUrl: landingUrl, grid, filters, taxonomy })).catch(() => null);
+      await sleep(35000);
+      catalog = capture.catalog || await inspectLanding;
+    }
+    const landingTaxLinks = interactive ? [] : await page.evaluate(discoverTaxonomyLinks).catch(() => []);
+    if (!interactive && !site.searchPath) {
       await page.waitForLoadState('load', { timeout: 8000 }).catch(() => {});
       const target = await discoverCatalogUrl(page, baseUrl);
       if (target !== page.url()) {
         try {
           spaDetected = await navigate(page, target, true);
-          await page.waitForLoadState('networkidle', { timeout: 8000 }).catch(() => {});
+          await waitForCatalog(page);
         }
         catch (e) { console.log(`  catalog nav failed: ${String(e.message).split('\n')[0]}`); }
       }
     }
-    await lazyScroll(page);
-    const lazyAttr = await page.evaluate(detectLazyImgAttr).catch(() => 'src');
-    let grid = await page.evaluate(analyzeGrid, lazyAttr).catch(() => ({ detectedGrids: [], pagination: null }));
-    if ((grid.detectedGrids?.[0]?.samples.length || 0) < 4 && page.url() !== landingUrl) {
+    const emptyGrid = { detectedGrids: [], pagination: null };
+    let grid = catalog?.grid || emptyGrid;
+    if (!interactive) {
+      await lazyScroll(page);
+      const lazyAttr = await page.evaluate(detectLazyImgAttr).catch(() => 'src');
+      grid = await page.evaluate(analyzeGrid, lazyAttr).catch(() => emptyGrid);
+    }
+    if (!interactive && (grid.detectedGrids?.[0]?.samples.length || 0) < 4 && page.url() !== landingUrl) {
       console.log('  no grid on catalog page, falling back to baseUrl');
       spaDetected = await navigate(page, landingUrl, true).catch(() => opened.requiresJsRender);
-      await page.waitForLoadState('networkidle', { timeout: 8000 }).catch(() => {});
+      await waitForCatalog(page);
       await lazyScroll(page);
       const lazyAttr2 = await page.evaluate(detectLazyImgAttr).catch(() => 'src');
       grid = await page.evaluate(analyzeGrid, lazyAttr2).catch(() => grid);
     }
-    const pageUrl = page.url();
+    const pageUrl = interactive ? catalog?.pageUrl || landingUrl : page.url();
     const requiresJsRender = spaDetected;
     writeJson(path.join(siteDir, '1_search_dom.json'), { pageUrl, requiresJsRender, iframes: [], detectedGrids: grid.detectedGrids || [], pagination: grid.pagination ?? null });
 
     // 2 filters (Stage 1: current page)
-    const f = await page.evaluate(analyzeFilters).catch(() => ({ forms: [], dropdowns: [], inputGroups: [], customDataFilters: [], filterGroups: {}, filterParamKeys: [], tagsAndCategories: [] }));
+    const f = interactive ? catalog?.filters : await page.evaluate(analyzeFilters).catch(() => null);
     const origin = new URL(pageUrl).origin;
     const fg = { ...(f?.filterGroups || {}) };
     const pKeys = new Set(Array.isArray(f?.filterParamKeys) ? f.filterParamKeys : []);
@@ -802,8 +908,8 @@ async function extractSite(browser, site) {
     const mergeTaxonomy = (groups) => {
       for (const [name, options] of Object.entries(groups)) mergeGroup(name, options);
     };
-    mergeTaxonomy(await page.evaluate(extractTaxonomyFromPage).catch(() => ({})));
-    const taxLinks = await page.evaluate(discoverTaxonomyLinks).catch(() => []);
+    mergeTaxonomy(interactive ? catalog?.taxonomy || {} : await page.evaluate(extractTaxonomyFromPage).catch(() => ({})));
+    const taxLinks = interactive ? [] : await page.evaluate(discoverTaxonomyLinks).catch(() => []);
     for (const tUrl of [...new Set([...taxLinks, ...landingTaxLinks])].filter((url) => url !== pageUrl).slice(0, 2)) {
         let tab;
         try {
@@ -823,7 +929,7 @@ async function extractSite(browser, site) {
     }
 
     // Live Search Input Probe if no <form> search action found
-    if (!searchUrlPattern) {
+    if (!interactive && !searchUrlPattern) {
       searchUrlPattern = await probeLiveSearch(context, pageUrl);
       if (!searchUrlPattern && landingUrl !== pageUrl) searchUrlPattern = await probeLiveSearch(context, landingUrl);
     }
@@ -835,7 +941,13 @@ async function extractSite(browser, site) {
     if (!watchUrl && firstHref) watchUrl = new URL(firstHref, baseUrl).href;
     let watch = { iframes: [], detectedGrids: [] };
     let controls = { audioOptions: [], servers: [], qualities: [] };
-    if (watchUrl) {
+    if (interactive) {
+      await extractDomVideos(page, streams, page.url());
+      watch = await page.evaluate(analyzeWatch, episodeSelectors).catch(() => watch);
+      controls = await page.evaluate(analyzeControls).catch(() => controls);
+      watchUrl = page.url() !== pageUrl || streams.size || watch.iframes.length || watch.detectedGrids.length ? page.url() : '';
+      if (watchUrl) mergeGroup('Tags', await page.evaluate(extractVideoTags).catch(() => []), 'tags');
+    } else if (watchUrl) {
       try {
         capture.watch = true;
         await navigate(page, watchUrl);
@@ -852,30 +964,8 @@ async function extractSite(browser, site) {
             if (await button.isVisible()) await button.click({ timeout: 3000 }).catch(() => {});
           }
         }
-        const waitStream = async (ms) => {
-          const t = Date.now();
-          do {
-            await extractDomVideos(page, streams, page.url());
-            if (streams.size) break;
-            await sleep(250);
-          } while (Date.now() - t < ms);
-        };
-        await waitStream(4000);
-        if (!streams.size) {
-          for (const selector of ['.servers-sub .server-item', '[data-server-id]', '[class*="server"] button', '.play-btn', 'button[class*="play"]', 'video']) {
-            await clearAdOverlays(page);
-            let clicked = false;
-            for (const frame of page.frames()) {
-              const trigger = frame.locator(`${selector}:visible`).first();
-              if (!await trigger.isVisible().catch(() => false)) continue;
-              clicked = await trigger.click({ timeout: 1500 }).then(() => true, () => false) || clicked;
-              if (streams.size) break;
-            }
-            if (!clicked) continue;
-            await waitStream(2500);
-            if (streams.size) break;
-          }
-        }
+        if (!streams.size) await clearAdOverlays(page);
+        await waitForPlayer(page, streams);
         await page.waitForSelector(episodeSelectors.join(', '), { timeout: 2000, state: 'attached' }).catch(() => {});
         await extractDomVideos(page, streams, page.url());
         watchUrl = page.url();
@@ -892,17 +982,23 @@ async function extractSite(browser, site) {
 
     const cookies = await context.cookies([watchUrl || pageUrl, ...streams.keys()]).catch(() => []);
     const outStreams = [];
-    for (const s of streams.values()) {
-      const h = s.headers;
-      const isHls = /\.m3u8(?:[?#]|$)/i.test(s.url) || /mpegurl/i.test(s.mime);
+    for (const s of [...streams.values()]) {
+      const frameUrl = /^https?:\/\//i.test(s.frameUrl) ? s.frameUrl : watchUrl || pageUrl;
+      const h = {
+        ...s.headers,
+        referer: s.headers.referer || frameUrl,
+        origin: s.headers.origin || new URL(frameUrl).origin,
+        'user-agent': s.headers['user-agent'] || UA
+      };
       const isDash = /\.mpd(?:[?#]|$)/i.test(s.url) || /dash\+xml/i.test(s.mime);
       const isMp4 = /\.mp4(?:[?#]|$)/i.test(s.url) || /video\/mp4/i.test(s.mime);
       const info = isDash ? { deliveryType: 'DASH', variants: [] } : isMp4 ? { deliveryType: 'MP4', variants: [] } :
-        await fetchVariants(context, s.url, h) || (isHls ? { deliveryType: 'HLS_SINGLE', variants: [] } :
-          s.fromDom ? { deliveryType: 'MP4', variants: [] } : null);
-      if (!info) continue;
+        await fetchVariants(context, s.url, h) || {
+          deliveryType: s.fromDom && !streamPath.test(s.url) && !mediaType.test(s.mime) ? 'MP4' : 'HLS_SINGLE',
+          variants: []
+        };
       const type = info.deliveryType === 'DASH' ? 'mpd' : info.deliveryType === 'MP4' ? 'mp4' : 'm3u8';
-      outStreams.push({ url: s.url, type, deliveryType: info.deliveryType, variants: info.variants, frameUrl: s.frameUrl, headers: { Referer: h.referer || '', Origin: h.origin || '', 'User-Agent': h['user-agent'] || UA } });
+      outStreams.push({ url: s.url, type, deliveryType: info.deliveryType, variants: info.variants, frameUrl, headers: { Referer: h.referer, Origin: h.origin, 'User-Agent': h['user-agent'] } });
     }
     const m = outStreams[0];
     const authNames = ['authorization', 'x-auth-token', 'x-api-key']
@@ -956,9 +1052,10 @@ async function extractSite(browser, site) {
     const iframesCount = watch.iframes?.length || 0;
     const streamsCount = outStreams.length;
     const apisCount = apis.length;
-    const status = cardsCount >= 4 && (streamsCount > 0 || episodesCount > 0 || iframesCount > 0)
+    const minCards = interactive && capture.catalog ? 1 : 4;
+    const status = cardsCount >= minCards && (streamsCount > 0 || episodesCount > 0 || iframesCount > 0)
       ? 'WORKING'
-      : (cardsCount >= 4 ? 'CATALOG_ONLY' : 'BROKEN');
+      : (cardsCount >= minCards ? 'CATALOG_ONLY' : 'BROKEN');
 
     const idx = repo.sites.findIndex((s) => s.id === site.id);
     if (status === 'BROKEN') {
@@ -967,6 +1064,7 @@ async function extractSite(browser, site) {
       const mirrors = [site.baseUrl, ...(site.mirrors || [])].map((u) => u.replace(/\/$/, '')).filter((u, i, a) => u !== baseUrl && a.indexOf(u) === i);
       const entry = {
         id: site.id, name: site.name, baseUrl, mirrors,
+        ...(interactive || repo.sites[idx]?.status ? { status } : {}),
         category: 'anime', language: 'en', version: 1, enabled: true, iconUrl: `${baseUrl}/favicon.ico`,
         files: {
           searchDom: `sites/${site.id}/1_search_dom.json`, filters: `sites/${site.id}/2_filters.json`,
@@ -982,7 +1080,7 @@ async function extractSite(browser, site) {
     return {
       id: site.id, name: site.name, status, resolvedUrl: baseUrl,
       cardsCount, filterGroupsCount, episodesCount, streamsCount, apisCount,
-      error: status === 'BROKEN' ? 'insufficient cards (<4)' : null
+      error: status === 'BROKEN' ? `insufficient cards (<${minCards})` : null
     };
   } finally {
     await context.close().catch(() => {});
@@ -1008,7 +1106,7 @@ AD_HOST_SET = await loadAdBlockSet();
 const browser = await launchFirefox(3);
 let sysBrowser = null;
 const results = [];
-for (const site of targets) {
+for (const site of selectedTargets) {
   console.log(`\n=== Extracting ${site.name} ===`);
   try {
     let res;
