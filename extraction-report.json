@@ -1,0 +1,95 @@
+{
+  "generatedAt": "2026-12-08T13:17:14.028Z",
+  "summary": {
+    "total": 7,
+    "working": 4,
+    "catalogOnly": 0,
+    "broken": 3
+  },
+  "results": [
+    {
+      "id": "hianime",
+      "name": "HiAnime",
+      "status": "WORKING",
+      "resolvedUrl": "https://hianime.fm",
+      "cardsCount": 15,
+      "filterGroupsCount": 10,
+      "episodesCount": 25,
+      "streamsCount": 2,
+      "apisCount": 7,
+      "error": null
+    },
+    {
+      "id": "asiaflix",
+      "name": "AsiaFlix",
+      "status": "BROKEN",
+      "resolvedUrl": "https://asiaflix.in",
+      "cardsCount": 0,
+      "filterGroupsCount": 0,
+      "episodesCount": 0,
+      "streamsCount": 0,
+      "apisCount": 6,
+      "error": "insufficient cards (<4)"
+    },
+    {
+      "id": "reanime",
+      "name": "ReAnime",
+      "status": "WORKING",
+      "resolvedUrl": "https://reanime.to",
+      "cardsCount": 15,
+      "filterGroupsCount": 7,
+      "episodesCount": 100,
+      "streamsCount": 3,
+      "apisCount": 8,
+      "error": null
+    },
+    {
+      "id": "kisskh",
+      "name": "KissKH",
+      "status": "BROKEN",
+      "resolvedUrl": "https://kisskh.co",
+      "cardsCount": 0,
+      "filterGroupsCount": 1,
+      "episodesCount": 0,
+      "streamsCount": 0,
+      "apisCount": 9,
+      "error": "insufficient cards (<4)"
+    },
+    {
+      "id": "1waves",
+      "name": "1Waves",
+      "status": "WORKING",
+      "resolvedUrl": "https://www.1waves.gd",
+      "cardsCount": 15,
+      "filterGroupsCount": 0,
+      "episodesCount": 0,
+      "streamsCount": 2,
+      "apisCount": 20,
+      "error": null
+    },
+    {
+      "id": "hanime",
+      "name": "Hanime",
+      "status": "WORKING",
+      "resolvedUrl": "https://hanime.tv",
+      "cardsCount": 15,
+      "filterGroupsCount": 0,
+      "episodesCount": 0,
+      "streamsCount": 1,
+      "apisCount": 49,
+      "error": null
+    },
+    {
+      "id": "hydrahd",
+      "name": "HydraHD",
+      "status": "BROKEN",
+      "resolvedUrl": "https://hydrahd.org",
+      "cardsCount": 0,
+      "filterGroupsCount": 0,
+      "episodesCount": 0,
+      "streamsCount": 0,
+      "apisCount": 0,
+      "error": "insufficient cards (<4)"
+    }
+  ]
+}

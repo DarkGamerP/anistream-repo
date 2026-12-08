@@ -1,0 +1,18 @@
+{
+  "siteOrigin": "https://www.1waves.gd",
+  "searchUrlPattern": "https://www.1waves.gd/search?keyword={query}",
+  "filterParamKeys": [],
+  "forms": [
+    {
+      "action": "https://www.1waves.gd/tv",
+      "method": "get",
+      "inputs": []
+    }
+  ],
+  "dropdowns": [],
+  "inputGroups": [],
+  "customDataFilters": [],
+  "totalTagsFound": 0,
+  "tagsAndCategories": [],
+  "filterGroups": {}
+}

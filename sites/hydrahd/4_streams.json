@@ -1,0 +1,29 @@
+{
+  "pageUrl": "",
+  "origin": "https://hydrahd.org",
+  "referer": "",
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:134.0) Gecko/20100101 Firefox/134.0",
+  "cookies": "_ga_0VRPQYHZ5E=GS2.1.s1796735823$o1$g1$t1796735827$j56$l0$h0; _ga=GA1.1.1812062529.1796735824; ID=080406dc7426474efb3d928034bbc4df",
+  "streams": [],
+  "playerControls": {
+    "audioOptions": [],
+    "servers": [],
+    "qualities": []
+  },
+  "streamRequirements": {
+    "supportsMultipleStreams": false,
+    "requiresCookies": true,
+    "cookieNames": [
+      "_ga_0VRPQYHZ5E",
+      "_ga",
+      "ID"
+    ],
+    "requiresReferer": false,
+    "referer": "",
+    "origin": "",
+    "requiresAuthHeader": false,
+    "authHeaders": [],
+    "hasExpiringUrlTokens": false,
+    "storageAuthKeys": []
+  }
+}

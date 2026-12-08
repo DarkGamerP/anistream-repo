@@ -1,0 +1,159 @@
+{
+  "pageUrl": "https://reanime.cz/search?q=One%20Piece",
+  "iframes": [],
+  "detectedGrids": [
+    {
+      "containerSelector": "div.c-1lw77zl",
+      "itemCount": 36,
+      "strategy": 5,
+      "jsoupSelectors": {
+        "linkSelector": "a[href]",
+        "titleSelector": "h3",
+        "image": {
+          "selector": "img.object-cover, img",
+          "attribute": "src",
+          "sampleUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx21-ELSYx3yMPcKM.jpg"
+        },
+        "visibleTagsSelector": "[class*='badge']"
+      },
+      "samples": [
+        {
+          "title": "ONE PIECE",
+          "href": "https://reanime.cz/anime/one-piece-xamk74",
+          "thumbnail": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx21-ELSYx3yMPcKM.jpg",
+          "visibleTags": [
+            "8.7 PG-13",
+            "1180 / 1162 / ?"
+          ]
+        },
+        {
+          "title": "One Piece Film: Red",
+          "href": "https://reanime.cz/anime/one-piece-film-red-yuq2kp",
+          "thumbnail": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx141902-fTyoTk8F8qOl.jpg",
+          "visibleTags": [
+            "7.8 PG-13",
+            "1 / 1 / 1"
+          ]
+        },
+        {
+          "title": "One Piece Film: Z",
+          "href": "https://reanime.cz/anime/one-piece-film-z-svppag",
+          "thumbnail": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx12859-uQFENDPzMWz6.jpg",
+          "visibleTags": [
+            "7.9 PG-13",
+            "1 / 1 / 1"
+          ]
+        },
+        {
+          "title": "One Piece: Stampede",
+          "href": "https://reanime.cz/anime/one-piece-stampede-9f3gz3",
+          "thumbnail": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx105143-5uBDmhvMr6At.png",
+          "visibleTags": [
+            "8.0 PG-13",
+            "1 / 1 / 1"
+          ]
+        },
+        {
+          "title": "One Piece Film: Gold",
+          "href": "https://reanime.cz/anime/one-piece-film-gold-ndgrt8",
+          "thumbnail": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/nx21335-XsXdE0AeOkkZ.jpg",
+          "visibleTags": [
+            "7.7 PG-13",
+            "1 / 1 / 1"
+          ]
+        },
+        {
+          "title": "ONE PIECE FAN LETTER",
+          "href": "https://reanime.cz/anime/one-piece-fan-letter-jwheg7",
+          "thumbnail": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx182469-JQ808NBPxmgn.jpg",
+          "visibleTags": [
+            "9.0 PG-13",
+            "1 / 0 / 1"
+          ]
+        },
+        {
+          "title": "One Piece Film: Strong World",
+          "href": "https://reanime.cz/anime/one-piece-film-strong-world-8pvcjx",
+          "thumbnail": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx4155-P5TDf6t6qFwX.png",
+          "visibleTags": [
+            "7.8 PG-13",
+            "1 / 1 / 1"
+          ]
+        },
+        {
+          "title": "ONE PIECE: The Movie",
+          "href": "https://reanime.cz/anime/one-piece-the-movie-uf7rkv",
+          "thumbnail": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx459-Ivw65mUXackh.png",
+          "visibleTags": [
+            "6.8 PG-13",
+            "1 / 0 / 1"
+          ]
+        },
+        {
+          "title": "One Piece: Baron Omatsuri and the Secret Island",
+          "href": "https://reanime.cz/anime/one-piece-baron-omatsuri-and-the-secret-island-eh3wkd",
+          "thumbnail": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx464-g4wcZPjbhY5j.png",
+          "visibleTags": [
+            "7.8 PG-13",
+            "1 / 0 / 1"
+          ]
+        },
+        {
+          "title": "THE ONE PIECE",
+          "href": "https://reanime.cz/anime/the-one-piece-a6s2me",
+          "thumbnail": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx171630-2U7Y5OIWwXJJ.jpg",
+          "visibleTags": [
+            "0.0 PG-13",
+            "0 / 0 / 7"
+          ]
+        },
+        {
+          "title": "Toriko",
+          "href": "https://reanime.cz/anime/toriko-t5qrtk",
+          "thumbnail": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/nx10033-V7xnlgAVtaVR.jpg",
+          "visibleTags": [
+            "6.9 PG-13",
+            "147 / 0 / 147"
+          ]
+        },
+        {
+          "title": "One Piece: Clockwork Island Adventure",
+          "href": "https://reanime.cz/anime/one-piece-clockwork-island-adventure-t5rh3f",
+          "thumbnail": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx460-p9HObfGUhWn0.jpg",
+          "visibleTags": [
+            "6.7 PG-13",
+            "1 / 0 / 1"
+          ]
+        },
+        {
+          "title": "One Piece The Movie: The Dead End Adventure",
+          "href": "https://reanime.cz/anime/one-piece-the-movie-the-dead-end-adventure-7cqd7s",
+          "thumbnail": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx462-Ig8zfdsFWcql.png",
+          "visibleTags": [
+            "7.2 PG-13",
+            "1 / 0 / 1"
+          ]
+        },
+        {
+          "title": "One Piece 3D2Y: Overcome Ace’s Death! Luffy’s Vow to his Friends",
+          "href": "https://reanime.cz/anime/one-piece-3d2y-overcome-ace-s-death-luffy-s-vow-to-his-friends-qjuw8g",
+          "thumbnail": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx20835-QVV6LpJlqe1A.jpg",
+          "visibleTags": [
+            "7.6 PG-13",
+            "1 / 1 / 1"
+          ]
+        },
+        {
+          "title": "One Piece: Heart of Gold",
+          "href": "https://reanime.cz/anime/one-piece-heart-of-gold-a94nqa",
+          "thumbnail": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx21831-qj5IKYiPOupF.jpg",
+          "visibleTags": [
+            "7.2 PG-13",
+            "1 / 1 / 1"
+          ]
+        }
+      ]
+    }
+  ],
+  "pagination": null
+}

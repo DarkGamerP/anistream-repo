@@ -1,0 +1,96 @@
+{
+  "capturedApis": [
+    {
+      "method": "GET",
+      "url": "https://reanime.cz/api/v1/community/unread-count",
+      "requestBody": null,
+      "topLevelKeys": [
+        "unread_count"
+      ],
+      "samplePreview": "{\"unread_count\":0}"
+    },
+    {
+      "method": "GET",
+      "url": "https://my.rtmark.net/gid.js?fsa=1",
+      "requestBody": null,
+      "topLevelKeys": [
+        "gid",
+        "skipSubscribe",
+        "fsa"
+      ],
+      "samplePreview": "{\"gid\":\"0804061518044ab6e9f2019d5eeed472\",\"skipSubscribe\":false,\"fsa\":1}"
+    },
+    {
+      "method": "GET",
+      "url": "https://reanime.cz/api/v1/anime/one-piece-xamk74/rating",
+      "requestBody": null,
+      "topLevelKeys": [
+        "animeId",
+        "average",
+        "count",
+        "userScore"
+      ],
+      "samplePreview": "{\"animeId\":\"xamk74\",\"average\":9.6,\"count\":6963,\"userScore\":0}"
+    },
+    {
+      "method": "GET",
+      "url": "https://reanime.cz/api/v1/anime/comments/one-piece-xamk74/1?page=1&sort=new",
+      "requestBody": null,
+      "topLevelKeys": [
+        "comments",
+        "has_more",
+        "sort",
+        "success",
+        "targetCommentId",
+        "total_comments",
+        "total_root_comments"
+      ],
+      "samplePreview": "{\"comments\":[{\"id\":\"6b17c1a89158a44e436e\",\"author\":\"juelx\",\"author_display_name\":\"Juel\",\"authorId\":\"6b1309baa41fcbb853be\",\"authorPfp\":\"\",\"author_level\":1,\"author_role\":\"User\",\"time\":\"Recently\",\"created_at\":\"2026-12-08T08:36:56Z\",\"content\":\"the journey begins..\",\"parentCommentId\":\"\",\"reply_count\":0,\"replies\":[],\"likes\":0,\"dislikes\":0,\"isLiked\":false,\"isUnliked\":false,\"highlight\":false,\"edited\":false},{\"id\":\"6b1785277d96f34df295\",\"author\":\"Blackcoon\",\"authorId\":\"6b0d0b32a16797f593dc\",\"authorPfp\":\"\",\"author_level\":15,\"author_role\":\"User\",\"time\":\"Recently\",\"created_at\":\"2026-12-08T04:18:47Z\",\"cont"
+    },
+    {
+      "method": "GET",
+      "url": "https://reanime.cz/api/flix/21/1?mal=21",
+      "requestBody": null,
+      "topLevelKeys": [
+        "success",
+        "servers"
+      ],
+      "samplePreview": "{\"success\":true,\"servers\":[{\"$id\":\"hd1-t1l0mvvm0a03-sub\",\"serverName\":\"HD-1\",\"dataLink\":\"https://flixcloud.cc/e/t1l0mvvm0a03?v=1\",\"dataType\":\"sub\",\"continue\":false,\"softsub\":false,\"hardsub\":false},{\"$id\":\"hd1-t1l0mvvm0a03-dub\",\"serverName\":\"HD-1\",\"dataLink\":\"https://flixcloud.cc/e/t1l0mvvm0a03?v=1\",\"dataType\":\"dub\",\"continue\":false,\"softsub\":false,\"hardsub\":false},{\"$id\":\"hd2-t1l0mvvm0a03-sub\",\"serverName\":\"HD-2\",\"dataLink\":\"https://flixcloud.cc/e/t1l0mvvm0a03?v=2\",\"dataType\":\"sub\",\"continue\":false,\"softsub\":false,\"hardsub\":false},{\"$id\":\"hd2-t1l0mvvm0a03-dub\",\"serverName\":\"HD-2\",\"dataLink\":\"h"
+    },
+    {
+      "method": "GET",
+      "url": "https://reanime.cz/api/thumbnails/21?mal=21",
+      "requestBody": null,
+      "topLevelKeys": [
+        "success",
+        "thumbnails",
+        "episode_count"
+      ],
+      "samplePreview": "{\"success\":true,\"thumbnails\":{\"3\":\"https://fetch8.flixcloud.cc/thumbnail/d1fdd91b-13dc-4fec-bd3b-4e9a1dce107e\",\"4\":\"https://fetch8.flixcloud.cc/thumbnail/b0c5f837-9e75-47d9-a303-7c84f17e8db8\",\"5\":\"https://fetch8.flixcloud.cc/thumbnail/782fa699-bdad-460e-a0c6-a6a266f49e93\",\"6\":\"https://fetch8.flixcloud.cc/thumbnail/54c23b9d-0c47-4b02-8744-92bb365555e3\",\"7\":\"https://fetch8.flixcloud.cc/thumbnail/310bc202-f993-4bd9-9e29-1cf687c7b657\",\"8\":\"https://fetch8.flixcloud.cc/thumbnail/3cd0849d-cbca-46d4-a6a7-1680492e79d4\",\"9\":\"https://fetch8.flixcloud.cc/thumbnail/9285ddad-2f46-4163-bd5d-21147e51bb1e\",\"10"
+    },
+    {
+      "method": "GET",
+      "url": "https://reanime.cz/api/v1/anime/one-piece-xamk74/recommendations",
+      "requestBody": null,
+      "topLevelKeys": [
+        "recommendations",
+        "success"
+      ],
+      "samplePreview": "{\"recommendations\":[{\"id\":\"98jbak\",\"title\":{\"english\":\"Digimon: Digital Monsters\",\"romaji\":\"Digimon Adventure\"},\"cover_image\":{\"color\":\"#e4bb43\",\"extra_large\":\"https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx552-zad0ts5hylQJ.jpg\",\"large\":\"https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx552-zad0ts5hylQJ.jpg\",\"medium\":\"https://s4.anilist.co/file/anilistcdn/media/anime/cover/small/bx552-zad0ts5hylQJ.jpg\"},\"format\":\"TV\",\"year\":1999,\"status\":\"Finished\",\"episodeCount\":54,\"genres\":[\"Action\",\"Adventure\",\"Comedy\",\"Drama\",\"Fantasy\",\"Sci-Fi\"],\"average_score\":75,\"rating\":\""
+    },
+    {
+      "method": "GET",
+      "url": "https://flixcloud.cc/api/m3u8/cb50dbaf69c46d282ebe0945",
+      "requestBody": null,
+      "topLevelKeys": [
+        "98ca0f8ae4",
+        "31646687eb",
+        "vindodzuak",
+        "v5t7s92onzo",
+        "6l8g4uwvv4",
+        "metadata"
+      ],
+      "samplePreview": "{\"98ca0f8ae4\":\"HKE1CnRZcIl9q22Uc6gtv9ymCmPEasxuWEmu+RM0/ZnHRvTlZQ9ez6NCvgqXbyqLsST5XdjgeuGnSL8e3y3J5imw2Y9iDKdHHrDxAyvOwpCOU5Y71nypRb7Pih08Dbcn7/Hgc2Fxy9r7nuLUXfJaQA==\",\"31646687eb\":\"zAkSnkKpJxiMTkugK4uJn8fqxsjzmxycO00JPcHDLo8=\",\"vindodzuak\":\"0.8ii72was62v\",\"v5t7s92onzo\":\"1796735614931\",\"6l8g4uwvv4\":\"urhr34806z\",\"metadata\":{\"timestamp\":1796735614931,\"version\":\"2.1\"}}"
+    }
+  ]
+}

@@ -1,0 +1,351 @@
+{
+  "siteOrigin": "https://reanime.cz",
+  "searchUrlPattern": "https://reanime.cz/search?keyword={query}",
+  "filterParamKeys": [
+    "radio-season",
+    "radio-format",
+    "radio-status",
+    "radio-origin",
+    "radio-audio",
+    "radio-rating",
+    "radio-sort"
+  ],
+  "forms": [
+    {
+      "action": "https://reanime.cz/search?q=One%20Piece",
+      "method": "get",
+      "inputs": []
+    },
+    {
+      "action": "https://reanime.cz/search?q=One%20Piece",
+      "method": "get",
+      "inputs": []
+    }
+  ],
+  "dropdowns": [],
+  "inputGroups": [
+    {
+      "name": "radio-season",
+      "type": "radio",
+      "options": [
+        {
+          "label": "Winter",
+          "value": "on"
+        },
+        {
+          "label": "Spring",
+          "value": "on"
+        },
+        {
+          "label": "Summer",
+          "value": "on"
+        },
+        {
+          "label": "Fall",
+          "value": "on"
+        }
+      ]
+    },
+    {
+      "name": "radio-format",
+      "type": "radio",
+      "options": [
+        {
+          "label": "TV",
+          "value": "on"
+        },
+        {
+          "label": "Movie",
+          "value": "on"
+        },
+        {
+          "label": "Special",
+          "value": "on"
+        },
+        {
+          "label": "OVA",
+          "value": "on"
+        },
+        {
+          "label": "ONA",
+          "value": "on"
+        },
+        {
+          "label": "Music",
+          "value": "on"
+        }
+      ]
+    },
+    {
+      "name": "radio-status",
+      "type": "radio",
+      "options": [
+        {
+          "label": "Finished",
+          "value": "on"
+        },
+        {
+          "label": "Releasing",
+          "value": "on"
+        },
+        {
+          "label": "Not Yet Released",
+          "value": "on"
+        },
+        {
+          "label": "Cancelled",
+          "value": "on"
+        }
+      ]
+    },
+    {
+      "name": "radio-origin",
+      "type": "radio",
+      "options": [
+        {
+          "label": "Japan",
+          "value": "on"
+        },
+        {
+          "label": "South Korea",
+          "value": "on"
+        },
+        {
+          "label": "China",
+          "value": "on"
+        },
+        {
+          "label": "Taiwan",
+          "value": "on"
+        }
+      ]
+    },
+    {
+      "name": "radio-audio",
+      "type": "radio",
+      "options": [
+        {
+          "label": "Sub",
+          "value": "on"
+        },
+        {
+          "label": "Dub",
+          "value": "on"
+        },
+        {
+          "label": "Sub & Dub",
+          "value": "on"
+        }
+      ]
+    },
+    {
+      "name": "radio-rating",
+      "type": "radio",
+      "options": [
+        {
+          "label": "G",
+          "value": "on"
+        },
+        {
+          "label": "PG",
+          "value": "on"
+        },
+        {
+          "label": "PG-13",
+          "value": "on"
+        },
+        {
+          "label": "R",
+          "value": "on"
+        },
+        {
+          "label": "R+",
+          "value": "on"
+        },
+        {
+          "label": "Rx",
+          "value": "on"
+        }
+      ]
+    },
+    {
+      "name": "radio-sort",
+      "type": "radio",
+      "options": [
+        {
+          "label": "Popularity",
+          "value": "on"
+        },
+        {
+          "label": "Score",
+          "value": "on"
+        }
+      ]
+    }
+  ],
+  "customDataFilters": [],
+  "totalTagsFound": 29,
+  "tagsAndCategories": [
+    "Winter",
+    "Spring",
+    "Summer",
+    "Fall",
+    "TV",
+    "Movie",
+    "Special",
+    "OVA",
+    "ONA",
+    "Music",
+    "Finished",
+    "Releasing",
+    "Not Yet Released",
+    "Cancelled",
+    "Japan",
+    "South Korea",
+    "China",
+    "Taiwan",
+    "Sub",
+    "Dub",
+    "Sub & Dub",
+    "G",
+    "PG",
+    "PG-13",
+    "R",
+    "R+",
+    "Rx",
+    "Popularity",
+    "Score"
+  ],
+  "filterGroups": {
+    "Season": [
+      {
+        "label": "Winter",
+        "value": "on"
+      },
+      {
+        "label": "Spring",
+        "value": "on"
+      },
+      {
+        "label": "Summer",
+        "value": "on"
+      },
+      {
+        "label": "Fall",
+        "value": "on"
+      }
+    ],
+    "radio-format": [
+      {
+        "label": "TV",
+        "value": "on"
+      },
+      {
+        "label": "Movie",
+        "value": "on"
+      },
+      {
+        "label": "Special",
+        "value": "on"
+      },
+      {
+        "label": "OVA",
+        "value": "on"
+      },
+      {
+        "label": "ONA",
+        "value": "on"
+      },
+      {
+        "label": "Music",
+        "value": "on"
+      }
+    ],
+    "Status": [
+      {
+        "label": "Finished",
+        "value": "on"
+      },
+      {
+        "label": "Releasing",
+        "value": "on"
+      },
+      {
+        "label": "Not Yet Released",
+        "value": "on"
+      },
+      {
+        "label": "Cancelled",
+        "value": "on"
+      }
+    ],
+    "radio-origin": [
+      {
+        "label": "Japan",
+        "value": "on"
+      },
+      {
+        "label": "South Korea",
+        "value": "on"
+      },
+      {
+        "label": "China",
+        "value": "on"
+      },
+      {
+        "label": "Taiwan",
+        "value": "on"
+      }
+    ],
+    "radio-audio": [
+      {
+        "label": "Sub",
+        "value": "on"
+      },
+      {
+        "label": "Dub",
+        "value": "on"
+      },
+      {
+        "label": "Sub & Dub",
+        "value": "on"
+      }
+    ],
+    "Rating": [
+      {
+        "label": "G",
+        "value": "on"
+      },
+      {
+        "label": "PG",
+        "value": "on"
+      },
+      {
+        "label": "PG-13",
+        "value": "on"
+      },
+      {
+        "label": "R",
+        "value": "on"
+      },
+      {
+        "label": "R+",
+        "value": "on"
+      },
+      {
+        "label": "Rx",
+        "value": "on"
+      }
+    ],
+    "Sort": [
+      {
+        "label": "Popularity",
+        "value": "on"
+      },
+      {
+        "label": "Score",
+        "value": "on"
+      }
+    ]
+  }
+}

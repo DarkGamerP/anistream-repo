@@ -1,0 +1,33 @@
+{
+  "siteOrigin": "https://hanime.tv",
+  "searchUrlPattern": "https://hanime.tv/search?keyword={query}",
+  "filterParamKeys": [],
+  "forms": [
+    {
+      "action": "https://hanime.tv/browse/trending",
+      "method": "get",
+      "inputs": []
+    },
+    {
+      "action": "https://hanime.tv/browse/trending",
+      "method": "get",
+      "inputs": []
+    },
+    {
+      "action": "https://hanime.tv/browse/trending",
+      "method": "get",
+      "inputs": []
+    },
+    {
+      "action": "https://hanime.tv/browse/trending",
+      "method": "dialog",
+      "inputs": []
+    }
+  ],
+  "dropdowns": [],
+  "inputGroups": [],
+  "customDataFilters": [],
+  "totalTagsFound": 0,
+  "tagsAndCategories": [],
+  "filterGroups": {}
+}

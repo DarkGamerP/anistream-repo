@@ -1,0 +1,77 @@
+{
+  "capturedApis": [
+    {
+      "method": "GET",
+      "url": "https://fizzyacerbitymellow.com/ntv.json?key=565d7d17476706a918cd0ed198c8aa62&vstc=4&uuid=01a255c8-524f-74b7-8e9f-5944a045a94c&custom=%7B%22d37e3bc4%22%3A%22a%22%7D&rb=e",
+      "requestBody": null,
+      "topLevelKeys": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "samplePreview": "[{\"title\":\"This game is better than GTA6!\",\"imageUrl\":\"https://cdn.storageimagedisplay.com/cti/96/16/8a/96168a9d47152b5a0bf0220579860a91/1795789243.png\",\"impr\":\"/impr.gif?sid=H4sIAAAAAAAC_1xSPY8bVRR9NrukoECCCChHiAIk7Mz32AkV4kNbEAIJRIgCvU_vi8czs_Pe2BtXLAEkKragoBwfe3cjJaxAAmrkpAIJgQukLbINFf8C2WuxEVOce-fdo_POve9-OalOSRsVPbn2Tj7WaUovRW3XefmmzkQ-Ms7VG47ntt0rzk2dxeEVZ3cJ5fCyF4Rt9xXnbcn7-SXf9VzXcz3nLV1Kle9eWlWhi-PQb3tu2Pb9uO2FHeyW_z8xVROGNiGGp-QZaLF4-m_1MTSfIxt8_4Y0fZsXr745qFJq8xJDcfRB1s_yUYbBearKBlR2tGYjNwtCvm0iz47WXSAfzpZdgOkFaT73CCw7WlsFGx6cuWUpZAYmnsJoOIdM59B0Dp7fgRY9cIGtq8gGB1uZ0PSsRJelBdksdqBHC"
+    },
+    {
+      "method": "POST",
+      "url": "https://rushloiters.qpon/0Yn2qxjwPHNWOyHmrvB5TfRYaf7VSP39NRkpdpa6e1kXgJ2RBWxPKi7g*1bX3IjnZr4DNLrF42q9vQi_kgGdN49CrniaiWhIavOGFVc8UhP_S*cke*BsPs_fMfz6hpgjuNi85bvuuISSa10epm4HvWsZmWsJhcY9qv4gWJ_sb4OV2s2ejhnIwqfAmPK1kPkJe2aXfbtF5*7m*UrVIrKd6wilwjmxkny?ck9=eyJzIjoiMTUzNng4NjQiLCJiIjoiMTM2Nng5MDAiLCJyIjoiIiwicSI6Imh0dHBzOi8vYXNpYWZsaXguaW4vc2hvd3M%2FY291bnRyeT1Tb3V0aCUyMEtvcmVhIiwiaCI6NDk3NiwidCI6LTMzMCwieiI6MTQ2NSwiayI6MCwidSI6IiIsImYiOmZhbHNlLCJ3aCI6Im5vdCBpbiBpZnJhbWUiLCJpaCI6IjEzODB4OTkyIiwiZSI6InFpODMxbnZiOW91czVtdCIsIm8iOnRydWUsIm0iOjE3OTY3MzU1NTIzNDIsInciOiIlN0IlMjJ0aXRsZSUyMiUzQSUyMkFzaWFmbGl4JTIwLSUyMERyYW1hcyUyQyUyMG1vdmllcyUyMGFuZCUyMHNob3dzJTIwJTdDJTIwS2RyYW1hJTJDJTIwQ2RyYSUyMiUyQyUyMmtleXdvcmRzJTIyJTNBJTVCJTIyQXNpYWZsaXglMjIlMkMlMjJ3YXRjaCUyMGFzaWFuJTIwZHJhbWElMjBvbmxpbmUlMjIlMkMlMjJmcmVlJTIwa2RyYW1hJTIyJTVEJTJDJTIydG9wd29yZHMlMjIlM0ElNUIlMjJvdXIlM0E3JTIyJTJDJTIydGhlJTNBNSUyMiUyQyUyMmFwcCUzQTQlMjIlNUQlN0QiLCJ0cyI6NSwicHIiOjEsImhjIjo4LCJibCI6LTEsImJjIjozLCJ2diI6Ikdvb2dsZSBJbmMuIChOVklESUEpIiwidnIiOiJBTkdMRSAoTlZJRElBLCBOVklESUEgR2VGb3JjZSBHVFggOTgwIERpcmVjdDNEMTEgdnNfNV8wIHBzXzVfMCksIG9yIHNpbWlsYXIiLCJhYyI6MywiY3QiOiJ1bmtub3duIiwiY2V0IjoidW5rbm93biIsImNkbG0iOi0xLCJjZGwiOi0xLCJjcnR0IjotMSwidG1zIjoxLCJjZSI6dHJ1ZSwiY2QiOjI0LCJvciI6ImxhbmRzY2FwZS1wcmltYXJ5IiwiZHQiOmZhbHNlLCJjbSI6eyJmYyI6NTYsImhsIjoyLCJtZGMiOjAsIm1pIjoiIiwicG1pIjoiIiwicHQiOiJub25lIiwic2QiOjAsInN2YyI6NSwic3h5IjoiMywzIn19",
+      "requestBody": "{\"t\":0,\"td\":0,\"r\":0,\"e\":{},\"i\":{},\"oE\":{},\"oI\":{}}",
+      "topLevelKeys": [
+        "t",
+        "u",
+        "b"
+      ],
+      "samplePreview": "{\"t\":1200,\"u\":\"https://nevoyclines.rest/ouROdmkvkyWfBhQWEGSOYWXjs2vO_ACtR1ND1*z4lWcV2I9dLQMQIJh9ahgNIVGeDFEJlLdzf6V1xo3Cwr0jMUZNJ04VViNqlBS3hsrHMUByn9birpvJP5pBbiDuy0UWsoDqEc2OzzM3ifYXE8H9YABAZdYKhwWVh3zPZM953W*D_NRHwGLrR89QLaJ0f5olJ2Lomf3PDgFg0GEa4vYnYIUWqs*wIzTlXqoF3myJS*FxF338iFTBK2ahbeuvuqptwPEh8y_Oj9J56*i3DRDSPMHwXfY9LJCOFeuD997VHf9wKK2SgQwtXabx2XBkut*424NbFH*qDE3RpCKwqRlHv_4nr6kZZvpHlvsONKmOUPe4Wn8MRlxykflzO*prd2T2mu7dvvXCnp8J_cli8KToW8NcdlQJAKEOeJC8hW6TjHeMDAqIbuVtFbM0X1OY3w3Pof5xuf6QTpWYTceFKU8TQrR5PDnkjl8wg9repp0eAMtWYiI1rSVbPwd4FG6bqXjC5tIkdyNTwvBBKF91PsUqhfCRlanad0SlUdcTlpLF2KEWzwET"
+    },
+    {
+      "method": "GET",
+      "url": "https://api.asiaflix.net/v1/drama/list?page=2&limit=30&country=South%20Korea",
+      "requestBody": null,
+      "topLevelKeys": [
+        "currentPage",
+        "nextPage",
+        "hasNext",
+        "hasPrevious",
+        "totalPages",
+        "body"
+      ],
+      "samplePreview": "{\"currentPage\":2,\"nextPage\":3,\"hasNext\":true,\"hasPrevious\":true,\"totalPages\":371,\"body\":[{\"_id\":\"6afe785512b2187d8b8eb021\",\"name\":\"Sound Track\",\"normalizedName\":\"sound-track\",\"slug\":\"sound-track\",\"image\":\"https://dramizo.com/wp-content/uploads/2026/11/sound-track-2026.jpg\",\"coverImage\":null,\"country\":\"South Korea\",\"status\":\"Completed\",\"releaseYear\":\"2026\"},{\"_id\":\"6afd977e9c3a3cb36fdc117e\",\"name\":\"World Dice Tour Season 4\",\"normalizedName\":\"world-dice-tour-season-4\",\"slug\":\"world-dice-tour-season-4\",\"image\":\"https://dramizo.com/wp-content/uploads/2026/11/world-dice-tour-season-4-2026.jpg\",\"cov"
+    },
+    {
+      "method": "GET",
+      "url": "https://api.asiaflix.net/v1/drama/list?page=3&limit=30&country=South%20Korea",
+      "requestBody": null,
+      "topLevelKeys": [
+        "currentPage",
+        "nextPage",
+        "hasNext",
+        "hasPrevious",
+        "totalPages",
+        "body"
+      ],
+      "samplePreview": "{\"currentPage\":3,\"nextPage\":4,\"hasNext\":true,\"hasPrevious\":true,\"totalPages\":371,\"body\":[{\"_id\":\"6ad89fdfec8691f03286b9a2\",\"name\":\"Happy Together Season 5\",\"normalizedName\":\"happy-together-season-5\",\"slug\":\"happy-together-season-5\",\"image\":\"https://dramizo.com/wp-content/uploads/2026/09/happy-together-season-5-2026.jpg\",\"coverImage\":null,\"country\":\"South Korea\",\"status\":\"Completed\",\"releaseYear\":\"2026\"},{\"_id\":\"6ad89fdfec8691f03286b97d\",\"name\":\"Not a Family\",\"normalizedName\":\"not-a-family\",\"slug\":\"not-a-family\",\"image\":\"https://dramizo.com/wp-content/uploads/2026/10/not-a-family-2026.jpg\",\"cov"
+    },
+    {
+      "method": "GET",
+      "url": "https://api.asiaflix.net/v1/tracking/recommendations",
+      "requestBody": null,
+      "topLevelKeys": [
+        "dramas",
+        "because"
+      ],
+      "samplePreview": "{\"dramas\":[],\"because\":null}"
+    },
+    {
+      "method": "GET",
+      "url": "https://api.asiaflix.net/v1/home?page=2",
+      "requestBody": null,
+      "topLevelKeys": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "samplePreview": "[{\"title\":\"K-Dramas - Stories That Touched Your Soul\",\"type\":\"\",\"data\":[{\"_id\":\"6b17052ebd2d4b539dfdae47\",\"name\":\"Our First Love\",\"normalizedName\":\"our-first-love\",\"slug\":\"our-first-love-2\",\"image\":\"https://asianctv.in/wp-content/uploads/2026/12/900014192.jpg\",\"coverImage\":null,\"country\":\"South Korea\",\"status\":\"Ongoing\",\"type\":\"TVSeries\"},{\"_id\":\"6b17052dbd2d4b539dfdae39\",\"name\":\"Gift\",\"normalizedName\":\"gift\",\"slug\":\"gift-4\",\"image\":\"https://asianctv.in/wp-content/uploads/2026/12/900014193.jpg\",\"coverImage\":null,\"country\":\"South Korea\",\"status\":\"Ongoing\",\"type\":\"TVSeries\"},{\"_id\":\"6b12ffa5232b"
+    }
+  ]
+}

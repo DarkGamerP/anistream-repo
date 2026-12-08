@@ -1,0 +1,114 @@
+{
+  "pageUrl": "https://www.1waves.gd/tv",
+  "iframes": [],
+  "detectedGrids": [
+    {
+      "containerSelector": "ul.swiper-wrapper > li",
+      "itemCount": 20,
+      "strategy": 2,
+      "jsoupSelectors": {
+        "linkSelector": "a[href]",
+        "titleSelector": "h3",
+        "image": {
+          "selector": "img",
+          "attribute": "src",
+          "sampleUrl": "https://wsrv.nl/?url=https%3A%2F%2Fimage.tmdb.org%2Ft%2Fp%2Fw300%2Fd5n8wccPZ9UVr4Qx8SpYvXCER4R.jpg"
+        },
+        "visibleTagsSelector": null
+      },
+      "samples": [
+        {
+          "title": "Trinity (2026)",
+          "href": "https://www.1waves.gd/tv/294607-trinity",
+          "thumbnail": "https://wsrv.nl/?url=https%3A%2F%2Fimage.tmdb.org%2Ft%2Fp%2Fw300%2Fd5n8wccPZ9UVr4Qx8SpYvXCER4R.jpg",
+          "visibleTags": []
+        },
+        {
+          "title": "Blade Runner 2099 (2026)",
+          "href": "https://www.1waves.gd/tv/171802-blade-runner-2099",
+          "thumbnail": "https://wsrv.nl/?url=https%3A%2F%2Fimage.tmdb.org%2Ft%2Fp%2Fw300%2Fd8IKBDXQvj3d6clsjqydT4xcw14.jpg",
+          "visibleTags": []
+        },
+        {
+          "title": "The Body (2026)",
+          "href": "https://www.1waves.gd/tv/291507-the-body",
+          "thumbnail": "https://wsrv.nl/?url=https%3A%2F%2Fimage.tmdb.org%2Ft%2Fp%2Fw300%2F195kCuy2RqGaEAZDDpGTx7gBUBZ.jpg",
+          "visibleTags": []
+        },
+        {
+          "title": "Pride and Prejudice (2026)",
+          "href": "https://www.1waves.gd/tv/288672-pride-and-prejudice",
+          "thumbnail": "https://wsrv.nl/?url=https%3A%2F%2Fimage.tmdb.org%2Ft%2Fp%2Fw300%2FhWBRvMSkuSlcTwmL06EfOYcI6d8.jpg",
+          "visibleTags": []
+        },
+        {
+          "title": "Nocturne (2026)",
+          "href": "https://www.1waves.gd/tv/292741-nocturne",
+          "thumbnail": "https://wsrv.nl/?url=https%3A%2F%2Fimage.tmdb.org%2Ft%2Fp%2Fw300%2FnyvXVcPnHEwVmqCdzjjCsu1jqhm.jpg",
+          "visibleTags": []
+        },
+        {
+          "title": "VisionQuest (2026)",
+          "href": "https://www.1waves.gd/tv/213375-visionquest",
+          "thumbnail": "https://wsrv.nl/?url=https%3A%2F%2Fimage.tmdb.org%2Ft%2Fp%2Fw300%2F9GYdl2JK4a8y3WfL3CA4sBPQuTq.jpg",
+          "visibleTags": []
+        },
+        {
+          "title": "12 12 12 (2026)",
+          "href": "https://www.1waves.gd/tv/254630-12-12-12",
+          "thumbnail": "https://wsrv.nl/?url=https%3A%2F%2Fimage.tmdb.org%2Ft%2Fp%2Fw300%2F8q6BvFQuKM1Rud4E9NQDaMGy9EL.jpg",
+          "visibleTags": []
+        },
+        {
+          "title": "Monster: The Lizzie Borden Story (2026)",
+          "href": "https://www.1waves.gd/tv/299939-monster-the-lizzie-borden-story",
+          "thumbnail": "https://wsrv.nl/?url=https%3A%2F%2Fimage.tmdb.org%2Ft%2Fp%2Fw300%2F57XScX1aYtKi1LvHYFQLPUxVhTG.jpg",
+          "visibleTags": []
+        },
+        {
+          "title": "Carrie (2026)",
+          "href": "https://www.1waves.gd/tv/288673-carrie",
+          "thumbnail": "https://wsrv.nl/?url=https%3A%2F%2Fimage.tmdb.org%2Ft%2Fp%2Fw300%2F6mUMquPQBFJGqTACS3Azkwwrx8d.jpg",
+          "visibleTags": []
+        },
+        {
+          "title": "WAR (2026)",
+          "href": "https://www.1waves.gd/tv/298852-war",
+          "thumbnail": "https://wsrv.nl/?url=https%3A%2F%2Fimage.tmdb.org%2Ft%2Fp%2Fw300%2FAtCR5LMuvwepTi1kipKq878Rbuq.jpg",
+          "visibleTags": []
+        },
+        {
+          "title": "East of Eden (2026)",
+          "href": "https://www.1waves.gd/tv/258165-east-of-eden",
+          "thumbnail": "https://wsrv.nl/?url=https%3A%2F%2Fimage.tmdb.org%2Ft%2Fp%2Fw300%2FaxdUor6gLMTrrB1UF4Qfy0TTSyX.jpg",
+          "visibleTags": []
+        },
+        {
+          "title": "Neagley (2026)",
+          "href": "https://www.1waves.gd/tv/273207-neagley",
+          "thumbnail": "https://wsrv.nl/?url=https%3A%2F%2Fimage.tmdb.org%2Ft%2Fp%2Fw300%2FlKOPmO0ah17ogQ9hWg7lSd40kIr.jpg",
+          "visibleTags": []
+        },
+        {
+          "title": "DIG (2026)",
+          "href": "https://www.1waves.gd/tv/290826-dig",
+          "thumbnail": "https://wsrv.nl/?url=https%3A%2F%2Fimage.tmdb.org%2Ft%2Fp%2Fw300%2FeyW6V0R0SzG3BqtYKhlZKGBaUCn.jpg",
+          "visibleTags": []
+        },
+        {
+          "title": "Cupertino (2026)",
+          "href": "https://www.1waves.gd/tv/303630-cupertino",
+          "thumbnail": "https://wsrv.nl/?url=https%3A%2F%2Fimage.tmdb.org%2Ft%2Fp%2Fw300%2F70AhJpOqU2oKyQF2paJA764CSje.jpg",
+          "visibleTags": []
+        },
+        {
+          "title": "Dil Padosi (2026)",
+          "href": "https://www.1waves.gd/tv/338607-dil-padosi",
+          "thumbnail": "https://wsrv.nl/?url=https%3A%2F%2Fimage.tmdb.org%2Ft%2Fp%2Fw300%2Fhl9CVzOP0pRIxAVPZcEPjc0zVC0.jpg",
+          "visibleTags": []
+        }
+      ]
+    }
+  ],
+  "pagination": null
+}

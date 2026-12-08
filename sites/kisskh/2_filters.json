@@ -1,0 +1,78 @@
+{
+  "siteOrigin": "https://kisskh.is",
+  "searchUrlPattern": "https://kisskh.is/search?keyword={query}",
+  "filterParamKeys": [
+    "carousel-list"
+  ],
+  "forms": [],
+  "dropdowns": [],
+  "inputGroups": [],
+  "customDataFilters": [
+    {
+      "name": "carousel-list",
+      "options": [
+        {
+          "label": "Yunchu's Vengeance (2026)",
+          "value": "Yunchu's Vengeance (2026)"
+        },
+        {
+          "label": "The Melody of Love (2026)",
+          "value": "The Melody of Love (2026)"
+        },
+        {
+          "label": "The Remarried Empress",
+          "value": "The Remarried Empress"
+        },
+        {
+          "label": "Shrouding The Heavens",
+          "value": "Shrouding The Heavens"
+        },
+        {
+          "label": "Signal: Part 2",
+          "value": "Signal: Part 2"
+        },
+        {
+          "label": "Desire in Reverie (2026)",
+          "value": "Desire in Reverie (2026)"
+        }
+      ]
+    }
+  ],
+  "totalTagsFound": 6,
+  "tagsAndCategories": [
+    "Yunchu's Vengeance (2026)",
+    "The Melody of Love (2026)",
+    "The Remarried Empress",
+    "Shrouding The Heavens",
+    "Signal: Part 2",
+    "Desire in Reverie (2026)"
+  ],
+  "filterGroups": {
+    "carousel-list": [
+      {
+        "label": "Yunchu's Vengeance (2026)",
+        "value": "Yunchu's Vengeance (2026)"
+      },
+      {
+        "label": "The Melody of Love (2026)",
+        "value": "The Melody of Love (2026)"
+      },
+      {
+        "label": "The Remarried Empress",
+        "value": "The Remarried Empress"
+      },
+      {
+        "label": "Shrouding The Heavens",
+        "value": "Shrouding The Heavens"
+      },
+      {
+        "label": "Signal: Part 2",
+        "value": "Signal: Part 2"
+      },
+      {
+        "label": "Desire in Reverie (2026)",
+        "value": "Desire in Reverie (2026)"
+      }
+    ]
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "pageUrl": "https://reanime.cz/watch/one-piece-xamk74?ep=1&lang=sub",
+  "origin": "https://flixcloud.cc",
+  "referer": "https://flixcloud.cc/",
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:134.0) Gecko/20100101 Firefox/134.0",
+  "cookies": "ID=0804061518044ab6e9f2019d5eeed472; APP_LOCALE=en",
+  "streams": [
+    {
+      "url": "https://fetch8.flixcloud.cc/_v8/2poR4VrIo8cd0xRDxxCs4PPk6MOfUQfp4CkxAdeWiLD9OMSjwtglPvcQ/master.m3u8",
+      "type": "m3u8",
+      "deliveryType": "HLS_SINGLE",
+      "variants": [],
+      "frameUrl": "https://flixcloud.cc/e/t1l0mvvm0a03?v=2&autoPlay=true&skI=false&skO=false&project_r_ts=1796735609647",
+      "headers": {
+        "Referer": "https://flixcloud.cc/",
+        "Origin": "https://flixcloud.cc",
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:134.0) Gecko/20100101 Firefox/134.0"
+      }
+    },
+    {
+      "url": "https://fetch8.flixcloud.cc/_v8/2poR4VrIo8cd0xRDxxCs4JflHJBELVE-w6RxvEkzoCmeXA5GWFZkm7TO/video.m3u8",
+      "type": "m3u8",
+      "deliveryType": "HLS_SINGLE",
+      "variants": [],
+      "frameUrl": "https://flixcloud.cc/e/t1l0mvvm0a03?v=2&autoPlay=true&skI=false&skO=false&project_r_ts=1796735609647",
+      "headers": {
+        "Referer": "https://flixcloud.cc/",
+        "Origin": "https://flixcloud.cc",
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:134.0) Gecko/20100101 Firefox/134.0"
+      }
+    },
+    {
+      "url": "https://fetch8.flixcloud.cc/_v8/2poR4VrIo8cd0xRDxxCs4JflHJBELVE-w6RxvEkzoCmeXA5GWFZkm7TO/audio/native.m3u8",
+      "type": "m3u8",
+      "deliveryType": "HLS_SINGLE",
+      "variants": [],
+      "frameUrl": "https://flixcloud.cc/e/t1l0mvvm0a03?v=2&autoPlay=true&skI=false&skO=false&project_r_ts=1796735609647",
+      "headers": {
+        "Referer": "https://flixcloud.cc/",
+        "Origin": "https://flixcloud.cc",
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:134.0) Gecko/20100101 Firefox/134.0"
+      }
+    }
+  ],
+  "playerControls": {
+    "audioOptions": [],
+    "servers": [],
+    "qualities": []
+  },
+  "streamRequirements": {
+    "supportsMultipleStreams": true,
+    "requiresCookies": true,
+    "cookieNames": [
+      "ID",
+      "APP_LOCALE"
+    ],
+    "requiresReferer": true,
+    "referer": "https://flixcloud.cc/",
+    "origin": "https://flixcloud.cc",
+    "requiresAuthHeader": false,
+    "authHeaders": [],
+    "hasExpiringUrlTokens": false,
+    "storageAuthKeys": []
+  }
+}

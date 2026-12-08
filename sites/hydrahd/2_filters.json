@@ -1,0 +1,31 @@
+{
+  "siteOrigin": "https://hydrahd.org",
+  "searchUrlPattern": "https://hydrahd.org/search?keyword={query}",
+  "filterParamKeys": [],
+  "forms": [
+    {
+      "action": "mailto:contact@hydrahd.org",
+      "method": "post",
+      "inputs": [
+        {
+          "name": "First Name",
+          "type": "text"
+        },
+        {
+          "name": "Last Name",
+          "type": "text"
+        },
+        {
+          "name": "Email",
+          "type": "email"
+        }
+      ]
+    }
+  ],
+  "dropdowns": [],
+  "inputGroups": [],
+  "customDataFilters": [],
+  "totalTagsFound": 0,
+  "tagsAndCategories": [],
+  "filterGroups": {}
+}

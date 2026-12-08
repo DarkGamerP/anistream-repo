@@ -1,0 +1,118 @@
+{
+  "pageUrl": "https://reanime.cz/watch/one-piece-xamk74?ep=1&lang=sub",
+  "iframes": [
+    {
+      "id": "video-player",
+      "src": "https://flixcloud.cc/e/t1l0mvvm0a03?v=2&autoPlay=true&skI=false&skO=false&project_r_ts=1796735609647"
+    }
+  ],
+  "detectedGrids": [
+    {
+      "containerSelector": "div.no-scrollbar > a.episode-grid-stagger",
+      "itemCount": 100,
+      "jsoupSelectors": {
+        "linkSelector": "a.episode-grid-stagger, a[href*='?ep=']",
+        "titleSelector": ".ep-name, .e-dynamic-name, [title]",
+        "image": {
+          "selector": null,
+          "attribute": null,
+          "sampleUrl": null
+        },
+        "visibleTagsSelector": null
+      },
+      "samples": [
+        {
+          "title": "Sub • Dub",
+          "href": "https://reanime.cz/watch/one-piece-xamk74?ep=1",
+          "thumbnail": null,
+          "visibleTags": []
+        },
+        {
+          "title": "Sub • Dub",
+          "href": "https://reanime.cz/watch/one-piece-xamk74?ep=2",
+          "thumbnail": null,
+          "visibleTags": []
+        },
+        {
+          "title": "Sub • Dub",
+          "href": "https://reanime.cz/watch/one-piece-xamk74?ep=3",
+          "thumbnail": null,
+          "visibleTags": []
+        },
+        {
+          "title": "Sub • Dub",
+          "href": "https://reanime.cz/watch/one-piece-xamk74?ep=4",
+          "thumbnail": null,
+          "visibleTags": []
+        },
+        {
+          "title": "Sub • Dub",
+          "href": "https://reanime.cz/watch/one-piece-xamk74?ep=5",
+          "thumbnail": null,
+          "visibleTags": []
+        },
+        {
+          "title": "Sub • Dub",
+          "href": "https://reanime.cz/watch/one-piece-xamk74?ep=6",
+          "thumbnail": null,
+          "visibleTags": []
+        },
+        {
+          "title": "Sub • Dub",
+          "href": "https://reanime.cz/watch/one-piece-xamk74?ep=7",
+          "thumbnail": null,
+          "visibleTags": []
+        },
+        {
+          "title": "Sub • Dub",
+          "href": "https://reanime.cz/watch/one-piece-xamk74?ep=8",
+          "thumbnail": null,
+          "visibleTags": []
+        },
+        {
+          "title": "Sub • Dub",
+          "href": "https://reanime.cz/watch/one-piece-xamk74?ep=9",
+          "thumbnail": null,
+          "visibleTags": []
+        },
+        {
+          "title": "Sub • Dub",
+          "href": "https://reanime.cz/watch/one-piece-xamk74?ep=10",
+          "thumbnail": null,
+          "visibleTags": []
+        },
+        {
+          "title": "Sub • Dub",
+          "href": "https://reanime.cz/watch/one-piece-xamk74?ep=11",
+          "thumbnail": null,
+          "visibleTags": []
+        },
+        {
+          "title": "Sub • Dub",
+          "href": "https://reanime.cz/watch/one-piece-xamk74?ep=12",
+          "thumbnail": null,
+          "visibleTags": []
+        },
+        {
+          "title": "Sub • Dub",
+          "href": "https://reanime.cz/watch/one-piece-xamk74?ep=13",
+          "thumbnail": null,
+          "visibleTags": []
+        },
+        {
+          "title": "Sub • Dub",
+          "href": "https://reanime.cz/watch/one-piece-xamk74?ep=14",
+          "thumbnail": null,
+          "visibleTags": []
+        },
+        {
+          "title": "Sub • Dub",
+          "href": "https://reanime.cz/watch/one-piece-xamk74?ep=15",
+          "thumbnail": null,
+          "visibleTags": []
+        }
+      ]
+    }
+  ],
+  "pagination": null
+}

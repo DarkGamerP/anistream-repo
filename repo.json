@@ -34,7 +34,7 @@
       ],
       "category": "anime",
       "language": "en",
-      "version": 2,
+      "version": 5,
       "enabled": true,
       "iconUrl": "https://hianime.fm/favicon.ico",
       "files": {
@@ -43,6 +43,67 @@
         "watchDom": "sites/hianime/3_watch_dom.json",
         "streams": "sites/hianime/4_streams.json",
         "spaApis": "sites/hianime/5_spa_apis.json"
+      }
+    },
+    {
+      "id": "reanime",
+      "name": "ReAnime",
+      "baseUrl": "https://reanime.to",
+      "mirrors": [
+        "https://reanime.cz",
+        "https://reanime.wtf"
+      ],
+      "category": "anime",
+      "language": "en",
+      "version": 1,
+      "enabled": true,
+      "iconUrl": "https://reanime.to/favicon.ico",
+      "files": {
+        "searchDom": "sites/reanime/1_search_dom.json",
+        "filters": "sites/reanime/2_filters.json",
+        "watchDom": "sites/reanime/3_watch_dom.json",
+        "streams": "sites/reanime/4_streams.json",
+        "spaApis": "sites/reanime/5_spa_apis.json"
+      }
+    },
+    {
+      "id": "1waves",
+      "name": "1Waves",
+      "baseUrl": "https://www.1waves.gd",
+      "mirrors": [
+        "https://1waves.gd"
+      ],
+      "category": "anime",
+      "language": "en",
+      "version": 1,
+      "enabled": true,
+      "iconUrl": "https://www.1waves.gd/favicon.ico",
+      "files": {
+        "searchDom": "sites/1waves/1_search_dom.json",
+        "filters": "sites/1waves/2_filters.json",
+        "watchDom": "sites/1waves/3_watch_dom.json",
+        "streams": "sites/1waves/4_streams.json",
+        "spaApis": "sites/1waves/5_spa_apis.json"
+      }
+    },
+    {
+      "id": "hanime",
+      "name": "Hanime",
+      "baseUrl": "https://hanime.tv",
+      "mirrors": [
+        "https://hanime1.me"
+      ],
+      "category": "anime",
+      "language": "en",
+      "version": 1,
+      "enabled": true,
+      "iconUrl": "https://hanime.tv/favicon.ico",
+      "files": {
+        "searchDom": "sites/hanime/1_search_dom.json",
+        "filters": "sites/hanime/2_filters.json",
+        "watchDom": "sites/hanime/3_watch_dom.json",
+        "streams": "sites/hanime/4_streams.json",
+        "spaApis": "sites/hanime/5_spa_apis.json"
       }
     }
   ]

@@ -1,0 +1,51 @@
+{
+  "pageUrl": "https://hanime.tv/videos/hentai/shounen-ga-otona-ni-natta-natsu-4",
+  "origin": "https://hanime.tv",
+  "referer": "https://cdn.banhq.com/html/7/3/731af6f5119b81e94d765b9c0a641251.html",
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:134.0) Gecko/20100101 Firefox/134.0",
+  "cookies": "",
+  "streams": [
+    {
+      "url": "https://cdn.banhq.com/mp4/e/2/e222aca3de50a20feacfeba5d4f4a55e.mp4",
+      "type": "mp4",
+      "deliveryType": "MP4",
+      "variants": [],
+      "frameUrl": "https://cdn.banhq.com/html/7/3/731af6f5119b81e94d765b9c0a641251.html",
+      "headers": {
+        "Referer": "https://cdn.banhq.com/html/7/3/731af6f5119b81e94d765b9c0a641251.html",
+        "Origin": "",
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:134.0) Gecko/20100101 Firefox/134.0"
+      }
+    }
+  ],
+  "playerControls": {
+    "audioOptions": [],
+    "servers": [],
+    "qualities": [
+      {
+        "label": "720p"
+      },
+      {
+        "label": "1080p"
+      },
+      {
+        "label": "480p"
+      },
+      {
+        "label": "360p"
+      }
+    ]
+  },
+  "streamRequirements": {
+    "supportsMultipleStreams": false,
+    "requiresCookies": false,
+    "cookieNames": [],
+    "requiresReferer": true,
+    "referer": "https://cdn.banhq.com/html/7/3/731af6f5119b81e94d765b9c0a641251.html",
+    "origin": "",
+    "requiresAuthHeader": false,
+    "authHeaders": [],
+    "hasExpiringUrlTokens": false,
+    "storageAuthKeys": []
+  }
+}

@@ -6,11 +6,67 @@ const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:134.0) Gecko/20100101 F
 const AD_HOSTS = [
   'doubleclick.net', 'googlesyndication.com', 'adservice.google', 'acscdn.com',
   'popads.net', 'popcash.net', 'exoclick.com', 'trafficjunky', 'propellerads',
-  'mc.yandex.ru', 'yandex', 'taboola', 'outbrain'
+  'monetag', 'propush', 'notix', 'adsterra', 'hilltopads', 'onclicka',
+  'galaksion', 'richads', 'evadav', 'tsyndicate', 'realsrv', 'juicyads',
+  'mgid', 'revcontent', 'taboola', 'outbrain', 'mc.yandex.ru', 'yandex',
+  'in-page-push', 'pushnami', 'izooto', 'onesignal',
+  'chankwalliesowenia', 'nappyonsetstiffness', 'vinnyvower', 'unfetedaloofly'
 ];
+const AD_PATH_RE = /\/(popunder|in-page-push|push-worker|sw-check-permissions|ads\/|adserver|vast|vpaid)/i;
+const DISPOSABLE_TLD_RE = /\.(cfd|cyou|click|buzz|monster|rest|bar|cam|icu)$/i;
+const SAFE_CDN = ['cloudflare', 'jsdelivr', 'unpkg', 'googleapis', 'gstatic', 'jquery', 'jwplayer', 'hls', 'vidsrc', 'megacloud', 'zokoanime', 'strm.cx'];
+const ADBLOCK_LIST_URL = 'https://pgl.yoyo.org/adservers/serverlist.php?hostformat=plain&showintro=0&mimetype=plaintext';
+const ADBLOCK_CACHE_PATH = path.resolve('.adblock-hosts.txt');
 const FATAL = ['Target page, context or browser has been closed', 'NS_ERROR_CONNECTION_RESET'];
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-const isAd = (u) => AD_HOSTS.some((h) => u.toLowerCase().includes(h));
+let AD_HOST_SET = new Set();
+
+async function loadAdBlockSet() {
+  const maxAgeMs = 7 * 24 * 60 * 60 * 1000;
+  let text = '';
+  try {
+    const stale = !fs.existsSync(ADBLOCK_CACHE_PATH) || (Date.now() - fs.statSync(ADBLOCK_CACHE_PATH).mtimeMs > maxAgeMs);
+    if (stale) {
+      const res = await fetch(ADBLOCK_LIST_URL, { signal: AbortSignal.timeout(10000) });
+      if (res.ok) {
+        text = await res.text();
+        fs.writeFileSync(ADBLOCK_CACHE_PATH, text);
+      }
+    }
+    if (!text && fs.existsSync(ADBLOCK_CACHE_PATH)) text = fs.readFileSync(ADBLOCK_CACHE_PATH, 'utf8');
+  } catch {
+    if (fs.existsSync(ADBLOCK_CACHE_PATH)) text = fs.readFileSync(ADBLOCK_CACHE_PATH, 'utf8');
+  }
+  const set = new Set();
+  for (const line of text.split(/\r?\n/)) {
+    const h = line.trim().toLowerCase();
+    if (h && !h.startsWith('#')) set.add(h);
+  }
+  return set;
+}
+
+function hostInSet(host) {
+  let h = host.toLowerCase();
+  while (h) {
+    if (AD_HOST_SET.has(h)) return true;
+    const dot = h.indexOf('.');
+    if (dot < 0) break;
+    h = h.slice(dot + 1);
+  }
+  return false;
+}
+
+const isAd = (u, resourceType = '', siteHost = '') => {
+  const lower = u.toLowerCase();
+  if (AD_HOSTS.some((h) => lower.includes(h)) || AD_PATH_RE.test(lower)) return true;
+  let host = '';
+  try { host = new URL(u).hostname.toLowerCase(); } catch { return false; }
+  if (host && hostInSet(host)) return true;
+  if (resourceType === 'script' && host && siteHost && host !== siteHost && !host.endsWith('.' + siteHost)) {
+    if (DISPOSABLE_TLD_RE.test(host) && !SAFE_CDN.some((c) => host.includes(c))) return true;
+  }
+  return false;
+};
 const writeJson = (p, d) => fs.writeFileSync(p, JSON.stringify(d, null, 2));
 
 const targets = JSON.parse(fs.readFileSync('targets.json', 'utf8'));
@@ -19,11 +75,21 @@ const repo = fs.existsSync(repoPath)
   ? JSON.parse(fs.readFileSync(repoPath, 'utf8'))
   : { repoId: 'anistream-personal-repo', name: 'AniStream Personal Sites', author: 'your-github-username', version: 1, updatedAt: '', sites: [] };
 
-async function newContext(browser) {
-  const context = await browser.newContext({ userAgent: UA, viewport: { width: 1366, height: 900 } });
-  await context.addInitScript(() => { window.open = () => null; });
+async function newContext(browser, siteHost = '') {
+  const context = await browser.newContext({ userAgent: UA, viewport: { width: 1366, height: 900 }, permissions: [] });
+  await context.addInitScript(() => {
+    window.open = () => null;
+    if (window.Notification) {
+      Object.defineProperty(Notification, 'permission', { get: () => 'denied' });
+      Notification.requestPermission = () => Promise.resolve('denied');
+    }
+    if (navigator.serviceWorker) {
+      navigator.serviceWorker.register = () => Promise.reject(new Error('Blocked by adshield'));
+    }
+  });
   await context.route('**/*', (route) => {
-    if (isAd(route.request().url())) return route.abort().catch(() => {});
+    const req = route.request();
+    if (isAd(req.url(), req.resourceType(), siteHost)) return route.abort().catch(() => {});
     return route.continue().catch(() => {});
   });
   return context;
@@ -34,13 +100,16 @@ async function openWithMirrorFallback(browser, site, targetPath = '') {
   for (const base of bases) {
     const clean = base.replace(/\/$/, '');
     const url = clean + targetPath;
+    let siteHost = '';
+    try { siteHost = new URL(clean).hostname.toLowerCase(); } catch { /* ignore */ }
     let context;
     try {
-      context = await newContext(browser);
+      context = await newContext(browser, siteHost);
       const page = await context.newPage();
       context.on('page', (popup) => { if (popup !== page) popup.close().catch(() => {}); });
       const resp = await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 25000 });
       if (resp && resp.status() >= 400) throw new Error(`HTTP ${resp.status()}`);
+      await page.waitForLoadState('networkidle', { timeout: 8000 }).catch(() => {});
       console.log(`  OK ${url}`);
       return { context, page, baseUrl: clean };
     } catch (e) {
@@ -52,6 +121,32 @@ async function openWithMirrorFallback(browser, site, targetPath = '') {
   return null;
 }
 
+async function clearAdOverlays(page) {
+  await page.evaluate(() => {
+    const vw = window.innerWidth || 1366;
+    const vh = window.innerHeight || 900;
+    const BAD_TXT = /("Allow"\s+in\s+order\s+to\s+continue|click\s+allow|disable\s+adblock|download\s+apk)/i;
+    for (const el of [...document.body.querySelectorAll('*')]) {
+      if (!el.isConnected || el === document.body) continue;
+      const txt = (el.textContent || '').trim();
+      if (txt.length < 300 && BAD_TXT.test(txt) && !el.querySelector('video, iframe')) {
+        const st = getComputedStyle(el);
+        if (st.position === 'fixed' || st.position === 'absolute') { el.remove(); continue; }
+      }
+      const st = getComputedStyle(el);
+      if (st.position !== 'fixed' && st.position !== 'absolute') continue;
+      const z = parseInt(st.zIndex, 10) || 0;
+      if (z < 50 && st.opacity !== '0') continue;
+      const r = el.getBoundingClientRect();
+      if (r.width >= vw * 0.75 && r.height >= vh * 0.75 && !el.querySelector('video, iframe, input, a[href]')) {
+        el.remove();
+      }
+    }
+    document.body.style.overflow = 'auto';
+    document.documentElement.style.overflow = 'auto';
+  }).catch(() => {});
+}
+
 async function lazyScroll(page) {
   await page.waitForSelector('img', { timeout: 8000 }).catch(() => {});
   for (let i = 0; i < 3; i++) {
@@ -60,13 +155,19 @@ async function lazyScroll(page) {
   }
   await sleep(3500);
   await page.evaluate(() => window.scrollTo(0, 0)).catch(() => {});
+  await clearAdOverlays(page);
 }
 
 // ---------- in-page analyzers ----------
 function discoverCatalogLinks() {
   const BAD = /\/(w2g|watch2gether|random|news|community|discord|contact|login|register|signup|dmca|terms|privacy|donate|android-app|ios-app|faq|about)(\/|$|\?)/i;
-  const rules = [[/\/filter(\/|\?|$)/i, 10], [/\/browse(\/|\?|$)/i, 9], [/\/catalog(\/|\?|$)/i, 7], [/\/az-list(\/|\?|$)/i, 6],
-    [/\/anime(\/|\?|$)/i, 5], [/\/series(\/|\?|$)/i, 4], [/\/movies?(\/|\?|$)/i, 4], [/\/search(\/|\?|$)/i, 3]];
+  const rules = [
+    [/\/filter(\/|\?|$)/i, 10], [/\/browse(\/|\?|$)/i, 9], [/\/explore(\/|\?|$)/i, 8],
+    [/\/catalog(\/|\?|$)/i, 7], [/\/list(\/|\?|$)/i, 7],
+    [/\/drama(\/|\?|$)/i, 6], [/\/series(\/|\?|$)/i, 6], [/\/shows?(\/|\?|$)/i, 6],
+    [/\/movies?(\/|\?|$)/i, 5], [/\/anime(\/|\?|$)/i, 5], [/\/tv(\/|\?|$)/i, 5],
+    [/\/search(\/|\?|$)/i, 3], [/\/az-list(\/|\?|$)/i, 2]
+  ];
   const best = new Map();
   document.querySelectorAll('a[href]').forEach((a) => {
     let u;
@@ -77,7 +178,7 @@ function discoverCatalogLinks() {
     if (!score) return;
     const depth = u.pathname.split('/').filter(Boolean).length;
     if (depth > 2) score -= 3;
-    if (depth === 2 && !/filter|browse|catalog|az-list/.test(u.pathname)) score -= 2;
+    if (depth === 2 && !/filter|browse|catalog|az-list|explore|drama|series|movies|shows/.test(u.pathname)) score -= 2;
     if (!best.has(u.href) || best.get(u.href) < score) best.set(u.href, score);
   });
   return [...best.entries()].map(([href, score]) => ({ href, score })).sort((a, b) => b.score - a.score).slice(0, 8);
@@ -105,7 +206,8 @@ function analyzeGrid(lazyAttr) {
     if (BAD_PATH.test(u.pathname) || (u.origin !== location.origin && BAD_HOST.test(u.host))) return false;
     return !BAD_TEXT.test(a.textContent.trim());
   };
-  const okClass = (c) => /^[a-zA-Z][\w-]*$/.test(c) && c.length <= 28 && !/\d{3,}/.test(c) && !/^(active|show|hide|lazyload|lazyloaded|loaded|swiper-slide.*)$/.test(c);
+  const TW_UTIL = /^(flex|grid|block|inline|hidden|relative|absolute|fixed|sticky|group|peer|rounded|overflow|cursor|transition|duration|ease|shadow|border|bg|text|font|leading|tracking|space|gap|col|row|items|justify|self|place|z|opacity|scale|hover|focus|w|h|min|max|p|px|py|pt|pb|pl|pr|m|mx|my|mt|mb|ml|mr)(-.*)?$/;
+  const okClass = (c) => /^[a-zA-Z][\w-]*$/.test(c) && !/[:\[\]\/]/.test(c) && c.length <= 28 && !/\d{3,}/.test(c) && !TW_UTIL.test(c) && !/^(active|show|hide|lazyload|lazyloaded|loaded|swiper-slide.*)$/.test(c);
   const sel = (el) => {
     const c = [...el.classList].find(okClass);
     return el.tagName.toLowerCase() + (c ? '.' + c : '');
@@ -119,13 +221,21 @@ function analyzeGrid(lazyAttr) {
   const hasS2img = (el) => !!el.querySelector('img');
   const hasS3 = (el) => !!bgOf(el) || !!el.querySelector('[style*="background-image"]');
   const hasS4 = (el) => !!el.querySelector('picture source[srcset], picture source[data-srcset]');
-  const isCardTag = (el) => el.matches('div.flw-item, article, li, div[class*="item"], div[class*="card"]');
+  const isCardTag = (el) => el.matches('div.flw-item, article, li, figure, mat-grid-tile, div[class*="item"], div[class*="card"], div[class*="poster"], div[class*="movie"], div[class*="drama"], div[class*="show"], div[class*="video"], div[class*="tile"]');
   const linkOf = (el) => (el.tagName === 'A' ? el : [...el.querySelectorAll('a[href]')].find(goodLink));
+  const hasMediaSlug = (a) => {
+    try {
+      const p = new URL(a.getAttribute('href'), location.href).pathname.replace(/\/+$/, '');
+      return p.length > 1 && !BAD_PATH.test(p) && /[a-z0-9]{2,}/i.test(p.split('/').pop() || '');
+    } catch { return false; }
+  };
+  const isPlainSib = (el) => el.matches('div, a, article, li, figure');
   const strategies = [
     { id: 1, ok: (el) => hasS1(el) && goodLink(el) },
     { id: 2, ok: (el) => isCardTag(el) && hasS2img(el) && !!linkOf(el) && goodLink(linkOf(el)) },
     { id: 3, ok: (el) => hasS3(el) && !!linkOf(el) && goodLink(linkOf(el)) },
-    { id: 4, ok: (el) => hasS4(el) && !!linkOf(el) && goodLink(linkOf(el)) }
+    { id: 4, ok: (el) => hasS4(el) && !!linkOf(el) && goodLink(linkOf(el)) },
+    { id: 5, ok: (el) => isPlainSib(el) && (hasS2img(el) || hasS3(el)) && !!linkOf(el) && goodLink(linkOf(el)) && hasMediaSlug(linkOf(el)) }
   ];
   const seeds = [...document.querySelectorAll('img, [style*="background-image"], picture')].filter((e) => !inChrome(e));
   let best = null;
@@ -145,8 +255,8 @@ function analyzeGrid(lazyAttr) {
     for (const [parent, pm] of groups) {
       for (const [key, set] of pm) {
         const items = [...set].filter((e) => sel(e) === key);
-        if (items.length < 6) continue;
-        const score = items.length + (st.id === 2 ? 0.5 : 0) + (key.includes('flw-item') ? 1 : 0);
+        if (items.length < 4) continue;
+        const score = items.length + (st.id === 2 ? 0.5 : 0) + (st.id === 5 ? -0.2 : 0) + (key.includes('flw-item') ? 1 : 0);
         if (!best || score > best.score) best = { score, items, key, parent, strat: st.id };
       }
     }
@@ -290,18 +400,24 @@ function analyzeFilters() {
 }
 
 function pageState() {
-  const hasEps = !!document.querySelector('div.ss-list a.ssl-item, .ss-list a.ep-item, a[data-number], a[href*="?ep="], button[id*="base-ui"]');
+  const hasEps = !!document.querySelector('div.ss-list a.ssl-item, .ss-list a.ep-item, a[data-number], a[href*="?ep="], a[href*="/episode"], [class*="episode"] a, [class*="episode"] button, button[data-ep], button[id*="base-ui"]');
   const hasPlayer = !!document.querySelector('iframe#iframe-embed, #player iframe, video');
-  const cta = document.querySelector('a[href*="/watch/"], a.btn-play, a[href*="ep="]') ||
+  const cta = document.querySelector('a[href*="/watch/"], a[href*="/episode"], a[href*="/play/"], a.btn-play, a[href*="ep="], [class*="episode"] a') ||
     [...document.querySelectorAll('a[href]')].find((a) => /^\s*watch( now)?\s*$/i.test(a.textContent));
-  return { isWatch: /\/watch\//i.test(location.pathname) || /[?&]ep=\d+/i.test(location.search), hasEps, hasPlayer, cta: cta ? new URL(cta.getAttribute('href'), location.href).href : null };
+  const btnCta = !cta && !!document.querySelector('[class*="episode"] button, button[data-ep], button.btn-play');
+  const isWatch = /\/(watch|episode|play|movie|tv)\b/i.test(location.pathname) || /[?&](ep|episode|id)=\d+/i.test(location.search);
+  return { isWatch, hasEps, hasPlayer, cta: cta ? new URL(cta.getAttribute('href'), location.href).href : null, btnCta };
 }
 
 function analyzeWatch() {
   const abs = (u) => { try { return u ? new URL(u, location.href).href : ''; } catch { return u || ''; } };
   const okClass = (c) => /^[a-zA-Z][\w-]*$/.test(c) && c.length <= 28 && !/\d{3,}/.test(c);
   const sel = (el) => el.tagName.toLowerCase() + (([...el.classList].find(okClass)) ? '.' + [...el.classList].find(okClass) : '');
-  const cands = ['div.ss-list > a.ssl-item', '.ss-list a.ep-item', 'a[data-number]', 'a[href*="?ep="]', "button[id*='base-ui']"];
+  const cands = [
+    'div.ss-list > a.ssl-item', '.ss-list a.ep-item', 'a[data-number]', 'a[href*="?ep="]',
+    'a[href*="/episode"]', '[class*="episode"] a', '[class*="episode"] button',
+    'button[data-ep]', "button[id*='base-ui']"
+  ];
   let epSel = null; let els = [];
   for (const c of cands) { els = [...document.querySelectorAll(c)].filter((e) => !e.closest('header, nav, footer')); if (els.length) { epSel = c; break; } }
   const grids = [];
@@ -402,7 +518,7 @@ async function extractSite(browser, site) {
     context.on('request', (req) => {
       const u = req.url();
       if (isAd(u) || /\.(ts|m4s)(\?|$)/i.test(u)) return;
-      if (/\.(m3u8|mpd|mp4)(\?|$)/i.test(u) && !streams.some((s) => s.url === u)) {
+      if ((/\.(m3u8|mpd|mp4)(\?|$)/i.test(u) || /\/(manifest|playlist)(\?|$|\.)/i.test(u)) && !streams.some((s) => s.url === u)) {
         streams.push({ url: u, headers: req.headers(), frameUrl: req.frame()?.url() || '' });
       }
     });
@@ -427,7 +543,11 @@ async function extractSite(browser, site) {
       await page.waitForLoadState('load', { timeout: 8000 }).catch(() => {});
       const target = await discoverCatalogUrl(page, baseUrl);
       if (target !== page.url()) {
-        try { await page.goto(target, { waitUntil: 'domcontentloaded', timeout: 25000 }); landing = target; }
+        try {
+          await page.goto(target, { waitUntil: 'domcontentloaded', timeout: 25000 });
+          await page.waitForLoadState('networkidle', { timeout: 8000 }).catch(() => {});
+          landing = target;
+        }
         catch (e) { console.log(`  catalog nav failed: ${String(e.message).split('\n')[0]}`); }
       }
     }
@@ -437,6 +557,7 @@ async function extractSite(browser, site) {
     if (!grid.detectedGrids?.length && page.url().replace(/\/$/, '') !== baseUrl) {
       console.log('  no grid on catalog page, falling back to baseUrl');
       await page.goto(baseUrl, { waitUntil: 'domcontentloaded', timeout: 25000 }).catch(() => {});
+      await page.waitForLoadState('networkidle', { timeout: 8000 }).catch(() => {});
       const lazyAttr2 = await page.evaluate(detectLazyImgAttr).catch(() => 'src');
       await lazyScroll(page);
       grid = await page.evaluate(analyzeGrid, lazyAttr2).catch(() => grid);
@@ -465,21 +586,31 @@ async function extractSite(browser, site) {
     if (watchUrl) {
       try {
         await page.goto(watchUrl, { waitUntil: 'domcontentloaded', timeout: 25000 });
+        await page.waitForLoadState('networkidle', { timeout: 8000 }).catch(() => {});
         await sleep(2500);
         const st = await page.evaluate(pageState).catch(() => ({}));
-        if (!st.isWatch && st.cta && st.cta !== page.url()) {
-          console.log(`  two-hop -> ${st.cta}`);
-          await page.goto(st.cta, { waitUntil: 'domcontentloaded', timeout: 25000 });
+        if (!st.isWatch && !st.hasPlayer && !streams.length) {
+          if (st.cta && st.cta !== page.url()) {
+            console.log(`  two-hop -> ${st.cta}`);
+            await page.goto(st.cta, { waitUntil: 'domcontentloaded', timeout: 25000 });
+            await page.waitForLoadState('networkidle', { timeout: 8000 }).catch(() => {});
+          } else if (st.btnCta) {
+            await clearAdOverlays(page);
+            await page.locator('[class*="episode"] button, button[data-ep], button.btn-play').first().click({ timeout: 3000 }).catch(() => {});
+            await page.waitForLoadState('networkidle', { timeout: 8000 }).catch(() => {});
+          }
         }
-        await page.waitForSelector("div.ss-list a.ssl-item, .ss-list a.ep-item, a[data-number], a[href*='?ep='], button[id*='base-ui']", { timeout: 6000 }).catch(() => {});
+        await page.waitForSelector("div.ss-list a.ssl-item, .ss-list a.ep-item, a[data-number], a[href*='?ep='], a[href*='/episode'], [class*='episode'] a, [class*='episode'] button, button[data-ep], button[id*='base-ui']", { timeout: 6000 }).catch(() => {});
         await sleep(2000);
+        await clearAdOverlays(page);
         watchUrl = page.url();
         watch = await page.evaluate(analyzeWatch).catch(() => watch);
         controls = await page.evaluate(analyzeControls).catch(() => controls);
         const waitStream = async (ms) => { const t = Date.now(); while (Date.now() - t < ms && !streams.length) await sleep(250); };
         await waitStream(4000);
         if (!streams.length) {
-          for (const s of ['.servers-sub .server-item', '[data-server-id]', '.play-btn', 'button[class*="play"]']) {
+          for (const s of ['.servers-sub .server-item', '[data-server-id]', '[class*="server"] button', '.play-btn', 'button[class*="play"]', 'video']) {
+            await clearAdOverlays(page);
             await page.locator(s).first().click({ timeout: 2000 }).catch(() => {});
             for (const fr of page.frames()) await fr.locator('button[class*="play"], .play-btn, video').first().click({ timeout: 1000 }).catch(() => {});
             await waitStream(2500);
@@ -533,33 +664,92 @@ async function extractSite(browser, site) {
     });
 
     writeJson(path.join(siteDir, '5_spa_apis.json'), { capturedApis: apis });
+
+    const cardsCount = grid.detectedGrids?.[0]?.samples?.length || 0;
+    const filterGroupsCount = Object.keys(f?.filterGroups || {}).length;
+    const episodesCount = watch.detectedGrids?.[0]?.itemCount || 0;
+    const iframesCount = watch.iframes?.length || 0;
+    const streamsCount = outStreams.length;
+    const apisCount = apis.length;
+    const status = cardsCount >= 4 && (streamsCount > 0 || episodesCount > 0 || iframesCount > 0)
+      ? 'WORKING'
+      : (cardsCount >= 4 ? 'CATALOG_ONLY' : 'BROKEN');
+
+    const idx = repo.sites.findIndex((s) => s.id === site.id);
+    if (status === 'BROKEN') {
+      if (idx >= 0) repo.sites.splice(idx, 1);
+    } else {
+      const mirrors = [site.baseUrl, ...(site.mirrors || [])].map((u) => u.replace(/\/$/, '')).filter((u, i, a) => u !== baseUrl && a.indexOf(u) === i);
+      const entry = {
+        id: site.id, name: site.name, baseUrl, mirrors,
+        category: 'anime', language: 'en', version: 1, enabled: true, iconUrl: `${baseUrl}/favicon.ico`,
+        files: {
+          searchDom: `sites/${site.id}/1_search_dom.json`, filters: `sites/${site.id}/2_filters.json`,
+          watchDom: `sites/${site.id}/3_watch_dom.json`, streams: `sites/${site.id}/4_streams.json`, spaApis: `sites/${site.id}/5_spa_apis.json`
+        }
+      };
+      if (idx >= 0) repo.sites[idx] = { ...repo.sites[idx], ...entry, version: (repo.sites[idx].version || 1) + 1 };
+      else repo.sites.push(entry);
+    }
+    repo.updatedAt = new Date().toISOString().slice(0, 10);
+    writeJson(repoPath, repo);
+
+    return {
+      id: site.id, name: site.name, status, resolvedUrl: baseUrl,
+      cardsCount, filterGroupsCount, episodesCount, streamsCount, apisCount,
+      error: status === 'BROKEN' ? 'insufficient cards (<4)' : null
+    };
   } finally {
     await context.close().catch(() => {});
   }
-
-  const mirrors = [site.baseUrl, ...(site.mirrors || [])].map((u) => u.replace(/\/$/, '')).filter((u, i, a) => u !== baseUrl && a.indexOf(u) === i);
-  const entry = {
-    id: site.id, name: site.name, baseUrl, mirrors,
-    category: 'anime', language: 'en', version: 1, enabled: true, iconUrl: `${baseUrl}/favicon.ico`,
-    files: {
-      searchDom: `sites/${site.id}/1_search_dom.json`, filters: `sites/${site.id}/2_filters.json`,
-      watchDom: `sites/${site.id}/3_watch_dom.json`, streams: `sites/${site.id}/4_streams.json`, spaApis: `sites/${site.id}/5_spa_apis.json`
-    }
-  };
-  const idx = repo.sites.findIndex((s) => s.id === site.id);
-  if (idx >= 0) repo.sites[idx] = { ...repo.sites[idx], ...entry, version: (repo.sites[idx].version || 1) + 1 }; else repo.sites.push(entry);
-  repo.updatedAt = new Date().toISOString().slice(0, 10);
-  writeJson(repoPath, repo);
 }
 
-const browser = await firefox.launch({ headless: false });
+AD_HOST_SET = await loadAdBlockSet();
+const browser = await firefox.launch({
+  headless: false,
+  firefoxUserPrefs: {
+    'network.trr.mode': 3,
+    'network.trr.uri': 'https://cloudflare-dns.com/dns-query',
+    'network.trr.bootstrapAddress': '1.1.1.1',
+    'dom.disable_open_during_load': true
+  }
+});
+const results = [];
 for (const site of targets) {
   console.log(`\n=== Extracting ${site.name} ===`);
   try {
-    await extractSite(browser, site);
-    console.log(`  done: sites/${site.id}/`);
+    const res = await extractSite(browser, site);
+    results.push(res);
+    console.log(`  [${res.status}] sites/${site.id}/ (cards=${res.cardsCount}, eps=${res.episodesCount}, streams=${res.streamsCount})`);
   } catch (e) {
-    console.log(`  FAILED ${site.name}: ${String(e.message || e).split('\n')[0]} - continuing`);
+    const err = String(e.message || e).split('\n')[0];
+    console.log(`  [BROKEN] ${site.name}: ${err} - continuing`);
+    const idx = repo.sites.findIndex((s) => s.id === site.id);
+    if (idx >= 0) {
+      repo.sites.splice(idx, 1);
+      repo.updatedAt = new Date().toISOString().slice(0, 10);
+      writeJson(repoPath, repo);
+    }
+    results.push({
+      id: site.id, name: site.name, status: 'BROKEN', resolvedUrl: null,
+      cardsCount: 0, filterGroupsCount: 0, episodesCount: 0, streamsCount: 0, apisCount: 0, error: err
+    });
   }
 }
 await browser.close().catch(() => {});
+
+const report = {
+  generatedAt: new Date().toISOString(),
+  summary: {
+    total: results.length,
+    working: results.filter((r) => r.status === 'WORKING').length,
+    catalogOnly: results.filter((r) => r.status === 'CATALOG_ONLY').length,
+    broken: results.filter((r) => r.status === 'BROKEN').length
+  },
+  results
+};
+writeJson(path.resolve('extraction-report.json'), report);
+console.log('\n=== EXTRACTION SUMMARY ===');
+console.table(results.map(({ id, name, status, cardsCount, filterGroupsCount, episodesCount, streamsCount, apisCount }) => ({
+  id, name, status, cards: cardsCount, filters: filterGroupsCount, eps: episodesCount, streams: streamsCount, apis: apisCount
+})));
