@@ -1,18 +1,21 @@
 {
-  "pageUrl": "https://hianime.fm/filter?sort=default",
+  "pageUrl": "https://hianime.fm/browse?sort=popularity",
   "iframes": [],
   "detectedGrids": [
     {
       "containerSelector": "div.flw-item",
       "itemCount": 30,
-      "linkSelector": "h3.film-name a, .film-name a, a.film-poster-ahref, h3 a, a[href]",
-      "titleSelector": "h3.film-name a, .film-name a, .dynamic-name, h3, a[href]",
-      "image": {
-        "selector": "img.film-poster-img, img",
-        "attribute": "src",
-        "sampleUrl": "https://cdn.anipixcdn.co/thumbnail/7f6ffaa6bb0b408017b62254211691b5.jpg"
+      "strategy": 2,
+      "jsoupSelectors": {
+        "linkSelector": "h3.film-name a, .film-name a, a.film-poster-ahref, h3 a, a[class*=\"poster\"]",
+        "titleSelector": "h3.film-name a, .film-name a, .dynamic-name, .film-name, h3 a, h3, [class*='name']",
+        "image": {
+          "selector": "img.film-poster-img, img",
+          "attribute": "src",
+          "sampleUrl": "https://cdn.anipixcdn.co/thumbnail/7f6ffaa6bb0b408017b62254211691b5.jpg"
+        },
+        "visibleTagsSelector": ".tick-sub, .tick-dub, .tick-eps, .tick-item, .fdi-item"
       },
-      "visibleTagsSelector": ".tick-sub, .tick-dub, .tick-eps, .fdi-item, .tick-item",
       "samples": [
         {
           "title": "Attack on Titan",
@@ -197,5 +200,5 @@
       ]
     }
   ],
-  "pagination": "https://hianime.fm/filter?sort=default&page=2"
+  "pagination": "https://hianime.fm/browse?sort=popularity&page=2"
 }
