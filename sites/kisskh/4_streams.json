@@ -1,27 +1,73 @@
 {
-  "pageUrl": "",
-  "origin": "https://kisskh.is",
-  "referer": "",
-  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:134.0) Gecko/20100101 Firefox/134.0",
-  "cookies": "g_state={\"i_l\":1,\"i_ll\":1796876733202,\"i_b\":\"p30RbZUhXl+F3c9fdte6MXBjIlY1mZaeFFs4cEfWi94\",\"i_e\":{\"enable_itp_optimization\":24},\"i_et\":1796876733202}",
-  "streams": [],
+  "pageUrl": "https://spankbang.party/a56ld/video/vixen+fiery+hot+co+workers+ella+hughes+and+audrey+reid+fuck+2+guys+together+in+hotel+room+group+sex",
+  "origin": "https://xnxx.health",
+  "referer": "https://xnxx.health/",
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:162.0) Gecko/20100101 Firefox/162.0",
+  "cookies": "coc=IN; cor=MH; coe=ww; cookie_consent=eyJ1dWlkIjogIjA1ZGExZWVkLWJhYzQtNGNiOC05ZjQ1LTljYTM0NTg0NmQ1NyIsICJ0aW1lc3RhbXAiOiAxNzk2NzE0OTQ1LCAiY2F0ZWdvcmllcyI6IHsiZXNzZW50aWFsIjogdHJ1ZSwgImZ1bmN0aW9uYWwiOiBmYWxzZSwgImFuYWx5dGljcyI6IGZhbHNlLCAidGFyZ2V0aW5nIjogZmFsc2V9LCAidmVyc2lvbiI6ICIiLCAidXNlcl9pZCI6IDB9; cookie_consent_required=0; show_cookie_consent_modal=0; cfc_ok=00|2|ww|spankbang|master|0; sb_session=.eJxFzMsOgyAQQNF_mXVJwKFU_BnDY2xJwyMIxsb477Wr7u-5B8yFajSJUoOp1U43eFazhfaZXc7vQDCB54iLFZZJlHcmNR-ZUU4xXLTxOAirHhb-rpLLMVLypoWc5uCvRdxfiKtvTBjSnfORl5UJV9Q-9Iv2lSpMB_xafp5fitYwmg.axow6w.2heVWHG1oC5sSSoqcRgmgHVgpPY; media_layout=six-col; age_pass=1; age_pass=1; av=simple:False:True; backend_version=main; preroll_skip=1",
+  "streams": [
+    {
+      "url": "https://s28.bigcdn.cc/pubs/6b1a2f85baf841.25715002/1080.mp4",
+      "type": "MEDIA_STREAM",
+      "frameId": 34359738389,
+      "method": "GET",
+      "headers": {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:162.0) Gecko/20100101 Firefox/162.0",
+        "Referer": "https://mydaddy.cc/"
+      },
+      "deliveryType": "DIRECT_FILE"
+    }
+  ],
   "playerControls": {
     "audioOptions": [],
     "servers": [],
-    "qualities": []
+    "qualities": [
+      {
+        "label": "1080p"
+      },
+      {
+        "label": "720p"
+      },
+      {
+        "label": "480p"
+      },
+      {
+        "label": "240p"
+      },
+      {
+        "label": "Auto"
+      }
+    ]
   },
   "streamRequirements": {
-    "supportsMultipleStreams": false,
+    "supportsMultipleStreams": true,
     "requiresCookies": true,
     "cookieNames": [
-      "g_state"
+      "coc",
+      "cor",
+      "coe",
+      "cookie_consent",
+      "cookie_consent_required",
+      "show_cookie_consent_modal",
+      "cfc_ok",
+      "sb_session",
+      "media_layout",
+      "age_pass",
+      "av",
+      "backend_version",
+      "preroll_skip"
     ],
-    "requiresReferer": false,
-    "referer": "",
-    "origin": "",
-    "requiresAuthHeader": false,
-    "authHeaders": [],
+    "requiresReferer": true,
+    "referer": "https://xnxx.health/",
+    "origin": "https://xnxx.health",
+    "requiresAuthHeader": true,
+    "authHeaders": [
+      "X-Goog-Api-Key"
+    ],
     "hasExpiringUrlTokens": false,
-    "storageAuthKeys": []
+    "storageAuthKeys": [
+      "ab_test_session_data",
+      "browse_session",
+      "sbTrackerSession"
+    ]
   }
 }
