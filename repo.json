@@ -46,6 +46,25 @@
       }
     },
     {
+      "id": "hanime",
+      "name": "hanime",
+      "baseUrl": "https://hanime.tv",
+      "mirrors": [
+      ],
+      "category": "anime",
+      "language": "en",
+      "version": 10,
+      "enabled": true,
+      "iconUrl": "https://hanime.tv/favicon.ico",
+      "files": {
+        "searchDom": "sites/hanime/1_search_dom.json",
+        "filters": "sites/hanime/2_filters.json",
+        "watchDom": "sites/hanime/3_watch_dom.json",
+        "streams": "sites/hanime/4_streams.json",
+        "spaApis": "sites/hanime/5_spa_apis.json"
+      }
+    },
+    {
       "id": "reanime",
       "name": "ReAnime",
       "baseUrl": "https://reanime.to",
