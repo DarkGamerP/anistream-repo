@@ -67,10 +67,10 @@
     {
       "id": "reanime",
       "name": "ReAnime",
-      "baseUrl": "https://reanime.to",
+      "baseUrl": "https://hanime.tv",
       "mirrors": [
-        "https://reanime.cz",
-        "https://reanime.wtf"
+        "https://hanime.cz",
+        "https://hanime.wtf"
       ],
       "category": "anime",
       "language": "en",
@@ -78,11 +78,11 @@
       "enabled": true,
       "iconUrl": "https://reanime.to/favicon.ico",
       "files": {
-        "searchDom": "sites/reanime/1_search_dom.json",
-        "filters": "sites/reanime/2_filters.json",
-        "watchDom": "sites/reanime/3_watch_dom.json",
-        "streams": "sites/reanime/4_streams.json",
-        "spaApis": "sites/reanime/5_spa_apis.json"
+        "searchDom": "sites/hanime/1_search_dom.json",
+        "filters": "sites/hanime/2_filters.json",
+        "watchDom": "sites/hanime/3_watch_dom.json",
+        "streams": "sites/hanime/4_streams.json",
+        "spaApis": "sites/hanime/5_spa_apis.json"
       }
     },
     {
