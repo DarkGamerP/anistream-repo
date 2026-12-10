@@ -1,7 +1,151 @@
 {
-  "pageUrl": "https://kisskh.is/",
-  "requiresJsRender": true,
-  "iframes": [],
-  "detectedGrids": [],
-  "pagination": null
+  "pageUrl": "https://spankbang.party/",
+  "iframes": [
+    {
+      "src": "https://go.bigbang.solutions/banner.go?spaceid=11820582",
+      "selector": "div#home > div.my-6.relative > iframe"
+    },
+    {
+      "src": "https://deliver.ptgncdn.com/cbdec?key=14942e1161e111d399f1df236f4713bd&cp.keywords=&o=https%3A%2F%2Fspankbang.com%2F",
+      "selector": "div.ad-wrapper.ad-badge-detect > div.relative.z-1 > ins.ptgncdn_holder.ptgncdn_holder_footer > iframe"
+    },
+    {
+      "src": "https://deliver.ptgncdn.com/cbdec?key=c0e2030dbaa0cc656d12a3a136d3bfdc&cp.keywords=&o=https%3A%2F%2Fspankbang.com%2F",
+      "selector": "div.ad-wrapper.ad-badge-detect > div.relative.z-1 > ins.ptgncdn_holder.ptgncdn_holder_footer > iframe"
+    },
+    {
+      "src": "https://deliver.ptgncdn.com/cbdec?key=b7e97c2ddb25f5727b41c9706a8a935d&cp.keywords=&o=https%3A%2F%2Fspankbang.com%2F",
+      "selector": "div.ad-wrapper.ad-badge-detect > div.relative.z-1 > ins.ptgncdn_holder.ptgncdn_holder_footer > iframe"
+    }
+  ],
+  "detectedGrids": [
+    {
+      "containerSelector": "div.responsive-page.mt-1\\.5 > div.flex.justify-between",
+      "itemCount": 86,
+      "jsoupSelectors": {
+        "linkSelector": "span.flex.min-w-0 > a.\\!inline.truncate",
+        "titleSelector": "span.flex.min-w-0 > a.\\!inline.truncate",
+        "image": null,
+        "visibleTagsSelector": null
+      },
+      "samples": [
+        {
+          "title": "Vixen",
+          "href": "/47/channel/vixen/",
+          "thumbnail": null,
+          "visibleTags": []
+        },
+        {
+          "title": "Spankbang Gold",
+          "href": "/1gk/channel/spankbang+gold/",
+          "thumbnail": null,
+          "visibleTags": []
+        },
+        {
+          "title": "qwasd",
+          "href": "/s/qwasd/",
+          "thumbnail": null,
+          "visibleTags": []
+        }
+      ]
+    },
+    {
+      "containerSelector": "span.flex.min-w-0 > a.\\!inline.truncate",
+      "itemCount": 86,
+      "jsoupSelectors": {
+        "linkSelector": "self (a[href])",
+        "titleSelector": "self",
+        "image": null,
+        "visibleTagsSelector": null
+      },
+      "samples": [
+        {
+          "title": "Vixen",
+          "href": "/47/channel/vixen/",
+          "thumbnail": null,
+          "visibleTags": []
+        },
+        {
+          "title": "Spankbang Gold",
+          "href": "/1gk/channel/spankbang+gold/",
+          "thumbnail": null,
+          "visibleTags": []
+        },
+        {
+          "title": "qwasd",
+          "href": "/s/qwasd/",
+          "thumbnail": null,
+          "visibleTags": []
+        }
+      ]
+    },
+    {
+      "containerSelector": "div.responsive-page.mt-1\\.5 > div.mt-0\\.5.flex",
+      "itemCount": 86,
+      "jsoupSelectors": {
+        "linkSelector": "p.line-clamp-2 > a",
+        "titleSelector": "p.line-clamp-2 > a",
+        "image": null,
+        "visibleTagsSelector": null
+      },
+      "samples": [
+        {
+          "title": "VIXEN Fiery Hot Co-Workers Ella Hughes And Audrey Reid Fuck 2 Guys Together In Hotel Room Group Sex",
+          "href": "/a56ld/video/vixen+fiery+hot+co+workers+ella+hughes+and+audrey+reid+fuck+2+guys+together+in+hotel+room+group+sex",
+          "thumbnail": null,
+          "visibleTags": []
+        },
+        {
+          "title": "SPANKBANG GOLD - Stepmom Cory Chase's Sexual Revival – Pounding Stepson's Huge Dick & Cumshot Finale",
+          "href": "/a1h71/video/spankbang+gold+stepmom+cory+chase+s+sexual+revival+pounding+stepson+s+huge+dick+cumshot+finale",
+          "thumbnail": null,
+          "visibleTags": []
+        },
+        {
+          "title": "uhi",
+          "href": "/a5lr5/video/uhi",
+          "thumbnail": null,
+          "visibleTags": []
+        }
+      ]
+    },
+    {
+      "containerSelector": "p.line-clamp-2 > a",
+      "itemCount": 86,
+      "jsoupSelectors": {
+        "linkSelector": "self (a[href])",
+        "titleSelector": "self",
+        "image": null,
+        "visibleTagsSelector": null
+      },
+      "samples": [
+        {
+          "title": "VIXEN Fiery Hot Co-Workers Ella Hughes And Audrey Reid Fuck 2 Guys Together In Hotel Room Group Sex",
+          "href": "/a56ld/video/vixen+fiery+hot+co+workers+ella+hughes+and+audrey+reid+fuck+2+guys+together+in+hotel+room+group+sex",
+          "thumbnail": null,
+          "visibleTags": []
+        },
+        {
+          "title": "SPANKBANG GOLD - Stepmom Cory Chase's Sexual Revival – Pounding Stepson's Huge Dick & Cumshot Finale",
+          "href": "/a1h71/video/spankbang+gold+stepmom+cory+chase+s+sexual+revival+pounding+stepson+s+huge+dick+cumshot+finale",
+          "thumbnail": null,
+          "visibleTags": []
+        },
+        {
+          "title": "uhi",
+          "href": "/a5lr5/video/uhi",
+          "thumbnail": null,
+          "visibleTags": []
+        }
+      ]
+    }
+  ],
+  "pagination": {
+    "containerSelector": "div#home > div.mt-6 > div.pagination",
+    "nextSelector": "div.pagination > ul > li.next > a",
+    "prevSelector": null,
+    "loadMoreSelector": null,
+    "pageLinkSelector": null,
+    "samplePages": []
+  }
 }
