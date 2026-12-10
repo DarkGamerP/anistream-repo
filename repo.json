@@ -67,22 +67,21 @@
     {
       "id": "reanime",
       "name": "ReAnime",
-      "baseUrl": "https://hanime.tv",
+      "baseUrl": "https://spankbang.party",
       "mirrors": [
-        "https://hanime.cz",
-        "https://hanime.wtf"
+        "https://spankbang.com"
       ],
-      "category": "anime",
+      "category": "live",
       "language": "en",
-      "version": 6,
+      "version": 7,
       "enabled": true,
-      "iconUrl": "https://reanime.to/favicon.ico",
+      "iconUrl": "https://spankbang.party/favicon.ico",
       "files": {
-        "searchDom": "sites/hanime/1_search_dom.json",
-        "filters": "sites/hanime/2_filters.json",
-        "watchDom": "sites/hanime/3_watch_dom.json",
-        "streams": "sites/hanime/4_streams.json",
-        "spaApis": "sites/hanime/5_spa_apis.json"
+        "searchDom": "sites/kisskh/1_search_dom.json",
+        "filters": "sites/kisskh/2_filters.json",
+        "watchDom": "sites/kisskh/3_watch_dom.json",
+        "streams": "sites/kisskh/4_streams.json",
+        "spaApis": "sites/kisskh/5_spa_apis.json"
       }
     },
     {
