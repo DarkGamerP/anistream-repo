@@ -2214,6 +2214,56 @@
       "name": "ulclear",
       "options": [
         {
+          "label": "One Piece",
+          "value": "1",
+          "url": null
+        },
+        {
+          "label": "Black Clover Season 2",
+          "value": "10492",
+          "url": null
+        },
+        {
+          "label": "Overgeared",
+          "value": "10469",
+          "url": null
+        },
+        {
+          "label": "A Returner's Magic Should be Special Season 2",
+          "value": "1915",
+          "url": null
+        },
+        {
+          "label": "Black Clover",
+          "value": "949",
+          "url": null
+        },
+        {
+          "label": "The Laid-Off Cheat-Granting Mage Enjoys a Second Lease on Life",
+          "value": "10520",
+          "url": null
+        },
+        {
+          "label": "Tensei Shitara Ken Deshita 2nd Season",
+          "value": "7219",
+          "url": null
+        },
+        {
+          "label": "Tokyo Revengers: War of the Three Titan Arc",
+          "value": "10486",
+          "url": null
+        },
+        {
+          "label": "Naruto: Shippuden",
+          "value": "600",
+          "url": null
+        },
+        {
+          "label": "I'm Dating a Dark Summoner",
+          "value": "10504",
+          "url": null
+        },
+        {
           "label": "Black Clover Season 2",
           "value": "10492",
           "url": null
@@ -2244,58 +2294,8 @@
           "url": null
         },
         {
-          "label": "Naruto: Shippuden",
-          "value": "600",
-          "url": null
-        },
-        {
-          "label": "The Apothecary Diaries Season 3",
-          "value": "1898",
-          "url": null
-        },
-        {
-          "label": "My Girlfriend's Friend",
-          "value": "10506",
-          "url": null
-        },
-        {
-          "label": "So What's Wrong with Getting Reborn as a Goblin?",
-          "value": "10509",
-          "url": null
-        },
-        {
-          "label": "Black Clover Season 2",
-          "value": "10492",
-          "url": null
-        },
-        {
-          "label": "One Piece",
-          "value": "1",
-          "url": null
-        },
-        {
-          "label": "Overgeared",
-          "value": "10469",
-          "url": null
-        },
-        {
-          "label": "Tokyo Revengers: War of the Three Titan Arc",
-          "value": "10486",
-          "url": null
-        },
-        {
-          "label": "Black Clover",
-          "value": "949",
-          "url": null
-        },
-        {
-          "label": "I'm Dating a Dark Summoner",
-          "value": "10504",
-          "url": null
-        },
-        {
-          "label": "My Girlfriend's Friend",
-          "value": "10506",
+          "label": "The Laid-Off Cheat-Granting Mage Enjoys a Second Lease on Life",
+          "value": "10520",
           "url": null
         },
         {
@@ -2304,13 +2304,13 @@
           "url": null
         },
         {
-          "label": "The Apothecary Diaries Season 3",
-          "value": "1898",
+          "label": "My Girlfriend's Friend",
+          "value": "10506",
           "url": null
         },
         {
-          "label": "Dragon Ball Super: Beerus",
-          "value": "10542",
+          "label": "The Apothecary Diaries Season 3",
+          "value": "1898",
           "url": null
         },
         {
@@ -2354,13 +2354,13 @@
           "url": null
         },
         {
-          "label": "My Girlfriend's Friend",
-          "value": "10506",
+          "label": "The Laid-Off Cheat-Granting Mage Enjoys a Second Lease on Life",
+          "value": "10520",
           "url": null
         },
         {
-          "label": "Firefly Wedding",
-          "value": "10535",
+          "label": "My Girlfriend's Friend",
+          "value": "10506",
           "url": null
         }
       ]
@@ -2600,18 +2600,18 @@
     "Watch Noragami",
     "Watch Attack on Titan: Final Season, Part 1",
     "Watch ERASED",
-    "Black Clover Season 2",
     "One Piece",
+    "Black Clover Season 2",
     "Overgeared",
-    "Tokyo Revengers: War of the Three Titan Arc",
+    "A Returner's Magic Should be Special Season 2",
     "Black Clover",
-    "I'm Dating a Dark Summoner",
+    "The Laid-Off Cheat-Granting Mage Enjoys a Second Lease on Life",
+    "Tensei Shitara Ken Deshita 2nd Season",
+    "Tokyo Revengers: War of the Three Titan Arc",
     "Naruto: Shippuden",
-    "The Apothecary Diaries Season 3",
+    "I'm Dating a Dark Summoner",
     "My Girlfriend's Friend",
-    "So What's Wrong with Getting Reborn as a Goblin?",
-    "Dragon Ball Super: Beerus",
-    "Firefly Wedding",
+    "The Apothecary Diaries Season 3",
     "Movies",
     "Watch now",
     "Mainichi Broadcasting System",
@@ -4161,13 +4161,13 @@
     ],
     "ulclear": [
       {
-        "label": "Black Clover Season 2",
-        "value": "10492",
+        "label": "One Piece",
+        "value": "1",
         "url": null
       },
       {
-        "label": "One Piece",
-        "value": "1",
+        "label": "Black Clover Season 2",
+        "value": "10492",
         "url": null
       },
       {
@@ -4176,8 +4176,8 @@
         "url": null
       },
       {
-        "label": "Tokyo Revengers: War of the Three Titan Arc",
-        "value": "10486",
+        "label": "A Returner's Magic Should be Special Season 2",
+        "value": "1915",
         "url": null
       },
       {
@@ -4186,8 +4186,18 @@
         "url": null
       },
       {
-        "label": "I'm Dating a Dark Summoner",
-        "value": "10504",
+        "label": "The Laid-Off Cheat-Granting Mage Enjoys a Second Lease on Life",
+        "value": "10520",
+        "url": null
+      },
+      {
+        "label": "Tensei Shitara Ken Deshita 2nd Season",
+        "value": "7219",
+        "url": null
+      },
+      {
+        "label": "Tokyo Revengers: War of the Three Titan Arc",
+        "value": "10486",
         "url": null
       },
       {
@@ -4196,8 +4206,8 @@
         "url": null
       },
       {
-        "label": "The Apothecary Diaries Season 3",
-        "value": "1898",
+        "label": "I'm Dating a Dark Summoner",
+        "value": "10504",
         "url": null
       },
       {
@@ -4206,18 +4216,8 @@
         "url": null
       },
       {
-        "label": "So What's Wrong with Getting Reborn as a Goblin?",
-        "value": "10509",
-        "url": null
-      },
-      {
-        "label": "Dragon Ball Super: Beerus",
-        "value": "10542",
-        "url": null
-      },
-      {
-        "label": "Firefly Wedding",
-        "value": "10535",
+        "label": "The Apothecary Diaries Season 3",
+        "value": "1898",
         "url": null
       }
     ],

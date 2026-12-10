@@ -1,7 +1,135 @@
 {
-  "pageUrl": "https://hanime.tv/browse",
-  "requiresJsRender": true,
+  "pageUrl": "https://hanime.tv/browse/tags/2000-year-old%20dragon%20girl",
   "iframes": [],
-  "detectedGrids": [],
+  "detectedGrids": [
+    {
+      "containerSelector": "div.grid.grid-cols-2 > div.group.relative",
+      "itemCount": 14,
+      "jsoupSelectors": {
+        "linkSelector": "a.relative.block",
+        "titleSelector": "a.relative.block > div.flex.flex-col > h3.line-clamp-2.font-medium",
+        "image": {
+          "selector": "a.relative.block > div.relative.rounded-t-xs > div.absolute.inset-0 > img.no-fade.absolute",
+          "attribute": "src",
+          "sampleUrl": "https://hanime-cdn.com/images/covers/shoujo-ramune-8-cover_1792022243.webp"
+        },
+        "visibleTagsSelector": null
+      },
+      "samples": [
+        {
+          "title": "Shoujo Ramune 8",
+          "href": "/videos/hentai/shoujo-ramune-8",
+          "thumbnail": "https://hanime-cdn.com/images/covers/shoujo-ramune-8-cover_1792022243.webp",
+          "visibleTags": []
+        },
+        {
+          "title": "Kanzen Mushuusei: Sorezore no Houkago 1",
+          "href": "/videos/hentai/kanzen-mushuusei-sorezore-no-houkago-1",
+          "thumbnail": "https://hanime-cdn.com/images/covers/kanzen-mushuusei-sorezore-no-houkago-1-cv1_1790810030.webp",
+          "visibleTags": []
+        },
+        {
+          "title": "Shoujo Ramune 7",
+          "href": "/videos/hentai/shoujo-ramune-7",
+          "thumbnail": "https://hanime-cdn.com/images/covers/shoujo-ramune-7-cover_1786553810.webp",
+          "visibleTags": []
+        }
+      ]
+    },
+    {
+      "containerSelector": "div.group.relative > a.relative.block",
+      "itemCount": 14,
+      "jsoupSelectors": {
+        "linkSelector": "self (a[href])",
+        "titleSelector": "div.flex.flex-col > h3.line-clamp-2.font-medium",
+        "image": {
+          "selector": "div.relative.rounded-t-xs > div.absolute.inset-0 > img.no-fade.absolute",
+          "attribute": "src",
+          "sampleUrl": "https://hanime-cdn.com/images/covers/shoujo-ramune-8-cover_1792022243.webp"
+        },
+        "visibleTagsSelector": null
+      },
+      "samples": [
+        {
+          "title": "Shoujo Ramune 8",
+          "href": "/videos/hentai/shoujo-ramune-8",
+          "thumbnail": "https://hanime-cdn.com/images/covers/shoujo-ramune-8-cover_1792022243.webp",
+          "visibleTags": []
+        },
+        {
+          "title": "Kanzen Mushuusei: Sorezore no Houkago 1",
+          "href": "/videos/hentai/kanzen-mushuusei-sorezore-no-houkago-1",
+          "thumbnail": "https://hanime-cdn.com/images/covers/kanzen-mushuusei-sorezore-no-houkago-1-cv1_1790810030.webp",
+          "visibleTags": []
+        },
+        {
+          "title": "Shoujo Ramune 7",
+          "href": "/videos/hentai/shoujo-ramune-7",
+          "thumbnail": "https://hanime-cdn.com/images/covers/shoujo-ramune-7-cover_1786553810.webp",
+          "visibleTags": []
+        }
+      ]
+    },
+    {
+      "containerSelector": "ul.dropdown-content.menu > li",
+      "itemCount": 9,
+      "jsoupSelectors": {
+        "linkSelector": "a.rounded-xs.font-semibold",
+        "titleSelector": "a.rounded-xs.font-semibold",
+        "image": null,
+        "visibleTagsSelector": null
+      },
+      "samples": [
+        {
+          "title": "",
+          "href": "/browse/tags/2000-year-old%20dragon%20girl",
+          "thumbnail": null,
+          "visibleTags": []
+        },
+        {
+          "title": "",
+          "href": "/browse/tags/2000-year-old%20dragon%20girl?order=created_at_asc",
+          "thumbnail": null,
+          "visibleTags": []
+        },
+        {
+          "title": "",
+          "href": "/browse/tags/2000-year-old%20dragon%20girl?order=released_at_desc",
+          "thumbnail": null,
+          "visibleTags": []
+        }
+      ]
+    },
+    {
+      "containerSelector": "li > a.rounded-xs",
+      "itemCount": 8,
+      "jsoupSelectors": {
+        "linkSelector": "self (a[href])",
+        "titleSelector": "self",
+        "image": null,
+        "visibleTagsSelector": null
+      },
+      "samples": [
+        {
+          "title": "",
+          "href": "/browse/tags/2000-year-old%20dragon%20girl?order=created_at_asc",
+          "thumbnail": null,
+          "visibleTags": []
+        },
+        {
+          "title": "",
+          "href": "/browse/tags/2000-year-old%20dragon%20girl?order=released_at_desc",
+          "thumbnail": null,
+          "visibleTags": []
+        },
+        {
+          "title": "",
+          "href": "/browse/tags/2000-year-old%20dragon%20girl?order=released_at_asc",
+          "thumbnail": null,
+          "visibleTags": []
+        }
+      ]
+    }
+  ],
   "pagination": null
 }

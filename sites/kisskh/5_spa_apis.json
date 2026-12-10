@@ -2,6 +2,34 @@
   "capturedApis": [
     {
       "method": "GET",
+      "url": "https://kisskh.is/api/DramaList/MostView?ispc=true&c=1",
+      "requestBody": null,
+      "topLevelKeys": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "18",
+        "19"
+      ],
+      "samplePreview": "[{\"episodesCount\":24,\"label\":\"\",\"favoriteID\":0,\"thumbnail\":\"https://media.themoviedb.org/t/p/w1000_and_h563_face/ganlWcWXWaJTzR3PSl7Er6yOhxM.jpg\",\"id\":10826,\"title\":\"Revenged Love\"},{\"episodesCount\":32,\"label\":\"Unlock All Ep\",\"favoriteID\":0,\"thumbnail\":\"https://media.themoviedb.org/t/p/w1000_and_h563_face/aL3J5pi3bbqHPicpELZ0f5r6X34.jpg\",\"id\":8316,\"title\":\"The First Frost\"},{\"episodesCount\":29,\"label\":\"Unlock All Ep\",\"favoriteID\":0,\"thumbnail\":\"https://media.themoviedb.org/t/p/w1000_and_h563_face/y8to5dxGElD7r7Fp7VSczpKOHR7.jpg\",\"id\":10606,\"title\":\"Speed and Love\"},{\"episodesCount\":26,\"label\":"
+    },
+    {
+      "method": "GET",
       "url": "https://kisskh.is/api/DramaList/Show",
       "requestBody": null,
       "topLevelKeys": [
@@ -12,7 +40,7 @@
         "4",
         "5"
       ],
-      "samplePreview": "[{\"thumbnail\":\"http://wsrv.nl/?url=pic4.iqiyipic.com/image/20261202/7c/34/a_100759181_m_601_en_m3_720_405.jpg\",\"id\":14187,\"title\":\"Yunchu's Vengeance (2026)\"},{\"thumbnail\":\"https://media.themoviedb.org/t/p/w1066_and_h600_face/xR50w6vb8wdZomV9XFN5bpVkp8W.jpg\",\"id\":11186,\"title\":\"The Melody of Love (2026)\"},{\"thumbnail\":\"https://media.themoviedb.org/t/p/w1000_and_h563_face/sDz8O6EoKYbO3XvVKFl3x28Sqxc.jpg\",\"id\":13000,\"title\":\"The Remarried Empress\"},{\"thumbnail\":\"https://media.themoviedb.org/t/p/w1000_and_h563_face/pzkTOlPzXKlG0mdjXJNde14Qu3f.jpg\",\"id\":14101,\"title\":\"The Last Lock of Love (2026)\""
+      "samplePreview": "[{\"thumbnail\":\"http://wsrv.nl/?url=pic4.iqiyipic.com/image/20261202/7c/34/a_100759181_m_601_en_m3_720_405.jpg\",\"id\":14187,\"title\":\"Yunchu's Vengeance (2026)\"},{\"thumbnail\":\"https://media.themoviedb.org/t/p/w1066_and_h600_face/xR50w6vb8wdZomV9XFN5bpVkp8W.jpg\",\"id\":11186,\"title\":\"The Melody of Love (2026)\"},{\"thumbnail\":\"https://media.themoviedb.org/t/p/w1000_and_h563_face/sDz8O6EoKYbO3XvVKFl3x28Sqxc.jpg\",\"id\":13000,\"title\":\"The Remarried Empress\"},{\"thumbnail\":\"https://media.themoviedb.org/t/p/w1000_and_h563_face/d5UFT0NeBEpcLuUtJzFEUG7C3EI.jpg\",\"id\":14002,\"title\":\"What a Boss Wants (2026)\"},{\""
     },
     {
       "method": "GET",
@@ -68,91 +96,7 @@
         "18",
         "19"
       ],
-      "samplePreview": "[{\"episodesCount\":4,\"label\":\" \",\"favoriteID\":0,\"thumbnail\":\"http://wsrv.nl/?url=pic4.iqiyipic.com/image/20261202/7c/34/a_100759181_m_601_en_m3_720_405.jpg\",\"id\":14187,\"title\":\"Yunchu's Vengeance (2026)\"},{\"episodesCount\":0,\"label\":\" Coming Soon\",\"favoriteID\":0,\"thumbnail\":\"https://serveproxy.com/?url=https://fragrancecdn1.site/c6f4636b-d29f-42ba-8464-082e5fc29234.jpg\",\"id\":12834,\"title\":\"The Hidden Blood (2026)\"},{\"episodesCount\":0,\"label\":\" Coming 2026\",\"favoriteID\":0,\"thumbnail\":\"https://media.themoviedb.org/t/p/w1066_and_h600_face/v1TiBhpR3a0MNo2ywitU6h1sPPW.jpg\",\"id\":12832,\"title\":\"Touch M"
-    },
-    {
-      "method": "GET",
-      "url": "https://kisskh.is/api/DramaList/MostView?ispc=true&c=1",
-      "requestBody": null,
-      "topLevelKeys": [
-        "0",
-        "1",
-        "2",
-        "3",
-        "4",
-        "5",
-        "6",
-        "7",
-        "8",
-        "9",
-        "10",
-        "11",
-        "12",
-        "13",
-        "14",
-        "15",
-        "16",
-        "17",
-        "18",
-        "19"
-      ],
-      "samplePreview": "[{\"episodesCount\":24,\"label\":\"\",\"favoriteID\":0,\"thumbnail\":\"https://media.themoviedb.org/t/p/w1000_and_h563_face/ganlWcWXWaJTzR3PSl7Er6yOhxM.jpg\",\"id\":10826,\"title\":\"Revenged Love\"},{\"episodesCount\":32,\"label\":\"Unlock All Ep\",\"favoriteID\":0,\"thumbnail\":\"https://media.themoviedb.org/t/p/w1000_and_h563_face/aL3J5pi3bbqHPicpELZ0f5r6X34.jpg\",\"id\":8316,\"title\":\"The First Frost\"},{\"episodesCount\":29,\"label\":\"Unlock All Ep\",\"favoriteID\":0,\"thumbnail\":\"https://media.themoviedb.org/t/p/w1000_and_h563_face/y8to5dxGElD7r7Fp7VSczpKOHR7.jpg\",\"id\":10606,\"title\":\"Speed and Love\"},{\"episodesCount\":26,\"label\":"
-    },
-    {
-      "method": "GET",
-      "url": "https://kisskh.is/api/DramaList/LastUpdate?ispc=true",
-      "requestBody": null,
-      "topLevelKeys": [
-        "0",
-        "1",
-        "2",
-        "3",
-        "4",
-        "5",
-        "6",
-        "7",
-        "8",
-        "9",
-        "10",
-        "11",
-        "12",
-        "13",
-        "14",
-        "15",
-        "16",
-        "17",
-        "18",
-        "19"
-      ],
-      "samplePreview": "[{\"episodesCount\":22,\"label\":\"\",\"favoriteID\":0,\"thumbnail\":\"https://media.themoviedb.org/t/p/w1066_and_h600_face/xR50w6vb8wdZomV9XFN5bpVkp8W.jpg\",\"id\":11186,\"title\":\"The Melody of Love (2026)\"},{\"episodesCount\":10,\"label\":\"\",\"favoriteID\":0,\"thumbnail\":\"https://media.themoviedb.org/t/p/w1000_and_h563_face/sDz8O6EoKYbO3XvVKFl3x28Sqxc.jpg\",\"id\":13000,\"title\":\"The Remarried Empress\"},{\"episodesCount\":6,\"label\":\"\",\"favoriteID\":0,\"thumbnail\":\"https://media.themoviedb.org/t/p/w1000_and_h563_face/pzkTOlPzXKlG0mdjXJNde14Qu3f.jpg\",\"id\":14101,\"title\":\"The Last Lock of Love (2026)\"},{\"episodesCount\":3,\"la"
-    },
-    {
-      "method": "GET",
-      "url": "https://kisskh.is/api/DramaList/TopRating?ispc=true",
-      "requestBody": null,
-      "topLevelKeys": [
-        "0",
-        "1",
-        "2",
-        "3",
-        "4",
-        "5",
-        "6",
-        "7",
-        "8",
-        "9",
-        "10",
-        "11",
-        "12",
-        "13",
-        "14",
-        "15",
-        "16",
-        "17",
-        "18",
-        "19"
-      ],
-      "samplePreview": "[{\"episodesCount\":6,\"label\":\" \",\"favoriteID\":0,\"thumbnail\":\"https://media.themoviedb.org/t/p/w1000_and_h563_face/ohzhW2JMACm5VmZhzsCXtBdFlko.jpg\",\"id\":14064,\"title\":\"YAGA (2026)\"},{\"episodesCount\":6,\"label\":\" \",\"favoriteID\":0,\"thumbnail\":\"https://media.themoviedb.org/t/p/w1000_and_h563_face/agXWM6VNw32RjVnrbkStWqyKmpt.jpg\",\"id\":14015,\"title\":\"9-1-1 - Season 10\"},{\"episodesCount\":6,\"label\":\" \",\"favoriteID\":0,\"thumbnail\":\"https://media.themoviedb.org/t/p/w1000_and_h563_face/1cHksOTv9yLX9la5jBRqYDPGrWN.jpg\",\"id\":14014,\"title\":\"9-1-1: Nashville - Season 2\"},{\"episodesCount\":8,\"label\":\" \",\"favorite"
+      "samplePreview": "[{\"episodesCount\":0,\"label\":\" Coming Soon\",\"favoriteID\":0,\"thumbnail\":\"https://serveproxy.com/?url=https://fragrancecdn1.site/c6f4636b-d29f-42ba-8464-082e5fc29234.jpg\",\"id\":12834,\"title\":\"The Hidden Blood (2026)\"},{\"episodesCount\":0,\"label\":\" Coming 2026\",\"favoriteID\":0,\"thumbnail\":\"https://media.themoviedb.org/t/p/w1066_and_h600_face/v1TiBhpR3a0MNo2ywitU6h1sPPW.jpg\",\"id\":12832,\"title\":\"Touch Me Like You Lied\"},{\"episodesCount\":0,\"label\":\" Coming 2026\",\"favoriteID\":0,\"thumbnail\":\"https://media.themoviedb.org/t/p/w1066_and_h600_face/v1mBFGEznimGF13DsCIbBRMbpzj.jpg\",\"id\":12831,\"title\":\"The Whims"
     },
     {
       "method": "GET",
@@ -184,6 +128,62 @@
     },
     {
       "method": "GET",
+      "url": "https://kisskh.is/api/DramaList/LastUpdate?ispc=true",
+      "requestBody": null,
+      "topLevelKeys": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "18",
+        "19"
+      ],
+      "samplePreview": "[{\"episodesCount\":7,\"label\":\" \",\"favoriteID\":0,\"thumbnail\":\"http://wsrv.nl/?url=pic4.iqiyipic.com/image/20261202/7c/34/a_100759181_m_601_en_m3_720_405.jpg\",\"id\":14187,\"title\":\"Yunchu's Vengeance (2026)\"},{\"episodesCount\":22,\"label\":\"\",\"favoriteID\":0,\"thumbnail\":\"https://media.themoviedb.org/t/p/w1066_and_h600_face/xR50w6vb8wdZomV9XFN5bpVkp8W.jpg\",\"id\":11186,\"title\":\"The Melody of Love (2026)\"},{\"episodesCount\":10,\"label\":\"\",\"favoriteID\":0,\"thumbnail\":\"https://media.themoviedb.org/t/p/w1000_and_h563_face/sDz8O6EoKYbO3XvVKFl3x28Sqxc.jpg\",\"id\":13000,\"title\":\"The Remarried Empress\"},{\"episodesCoun"
+    },
+    {
+      "method": "GET",
+      "url": "https://kisskh.is/api/DramaList/TopRating?ispc=true",
+      "requestBody": null,
+      "topLevelKeys": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "18",
+        "19"
+      ],
+      "samplePreview": "[{\"episodesCount\":6,\"label\":\" \",\"favoriteID\":0,\"thumbnail\":\"https://media.themoviedb.org/t/p/w1000_and_h563_face/ohzhW2JMACm5VmZhzsCXtBdFlko.jpg\",\"id\":14064,\"title\":\"YAGA (2026)\"},{\"episodesCount\":6,\"label\":\" \",\"favoriteID\":0,\"thumbnail\":\"https://media.themoviedb.org/t/p/w1000_and_h563_face/agXWM6VNw32RjVnrbkStWqyKmpt.jpg\",\"id\":14015,\"title\":\"9-1-1 - Season 10\"},{\"episodesCount\":6,\"label\":\" \",\"favoriteID\":0,\"thumbnail\":\"https://media.themoviedb.org/t/p/w1000_and_h563_face/1cHksOTv9yLX9la5jBRqYDPGrWN.jpg\",\"id\":14014,\"title\":\"9-1-1: Nashville - Season 2\"},{\"episodesCount\":8,\"label\":\" \",\"favorite"
+    },
+    {
+      "method": "GET",
       "url": "https://firebase.googleapis.com/v1alpha/projects/-/apps/1:769095292978:web:09148f50fdfdcc43bcc42b/webConfig",
       "requestBody": null,
       "topLevelKeys": [
@@ -200,19 +200,19 @@
     {
       "method": "POST",
       "url": "https://firebaseinstallations.googleapis.com/v1/projects/kisskh-ddce8/installations",
-      "requestBody": "{\"fid\":\"evWPPKPCx0hg7fGm8Dn3A8\",\"authVersion\":\"FIS_v2\",\"appId\":\"1:769095292978:web:09148f50fdfdcc43bcc42b\",\"sdkVersion\":\"w:0.5.8\"}",
+      "requestBody": "{\"fid\":\"eMYPERrjIu-WAlGEsemudJ\",\"authVersion\":\"FIS_v2\",\"appId\":\"1:769095292978:web:09148f50fdfdcc43bcc42b\",\"sdkVersion\":\"w:0.5.8\"}",
       "topLevelKeys": [
         "name",
         "fid",
         "refreshToken",
         "authToken"
       ],
-      "samplePreview": "{\"name\":\"projects/769095292978/installations/evWPPKPCx0hg7fGm8Dn3A8\",\"fid\":\"evWPPKPCx0hg7fGm8Dn3A8\",\"refreshToken\":\"3_AS3qfwICmy6YZG4U-JES30kqFvPt6597xxMr19x-qrNTROfAl9Wt8rS78Lp8TvNW7Fe3gnIYRNelScr9nl4JgLDyGg8qHkq9R6glEO5Wbl4e4To\",\"authToken\":{\"token\":\"eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJhcHBJZCI6IjE6NzY5MDk1MjkyOTc4OndlYjowOTE0OGY1MGZkZmRjYzQzYmNjNDJiIiwiZXhwIjoxNzk3MzUwNjM2LCJmaWQiOiJldldQUEtQQ3gwaGc3ZkdtOERuM0E4IiwicHJvamVjdE51bWJlciI6NzY5MDk1MjkyOTc4fQ.AB2LPV8wRQIhAO1k1axAwBHf2q03ghWvSkEYfzqerKRfMAHbEms0sKbXAiA0hyLkiXJE3RzyrcGiKFH1Qzw-gL6G-iobAMkL_c9N4g\",\"expiresIn\":\"604800s\"}}"
+      "samplePreview": "{\"name\":\"projects/769095292978/installations/eMYPERrjIu-WAlGEsemudJ\",\"fid\":\"eMYPERrjIu-WAlGEsemudJ\",\"refreshToken\":\"3_AS3qfwJAkVcmmoCJqagFGT4F54Y7K8TRr5EIpkfz7_Y-R2j0koKCjopU4YwbEpbKEEuXW2sgXiXW0GARmJ0hlM4O7CsLCxsSVw6Bq6_PfcMiMA\",\"authToken\":{\"token\":\"eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJhcHBJZCI6IjE6NzY5MDk1MjkyOTc4OndlYjowOTE0OGY1MGZkZmRjYzQzYmNjNDJiIiwiZXhwIjoxNzk3NDgxNTM2LCJmaWQiOiJlTVlQRVJyakl1LVdBbEdFc2VtdWRKIiwicHJvamVjdE51bWJlciI6NzY5MDk1MjkyOTc4fQ.AB2LPV8wRQIhANL8dU01vPBzNK_l40qDrEyL4lX4Gsy6hORrk8x4MHNVAiBy87tZTl6AZ7Sg5C8xZCEwZ9afMhjm7PXlYbVQV8KeJg\",\"expiresIn\":\"604800s\"}}"
     },
     {
       "method": "POST",
       "url": "https://firebaseremoteconfig.googleapis.com/v1/projects/kisskh-ddce8/namespaces/firebase:fetch?key=AIzaSyDqUh3Yo8fDkr09_zguzhGpDn71ftdpw-M",
-      "requestBody": "{\"sdk_version\":\"9.6.11\",\"app_instance_id\":\"evWPPKPCx0hg7fGm8Dn3A8\",\"app_instance_id_token\":\"eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJhcHBJZCI6IjE6NzY5MDk1MjkyOTc4OndlYjowOTE0OGY1MGZkZmRjYzQzYmNjNDJiIiwiZXhwIjoxNzk3MzUwNjM2LCJmaWQiOiJldldQUEtQQ3gwaGc3ZkdtOERuM0E4IiwicHJvamVjdE51bWJlciI6NzY5MDk1MjkyOTc4fQ.AB2LPV8wRQIhAO1k1axAwBHf2q03ghWvSkEYfzqerKRfMAHbEms0sKbXAiA0hyLkiXJE3RzyrcGiKFH1Qzw-gL6G-iobAMkL_c9N4g\",\"app_id\":\"1:769095292978:web:09148f50fdfdcc43bcc42b\",\"language_code\":\"en-US\"}",
+      "requestBody": "{\"sdk_version\":\"9.6.11\",\"app_instance_id\":\"eMYPERrjIu-WAlGEsemudJ\",\"app_instance_id_token\":\"eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJhcHBJZCI6IjE6NzY5MDk1MjkyOTc4OndlYjowOTE0OGY1MGZkZmRjYzQzYmNjNDJiIiwiZXhwIjoxNzk3NDgxNTM2LCJmaWQiOiJlTVlQRVJyakl1LVdBbEdFc2VtdWRKIiwicHJvamVjdE51bWJlciI6NzY5MDk1MjkyOTc4fQ.AB2LPV8wRQIhANL8dU01vPBzNK_l40qDrEyL4lX4Gsy6hORrk8x4MHNVAiBy87tZTl6AZ7Sg5C8xZCEwZ9afMhjm7PXlYbVQV8KeJg\",\"app_id\":\"1:769095292978:web:09148f50fdfdcc43bcc42b\",\"language_code\":\"en-US\"}",
       "topLevelKeys": [
         "entries",
         "state",

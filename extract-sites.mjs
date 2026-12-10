@@ -75,11 +75,12 @@ const targets = JSON.parse(fs.readFileSync('targets.json', 'utf8'));
 const args = process.argv.slice(2);
 let siteId;
 let interactive = false;
+let guided = false;
 for (let i = 0; i < args.length; i++) {
-  if (args[i] === '--interactive') interactive = true;
+  if (args[i] === '--guided' || args[i] === '--interactive') guided = true;
   else if (args[i] === '--site' && !siteId && args[i + 1] && !args[i + 1].startsWith('--')) siteId = args[++i];
   else {
-    console.error('Usage: node extract-sites.mjs [--site <id>] [--interactive]');
+    console.error('Usage: node extract-sites.mjs [--site <id>] [--guided|--interactive]');
     process.exit(1);
   }
 }
@@ -137,7 +138,7 @@ async function openWithMirrorFallback(session, site) {
   const bases = [site.baseUrl, ...(site.mirrors || [])];
   for (const base of bases) {
     const clean = base.replace(/\/$/, '');
-    const url = clean + (interactive ? '' : site.searchPath || '');
+    const url = clean + (guided ? '' : site.searchPath || '');
     let siteHost = '';
     try { siteHost = new URL(clean).hostname.toLowerCase(); } catch { /* ignore */ }
     try {
@@ -146,7 +147,7 @@ async function openWithMirrorFallback(session, site) {
       await context.clearCookies();
       session.siteHost = siteHost;
       const capture = session.capture = captureTraffic(page);
-      capture.watch = interactive;
+      capture.watch = guided;
       const requiresJsRender = await navigate(page, url, true);
       checkBrowserOpen(session);
       console.log(`  OK ${url}`);
@@ -1288,6 +1289,413 @@ async function extractSite(session, site) {
   }
 }
 
+// ---------- Guided inspector (--guided) ----------
+function hudBoot() {
+  if (window.top !== window || window.__aniHudBooted) return;
+  window.__aniHudBooted = true;
+  const start = () => {
+    if (document.getElementById('__anihud')) return;
+    const root = document.createElement('div');
+    root.id = '__anihud';
+    root.style.cssText = 'position:fixed;right:12px;bottom:12px;z-index:2147483647;width:340px;font:13px/1.35 system-ui,sans-serif;color:#fff;background:rgba(17,24,39,.94);border:1px solid #4b5563;border-radius:10px;padding:10px;box-shadow:0 6px 24px rgba(0,0,0,.45)';
+    (document.body || document.documentElement).appendChild(root);
+    let st = null; let last = '';
+    const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const btn = (act, label, on) => `<button data-act="${act}" style="margin:3px 4px 0 0;padding:5px 9px;border:0;border-radius:6px;cursor:pointer;font:600 12px system-ui;color:#fff;background:${on === true ? '#16a34a' : on === false ? '#4b5563' : '#2563eb'}">${esc(label)}</button>`;
+    const render = () => {
+      if (!st) return;
+      const key = JSON.stringify(st);
+      if (key === last) return;
+      last = key;
+      root.innerHTML = `<div style="font-weight:700">${esc(st.title)}</div><div style="opacity:.85;margin:3px 0">${esc(st.prompt)}</div>` +
+        `<div style="margin:4px 0;padding:3px 6px;background:rgba(0,0,0,.45);border-radius:5px">${esc(st.summary)}</div>` +
+        (st.msg ? `<div style="color:#fde68a;margin:3px 0">${esc(st.msg)}</div>` : '') +
+        `<div>${st.buttons.map((b) => btn(b.act, b.label, b.on)).join('')}</div>`;
+    };
+    const refresh = async () => { try { st = await window.__hudState(); render(); } catch { /* binding not ready yet */ } };
+    root.addEventListener('click', async (e) => {
+      const b = e.target.closest('button[data-act]');
+      if (!b) return;
+      e.preventDefault(); e.stopPropagation();
+      try { st = await window.__hudAct(b.dataset.act); last = ''; render(); } catch { /* ignore */ }
+    }, true);
+    const swallow = (e) => {
+      if (!st || !st.intercept || !(e.target instanceof Element) || root.contains(e.target)) return false;
+      e.stopImmediatePropagation();
+      return true;
+    };
+    for (const type of ['pointerdown', 'mousedown', 'pointerup', 'mouseup']) document.addEventListener(type, swallow, true);
+    document.addEventListener('click', (e) => {
+      if (!swallow(e)) return;
+      e.preventDefault();
+      document.querySelectorAll('[data-hud-target]').forEach((n) => n.removeAttribute('data-hud-target'));
+      e.target.setAttribute('data-hud-target', '1');
+      window.__hudClick().then(refresh).catch(() => {});
+    }, true);
+    setInterval(refresh, 800);
+    refresh();
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+}
+
+function guidedFilter() {
+  const t = document.querySelector('[data-hud-target]');
+  if (!t) return null;
+  const txt = (e) => (e?.textContent || '').trim().replace(/\s+/g, ' ');
+  const PLACE = /^(all|any|default|year|month|day)$/i;
+  const NAMED = [[/genre/i, 'Genres'], [/countr/i, 'Country'], [/categor/i, 'Categories'], [/brand/i, 'Brands'], [/studio/i, 'Studios'],
+    [/^tags?$/i, 'Tags'], [/^type$/i, 'Type'], [/status/i, 'Status'], [/rat/i, 'Rating'], [/score/i, 'Score'], [/season/i, 'Season'],
+    [/lang/i, 'Language'], [/sort/i, 'Sort']];
+  const norm = (n) => { const s = (n || '').replace(/[:*]+$/, '').trim(); for (const [re, k] of NAMED) if (re.test(s)) return k; return s; };
+  const dropdown = t.closest('select') || (t.matches('option') ? t.parentElement : null);
+  if (dropdown) {
+    const caption = txt(dropdown.labels?.[0] || dropdown.closest('label') || dropdown.previousElementSibling);
+    const group = norm(caption && caption.length <= 30 ? caption : (dropdown.name || dropdown.id || taxonomySection(dropdown) || 'Select'));
+    const options = [...dropdown.options].filter((o) => !o.disabled && o.value !== '')
+      .map((o) => ({ label: txt(o), value: o.value, url: null }))
+      .filter((o) => o.label && !PLACE.test(o.label) && o.label.toLowerCase() !== group.toLowerCase());
+    return { kind: 'select', group, param: dropdown.name || dropdown.id || group.toLowerCase(), id: dropdown.id || '', options };
+  }
+  const el = t.closest('a[href], button, input, [role="option"], label') || t;
+  const itemSel = 'a[href], button, input[type="checkbox"], input[type="radio"], [role="option"], label';
+  const elInChrome = !!el.closest('header, footer');
+  let container = null; let items = [];
+  for (let c = el.parentElement, d = 0; c && c !== document.body && d < 6; c = c.parentElement, d++) {
+    if (!c.matches('div, ul, ol, nav, section, form, fieldset, dl, [role="listbox"], [role="group"]')) continue;
+    const list = [...c.querySelectorAll(itemSel)].filter((n) => n.tagName === el.tagName && !n.closest('select') &&
+      (elInChrome || !n.closest('header, footer')));
+    if (list.length >= 3) { container = c; items = list; break; }
+  }
+  if (!container) return { error: 'Could not find a group of >= 3 sibling filter items around that click.' };
+  const options = []; const seen = new Set(); let param = '';
+  for (const it of items) {
+    const inp = it.matches('input') ? it : it.querySelector('input');
+    const label = (it.matches('input') ? txt(it.labels?.[0] || it.parentElement) : txt(it)) || it.getAttribute('aria-label') || it.getAttribute('title') || '';
+    if (!label || label.length > 40 || PLACE.test(label) || !isTaxonomyLabel(label) || seen.has(label.toLowerCase())) continue;
+    seen.add(label.toLowerCase());
+    const link = it.matches('a[href]') ? it : it.querySelector('a[href]');
+    const url = link ? taxonomyUrl(link) : null;
+    const attr = ['data-value', 'data-genre', 'data-tag', 'data-id'].find((a) => it.hasAttribute(a));
+    let value = attr ? it.getAttribute(attr) : (inp?.value || '');
+    if (!value && url) {
+      const keys = [...url.searchParams.keys()];
+      if (keys.length) { const k = keys[keys.length - 1]; value = url.searchParams.get(k); param ||= k.replace(/\[\]$/, ''); }
+      else value = url.pathname.split('/').filter(Boolean).pop() || '';
+    }
+    if (inp?.name) param ||= inp.name.replace(/\[\]$/, '');
+    options.push({ label, value: value || label, url: url?.href || null });
+  }
+  if (!options.length) return { error: 'No usable filter labels found in that group.' };
+  const heading = taxonomySection(container);
+  const urls = options.map((o) => o.url || '').join(' ');
+  const fallback = /\/genres?\b/i.test(urls) ? 'Genres' : /\/tags?\b/i.test(urls) ? 'Tags' : /\/categor/i.test(urls) ? 'Categories' : /\/countr/i.test(urls) ? 'Country' : 'Tags';
+  const group = norm(heading && heading.length <= 30 ? heading : fallback) || fallback;
+  return { kind: 'group', group, param: param || group.toLowerCase(), options };
+}
+
+function guidedEpisode() {
+  const t = document.querySelector('[data-hud-target]');
+  if (!t) return null;
+  const abs = (u) => { try { return u ? new URL(u, location.href).href : ''; } catch { return u || ''; } };
+  const okClass = (c) => /^[a-zA-Z][\w-]*$/.test(c) && c.length <= 28 && !/\d{3,}/.test(c) && !/[:\[\]\/]/.test(c);
+  const sel = (el) => { const c = [...el.classList].find(okClass); return el.tagName.toLowerCase() + (c ? '.' + c : ''); };
+  const hrefOf = (x) => x.getAttribute('href') || x.querySelector('a[href]')?.getAttribute('href') || '';
+  let best = null;
+  const start = t.closest('a[href], button, li, [data-number], [data-ep]') || t;
+  for (let c = start, d = 0; c && c.parentElement && c !== document.body && d < 5; c = c.parentElement, d++) {
+    const p = c.parentElement; const k = sel(c);
+    const items = [...p.children].filter((x) => sel(x) === k && !x.closest('header, nav, footer'));
+    if (items.length >= 3 && items.some((x) => /\d/.test(x.textContent) || x.hasAttribute('data-number') || x.hasAttribute('data-ep'))) {
+      best = { p, k, items }; break;
+    }
+  }
+  if (!best) return { error: 'Could not find a repeating episode list (>= 3 siblings) around that click.' };
+  const { p, k, items } = best;
+  const epLinks = items.every((x) => /[?&]ep=/i.test(hrefOf(x)));
+  const containerSelector = epLinks ? 'a[href*="?ep="], a[href*="&ep="]' : (k.includes('.') ? `${sel(p)} > ${k}` : `${sel(p)} > ${k}`);
+  const seen = new Set(); const samples = [];
+  for (const x of items) {
+    const href = abs(hrefOf(x));
+    const title = (x.getAttribute('title') || x.querySelector('.ep-name, .e-dynamic-name')?.textContent || x.textContent).trim().replace(/\s+/g, ' ');
+    const key = href || title;
+    if (!key || seen.has(key)) continue;
+    seen.add(key);
+    samples.push({ title, href, thumbnail: null, visibleTags: [] });
+    if (samples.length >= 15) break;
+  }
+  const requiresJs = items.every((x) => !hrefOf(x) || /^(#|javascript)/i.test(hrefOf(x)));
+  return {
+    requiresJs,
+    grid: {
+      containerSelector, itemCount: items.length,
+      jsoupSelectors: {
+        linkSelector: epLinks ? containerSelector : (items[0].tagName === 'A' ? k : `${k} a[href]`),
+        titleSelector: '.ep-name, .e-dynamic-name, [title]',
+        image: { selector: null, attribute: null, sampleUrl: null },
+        visibleTagsSelector: null
+      },
+      samples
+    }
+  };
+}
+
+const gctx = { cur: null };
+async function installGuidedHud(session) {
+  const { page, context } = session;
+  await page.exposeBinding('__hudState', ({ frame }) => (frame === page.mainFrame() && gctx.cur ? gctx.cur.hudState() : null));
+  await page.exposeBinding('__hudAct', async ({ frame }, act) => (frame === page.mainFrame() && gctx.cur ? gctx.cur.act(act) : null));
+  await page.exposeBinding('__hudClick', async ({ frame }) => { if (frame === page.mainFrame() && gctx.cur) await gctx.cur.click(); });
+  await context.addInitScript(hudBoot);
+}
+
+async function runGuided(session, site) {
+  const { context, page, browser } = session;
+  const siteDir = path.resolve('sites', site.id);
+  fs.mkdirSync(siteDir, { recursive: true });
+  const st = { step: 0, pick: false, msg: '', single: false };
+  const data = { grid: null, gridUrl: '', groups: {}, paramMap: {}, dropdowns: [], custom: [], history: [], filterSnap: null, episode: null };
+  const closedError = () => Object.assign(new Error('Firefox window closed'), { userClosed: true });
+  const closed = new Promise((_, reject) => {
+    page.once('close', () => reject(closedError()));
+    browser.once('disconnected', () => reject(closedError()));
+  });
+  closed.catch(() => {});
+  let finish;
+  const finished = new Promise((resolve) => { finish = resolve; });
+  const opened = await openWithMirrorFallback(session, site);
+  const { baseUrl, capture } = opened;
+  const { streams, apis, pending } = capture;
+  let busy = false;
+
+  const STEPS = [
+    { title: 'Step 1/4: Catalog Page', prompt: 'Navigate to the catalog, turn Pick Card Mode ON, then click 1 anime/movie card.' },
+    { title: 'Step 2/4: Filters', prompt: 'Turn capture ON, then click a dropdown, or one filter/tag link per group.' },
+    { title: 'Step 3/4: Episodes', prompt: 'Open a watch page, turn Pick ON and click Episode 1 (or choose Single Video).' },
+    { title: 'Step 4/4: Stream', prompt: 'Press Play / choose Sub, Dub or a server. Streams are sniffed live. Then Save & Finish.' }
+  ];
+  const filterOptionCount = () => Object.values(data.groups).reduce((n, g) => n + g.length, 0);
+  const hudState = () => {
+    const g = data.grid?.detectedGrids?.[0];
+    const buttons = [];
+    if (st.step === 0) buttons.push({ act: 'toggle', label: `Pick Card Mode: ${st.pick ? 'ON' : 'OFF'}`, on: st.pick }, { act: 'next', label: 'Next: Filters \u2192' });
+    if (st.step === 1) buttons.push({ act: 'toggle', label: `Capture Filter Clicks: ${st.pick ? 'ON' : 'OFF'}`, on: st.pick },
+      { act: 'undo', label: 'Undo Last Group' }, { act: 'next', label: 'Next: Episodes \u2192' });
+    if (st.step === 2) buttons.push({ act: 'toggle', label: `Pick Episode 1: ${st.pick ? 'ON' : 'OFF'}`, on: st.pick },
+      { act: 'single', label: 'Single Video (No Episodes)' }, { act: 'next', label: 'Next: Stream \u2192' });
+    if (st.step === 3) buttons.push({ act: 'finish', label: 'Save & Finish' });
+    return {
+      title: STEPS[st.step].title, prompt: STEPS[st.step].prompt, msg: st.msg, buttons,
+      intercept: st.pick && st.step < 3,
+      summary: `Cards: ${g?.itemCount || 0} | Filters: ${Object.keys(data.groups).length} groups / ${filterOptionCount()} | Eps: ${data.episode?.grid?.itemCount || 0} | Streams: ${streams.size}`
+    };
+  };
+
+  const snapshotFilters = async () => {
+    data.filterSnap = await inspectTaxonomy(page, analyzeFilters).catch(() => data.filterSnap);
+  };
+  const mergeOptions = (name, options, param) => {
+    const cur = data.groups[name] || (data.groups[name] = []);
+    for (const o of options) if (!cur.some((x) => x.label.toLowerCase() === o.label.toLowerCase())) cur.push(o);
+    data.paramMap[name] ||= param;
+  };
+  const handleClick = async () => {
+    const mark = () => page.evaluate(() => document.querySelectorAll('[data-hud-target]').forEach((n) => n.removeAttribute('data-hud-target'))).catch(() => {});
+    try {
+      if (st.step === 0) {
+        const lazy = await page.evaluate(detectLazyImgAttr).catch(() => 'src');
+        const grid = await page.evaluate(`(${analyzeGrid})(${JSON.stringify(lazy)}, document.querySelector('[data-hud-target]'))`).catch(() => null);
+        const g = grid?.detectedGrids?.[0];
+        if (!g?.samples?.length) { st.msg = 'No card grid found at that click - click directly on a poster or title.'; return; }
+        if (g.itemCount < 3) { st.msg = `Only ${g.itemCount} cards matched - need >= 3 siblings.`; return; }
+        data.grid = grid; data.gridUrl = stripHash(page.url());
+        await page.evaluate((s) => { try { document.querySelectorAll(s).forEach((e) => { e.style.outline = '3px solid #22c55e'; }); } catch { /* ignore */ } }, g.containerSelector).catch(() => {});
+        st.msg = `Captured ${g.itemCount} cards (${g.samples.length} samples).`;
+      } else if (st.step === 1) {
+        const r = await page.evaluate(`(() => { ${taxonomyHelpers}\n return (${guidedFilter})(); })()`).catch(() => null);
+        if (!r || r.error || !r.options?.length) { st.msg = r?.error || 'Nothing captured from that click.'; return; }
+        data.history.push(JSON.stringify({ groups: data.groups, paramMap: data.paramMap, dropdowns: data.dropdowns, custom: data.custom }));
+        mergeOptions(r.group, r.options, r.param);
+        if (r.kind === 'select') data.dropdowns.push({ name: r.param, id: r.id, options: r.options });
+        else data.custom.push({ name: r.group, options: r.options });
+        await snapshotFilters();
+        st.msg = `Captured "${r.group}": ${r.options.length} options.`;
+      } else if (st.step === 2) {
+        const r = await page.evaluate(guidedEpisode).catch(() => null);
+        if (!r || r.error) { st.msg = r?.error || 'Nothing captured from that click.'; return; }
+        data.episode = r; st.single = false;
+        st.msg = `Captured ${r.grid.itemCount} episodes${r.requiresJs ? ' (JS-rendered)' : ''}.`;
+      }
+    } finally {
+      await mark();
+    }
+  };
+  const act = async (name) => {
+    if (name === 'toggle') { st.pick = !st.pick; st.msg = ''; }
+    else if (name === 'next') {
+      if (st.step === 0 && !data.grid) st.msg = 'Capture a card grid first (Pick Card Mode ON, click a card).';
+      else {
+        if (st.step === 1) await snapshotFilters();
+        st.step = Math.min(3, st.step + 1); st.pick = false; st.msg = '';
+      }
+    } else if (name === 'undo') {
+      const prev = data.history.pop();
+      if (prev) { Object.assign(data, JSON.parse(prev)); st.msg = 'Last group removed.'; } else st.msg = 'Nothing to undo.';
+    } else if (name === 'single') {
+      data.episode = null; st.single = true; st.step = 3; st.pick = false; st.msg = 'Single video mode.';
+    } else if (name === 'finish') {
+      finish();
+    }
+    return hudState();
+  };
+  gctx.cur = {
+    hudState,
+    act,
+    click: async () => {
+      if (busy) return;
+      busy = true;
+      try { await handleClick(); } finally { busy = false; }
+    }
+  };
+
+  console.log('GUIDED MODE: follow the HUD in the Firefox window (bottom-right). Close the window to abort.');
+  try {
+    await Promise.race([finished, closed]);
+  } finally {
+    gctx.cur = null;
+  }
+  checkBrowserOpen(session);
+
+  // ---- finalize: write the canonical 5 JSON files ----
+  const watchPageUrl = page.url();
+  await extractDomVideos(page, streams, watchPageUrl);
+  const controls = await page.evaluate(analyzeControls).catch(() => ({ audioOptions: [], servers: [], qualities: [] }));
+  const watchAuto = await page.evaluate(analyzeWatch, episodeSelectors).catch(() => ({ iframes: [], detectedGrids: [] }));
+  const pageUrl = data.gridUrl || stripHash(baseUrl);
+  const origin = new URL(pageUrl).origin;
+  const grid = data.grid || { detectedGrids: [], pagination: null, cardTags: [] };
+  writeJson(path.join(siteDir, '1_search_dom.json'), { pageUrl, requiresJsRender: opened.requiresJsRender, iframes: [], detectedGrids: grid.detectedGrids || [], pagination: grid.pagination ?? null });
+
+  const f = data.filterSnap;
+  const fg = Object.keys(data.groups).length ? { ...data.groups } : { ...(f?.filterGroups || {}) };
+  const paramMap = Object.keys(data.paramMap).length ? { ...data.paramMap } : { ...(f?.filterParamMap || {}) };
+  const addTags = (opts) => {
+    if (!opts?.length) return;
+    const cur = fg.Tags || (fg.Tags = []);
+    for (const o of opts) if (!cur.some((x) => x.label.toLowerCase() === o.label.toLowerCase())) cur.push(o);
+    paramMap.Tags ||= 'tags';
+  };
+  addTags((grid.cardTags || []).filter((t) => t && t.length <= 30 && isTaxonomyLabel(t))
+    .map((t) => ({ label: t, value: t.toLowerCase().replace(/\s+/g, '-'), url: null })));
+  addTags(await inspectTaxonomy(page, extractTaxonomyFromPage, true).catch(() => []));
+  let searchUrlPattern = null;
+  if (f?.searchAction && f.queryParam) {
+    const u = new URL(f.searchAction);
+    u.searchParams.set(f.queryParam, '{query}');
+    searchUrlPattern = u.href.replace('%7Bquery%7D', '{query}');
+  }
+  searchUrlPattern ||= `${origin}/search?keyword={query}`;
+  const allTagLabels = [...new Set(Object.values(fg).flat().map((o) => o.label))];
+  writeJson(path.join(siteDir, '2_filters.json'), {
+    siteOrigin: origin, searchUrlPattern,
+    filterParamKeys: [...new Set(Object.values(paramMap).filter(Boolean))],
+    filterFormAction: f?.filterFormAction || null, filterParamMap: paramMap,
+    forms: f?.forms || [], dropdowns: data.dropdowns.length ? data.dropdowns : (f?.dropdowns || []),
+    inputGroups: f?.inputGroups || [], customDataFilters: data.custom.length ? data.custom : (f?.customDataFilters || []),
+    totalTagsFound: allTagLabels.length, tagsAndCategories: allTagLabels, filterGroups: fg
+  });
+
+  await Promise.race([Promise.allSettled([...pending]), sleep(1000)]);
+  const ep = data.episode;
+  const detectedEpisodes = ep ? [ep.grid] : (st.single ? [] : watchAuto.detectedGrids);
+  const episodesCount = detectedEpisodes[0]?.itemCount || 0;
+  const requiresJsEpisodes = !!(ep?.requiresJs || capture.episodeApi || apis.some((a) => episodeListApi.test(new URL(a.url).pathname)));
+  const hasWatch = !!(streams.size || ep || st.single || watchAuto.iframes.length);
+  const watchUrl = hasWatch ? watchPageUrl : '';
+  const iframes = watchAuto.iframes.filter((i) => !isAd(i.src));
+  writeJson(path.join(siteDir, '3_watch_dom.json'), {
+    pageUrl: watchUrl, singleVideoMode: st.single || (!episodesCount && !requiresJsEpisodes), requiresJsEpisodes,
+    iframes, detectedGrids: detectedEpisodes, pagination: null
+  });
+
+  const cookies = await context.cookies([watchUrl || pageUrl, ...streams.keys()]).catch(() => []);
+  const outStreams = [];
+  for (const s of [...streams.values()]) {
+    checkBrowserOpen(session);
+    const frameUrl = /^https?:\/\//i.test(s.frameUrl) ? s.frameUrl : watchUrl || pageUrl;
+    const h = {
+      ...s.headers,
+      referer: s.headers.referer || frameUrl,
+      origin: s.headers.origin || new URL(frameUrl).origin,
+      'user-agent': s.headers['user-agent'] || UA
+    };
+    const streamCookies = await s.cookieHeader ?? (await context.cookies(s.url).catch(() => []))
+      .map((c) => `${c.name}=${c.value}`).join('; ');
+    if (streamCookies) h.cookie = streamCookies;
+    const isDash = /\.mpd(?:[?#]|$)/i.test(s.url) || /dash\+xml/i.test(s.mime);
+    const isMp4 = /\.mp4(?:[?#]|$)/i.test(s.url) || /video\/mp4/i.test(s.mime);
+    const info = isDash ? { deliveryType: 'DASH', variants: [] } : isMp4 ? { deliveryType: 'MP4', variants: [] } :
+      await fetchVariants(context, s.url, h) || { deliveryType: 'HLS_SINGLE', variants: [] };
+    const type = info.deliveryType === 'DASH' ? 'mpd' : info.deliveryType === 'MP4' ? 'mp4' : 'm3u8';
+    outStreams.push({ url: s.url, type, deliveryType: info.deliveryType, variants: info.variants, frameUrl,
+      headers: { Referer: h.referer, Origin: h.origin, 'User-Agent': h['user-agent'], Cookie: streamCookies } });
+  }
+  const m = outStreams[0];
+  const authNames = ['authorization', 'x-auth-token', 'x-api-key']
+    .filter((k) => outStreams.some((s) => streams.get(s.url)?.headers[k]))
+    .map((k) => k.split('-').map((p) => p[0].toUpperCase() + p.slice(1)).join('-'));
+  let qualities = controls.qualities;
+  if (!qualities.length) {
+    qualities = [...new Set(outStreams.flatMap((s) => s.variants).map((v) => v.resolution.split('x')[1]).filter(Boolean))]
+      .sort((a, b) => b - a).map((q) => ({ label: q + 'p' }));
+  }
+  writeJson(path.join(siteDir, '4_streams.json'), {
+    pageUrl: watchUrl,
+    origin: m?.headers.Origin || new URL(watchUrl || pageUrl).origin,
+    referer: m?.headers.Referer || watchUrl,
+    userAgent: UA,
+    cookies: cookies.map((c) => `${c.name}=${c.value}`).join('; '),
+    streams: outStreams,
+    playerControls: { audioOptions: controls.audioOptions, servers: controls.servers, qualities },
+    streamRequirements: {
+      supportsMultipleStreams: outStreams.length > 1 || outStreams.some((s) => s.variants.length > 1),
+      requiresCookies: cookies.length > 0,
+      cookieNames: cookies.map((c) => c.name),
+      requiresReferer: !!m?.headers.Referer,
+      referer: m?.headers.Referer || '',
+      origin: m?.headers.Origin || '',
+      requiresAuthHeader: authNames.length > 0,
+      authHeaders: authNames,
+      hasExpiringUrlTokens: outStreams.some((s) => /[?&](token|expires|exp|sig|signature|hash)=/i.test(s.url)),
+      storageAuthKeys: []
+    }
+  });
+  capture.stop();
+  writeJson(path.join(siteDir, '5_spa_apis.json'), { capturedApis: apis });
+
+  const cardsCount = grid.detectedGrids?.[0]?.samples?.length || 0;
+  const streamsCount = outStreams.length;
+  const status = cardsCount >= 1 && (streamsCount > 0 || episodesCount > 0 || iframes.length > 0 || st.single) ? 'WORKING' : 'CATALOG_ONLY';
+  const idx = repo.sites.findIndex((s) => s.id === site.id);
+  const mirrors = [site.baseUrl, ...(site.mirrors || [])].map((u) => u.replace(/\/$/, '')).filter((u, i, a) => u !== baseUrl && a.indexOf(u) === i);
+  const entry = {
+    id: site.id, name: site.name, baseUrl, mirrors, status,
+    category: 'anime', language: 'en', version: 1, enabled: true, iconUrl: `${baseUrl}/favicon.ico`,
+    files: {
+      searchDom: `sites/${site.id}/1_search_dom.json`, filters: `sites/${site.id}/2_filters.json`,
+      watchDom: `sites/${site.id}/3_watch_dom.json`, streams: `sites/${site.id}/4_streams.json`, spaApis: `sites/${site.id}/5_spa_apis.json`
+    }
+  };
+  if (idx >= 0) repo.sites[idx] = { ...repo.sites[idx], ...entry, version: (repo.sites[idx].version || 1) + 1 };
+  else repo.sites.push(entry);
+  repo.updatedAt = new Date().toISOString().slice(0, 10);
+  writeJson(repoPath, repo);
+  session.capture = null;
+  return {
+    id: site.id, name: site.name, status, resolvedUrl: baseUrl, cardsCount, filterGroupsCount: Object.keys(fg).length,
+    episodesCount, streamsCount, apisCount: apis.length, error: null
+  };
+}
+
 AD_HOST_SET = await loadAdBlockSet();
 const browser = await firefox.launch({
   headless: false,
@@ -1302,10 +1710,11 @@ const browser = await firefox.launch({
 const results = [];
 try {
   const session = await createSession(browser);
+  if (guided) await installGuidedHud(session);
   for (const site of selectedTargets) {
-    console.log(`\n=== Extracting ${site.name} ===`);
+    console.log(`\n=== ${guided ? 'Guided inspection' : 'Extracting'} ${site.name} ===`);
     try {
-      const res = await extractSite(session, site);
+      const res = guided ? await runGuided(session, site) : await extractSite(session, site);
       results.push(res);
       console.log(`  [${res.status}] sites/${site.id}/ (cards=${res.cardsCount}, eps=${res.episodesCount}, streams=${res.streamsCount})`);
     } catch (e) {
@@ -1342,7 +1751,7 @@ const report = {
   },
   results
 };
-writeJson(path.resolve('extraction-report.json'), report);
+if (!guided) writeJson(path.resolve('extraction-report.json'), report);
 console.log('\n=== EXTRACTION SUMMARY ===');
 console.table(results.map(({ id, name, status, cardsCount, filterGroupsCount, episodesCount, streamsCount, apisCount }) => ({
   id, name, status, cards: cardsCount, filters: filterGroupsCount, eps: episodesCount, streams: streamsCount, apis: apisCount

@@ -1,8 +1,140 @@
 {
-  "pageUrl": "",
-  "singleVideoMode": true,
-  "requiresJsEpisodes": false,
-  "iframes": [],
-  "detectedGrids": [],
+  "pageUrl": "https://www.miruro.tv/watch/7oSZWutNHE2AGglkr7YdMEgEAPg9ZKjy/attack-on-titan?ep=1&audio=dub",
+  "iframes": [
+    {
+      "src": "https://theanimecommunity.com/embed-widget?v=mxe4bojx",
+      "selector": "iframe#anime-community-comment-section-iframe"
+    }
+  ],
+  "detectedGrids": [
+    {
+      "containerSelector": "div._listWrapper_8d6f7_25 > a._styledLink_8d6f7_145",
+      "itemCount": 10,
+      "jsoupSelectors": {
+        "linkSelector": "self (a[href])",
+        "titleSelector": "self",
+        "image": {
+          "selector": "div._sideListCard_8d6f7_36.animSlideUp > div._sideListCardImage_8d6f7_73 > img._image_1r2hh_1._sideListCoverImage_8d6f7_84",
+          "attribute": "src",
+          "sampleUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/19391.jpg"
+        },
+        "visibleTagsSelector": "div._sideListCard_8d6f7_36.animSlideUp > div._cardContent_8d6f7_149 > div._sideListCardDetails_8d6f7_105 > div._rail_mpnb7_1._episodeTrackRail_8d6f7_126"
+      },
+      "samples": [
+        {
+          "title": "Attack on Titan Picture Drama",
+          "href": "/watch/rwBR5R9cVP9YwsAFK9lozTR7CIK-31p8/attack-on-titan-picture-drama",
+          "thumbnail": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/19391.jpg",
+          "visibleTags": []
+        },
+        {
+          "title": "Attack on Titan OVA",
+          "href": "/watch/Vr28SYiCKA47NX2sd5fVeAAXCWnLQ8uo/attack-on-titan-ova",
+          "thumbnail": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/18397-rG4Vpg67Kr0j.jpg",
+          "visibleTags": []
+        },
+        {
+          "title": "Attack on Titan Part I: Crimson Bow and Arrow",
+          "href": "/watch/ultf0u9sumiVs7bbOKIqiMGevuEDv65w/shingeki-no-kyojin-zenpen-guren-no-yumiya",
+          "thumbnail": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/20691-xKJkvnhezBb0.jpg",
+          "visibleTags": []
+        }
+      ]
+    },
+    {
+      "containerSelector": "div._seasonCardGrid_w63hu_7 > a._seasonCard_w63hu_7",
+      "itemCount": 7,
+      "jsoupSelectors": {
+        "linkSelector": "self (a[href])",
+        "titleSelector": "div._cardContent_w63hu_92 > div._seasonSubtitle_w63hu_103",
+        "image": {
+          "selector": "img._image_1r2hh_1._seasonCover_w63hu_84",
+          "attribute": "src",
+          "sampleUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx16498-buvcRTBx4NSm.jpg"
+        },
+        "visibleTagsSelector": null
+      },
+      "samples": [
+        {
+          "title": "2013",
+          "href": "/watch/7oSZWutNHE2AGglkr7YdMEgEAPg9ZKjy/attack-on-titan",
+          "thumbnail": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx16498-buvcRTBx4NSm.jpg",
+          "visibleTags": []
+        },
+        {
+          "title": "2017",
+          "href": "/watch/4ueoEcknQTuxhugoCK2KrtDthkimaK4r/attack-on-titan-season-2",
+          "thumbnail": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx20958-HuFJyr54Mmir.jpg",
+          "visibleTags": []
+        },
+        {
+          "title": "Part 1",
+          "href": "/watch/d7UIr4jEBKpwNC_dstdUyP_XQhHLEYBB/attack-on-titan-season-3",
+          "thumbnail": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx99147-AiPDD8cwlCfi.jpg",
+          "visibleTags": []
+        }
+      ]
+    },
+    {
+      "containerSelector": "div._navList_1w3yg_94 > a._navItem_1w3yg_107",
+      "itemCount": 5,
+      "jsoupSelectors": {
+        "linkSelector": "self (a[href])",
+        "titleSelector": "self",
+        "image": null,
+        "visibleTagsSelector": null
+      },
+      "samples": [
+        {
+          "title": "",
+          "href": "/",
+          "thumbnail": null,
+          "visibleTags": []
+        },
+        {
+          "title": "",
+          "href": "/trending",
+          "thumbnail": null,
+          "visibleTags": []
+        },
+        {
+          "title": "",
+          "href": "/schedule",
+          "thumbnail": null,
+          "visibleTags": []
+        }
+      ]
+    },
+    {
+      "containerSelector": "div._genreContainer_168qj_50 > a._genreTag_16969_1",
+      "itemCount": 4,
+      "jsoupSelectors": {
+        "linkSelector": "self (a[href])",
+        "titleSelector": "self",
+        "image": null,
+        "visibleTagsSelector": null
+      },
+      "samples": [
+        {
+          "title": "Action",
+          "href": "/search?genre=Action&sort=-popularity",
+          "thumbnail": null,
+          "visibleTags": []
+        },
+        {
+          "title": "Drama",
+          "href": "/search?genre=Drama&sort=-popularity",
+          "thumbnail": null,
+          "visibleTags": []
+        },
+        {
+          "title": "Fantasy",
+          "href": "/search?genre=Fantasy&sort=-popularity",
+          "thumbnail": null,
+          "visibleTags": []
+        }
+      ]
+    }
+  ],
   "pagination": null
 }

@@ -3,7 +3,7 @@
   "name": "AniStream Personal Sites",
   "author": "your-github-username",
   "version": 1,
-  "updatedAt": "2026-12-08",
+  "updatedAt": "2026-12-10",
   "sites": [
     {
       "id": "miruro",
@@ -25,18 +25,18 @@
     {
       "id": "hianime",
       "name": "HiAnime",
-      "baseUrl": "https://hianime.at",
+      "baseUrl": "https://hianime.fm",
       "mirrors": [
-        "https://hianime.fm",
+        "https://hianime.at",
         "https://hianimes.se",
         "https://hianime.ro",
         "https://aniwatchtv.to"
       ],
       "category": "anime",
       "language": "en",
-      "version": 9,
+      "version": 10,
       "enabled": true,
-      "iconUrl": "https://hianime.at/favicon.ico",
+      "iconUrl": "https://hianime.fm/favicon.ico",
       "files": {
         "searchDom": "sites/hianime/1_search_dom.json",
         "filters": "sites/hianime/2_filters.json",
@@ -55,7 +55,7 @@
       ],
       "category": "anime",
       "language": "en",
-      "version": 5,
+      "version": 6,
       "enabled": true,
       "iconUrl": "https://reanime.to/favicon.ico",
       "files": {
@@ -96,7 +96,7 @@
       ],
       "category": "anime",
       "language": "en",
-      "version": 3,
+      "version": 4,
       "enabled": true,
       "iconUrl": "https://asiaflix.in/favicon.ico",
       "files": {

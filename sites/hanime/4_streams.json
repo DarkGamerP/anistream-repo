@@ -1,10 +1,23 @@
 {
-  "pageUrl": "",
+  "pageUrl": "https://hanime.tv/videos/hentai/kyou-wa-yubiwa-wo-hazusu-kara-2",
   "origin": "https://hanime.tv",
-  "referer": "",
-  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:134.0) Gecko/20100101 Firefox/134.0",
-  "cookies": "",
-  "streams": [],
+  "referer": "https://hanime.tv/videos/hentai/kyou-wa-yubiwa-wo-hazusu-kara-2",
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:162.0) Gecko/20100101 Firefox/162.0",
+  "cookies": "in_d4=1",
+  "streams": [
+    {
+      "url": "https://hanime.tv/hls/3621/m42bzhcbc0kpA5zz1l2pqjsxlAZ66r9nAwkdxfchlwz7zlA1tc3z8vwAgk4vg8t59jkzhj72cl3bsqsbjnx17074jcvdp5707r63jcw5yA3885gh5cjAmm3pfvgjbkvd33",
+      "type": "MEDIA_STREAM",
+      "frameId": 0,
+      "method": "GET",
+      "headers": {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:162.0) Gecko/20100101 Firefox/162.0",
+        "Referer": "https://hanime.tv/videos/hentai/kyou-wa-yubiwa-wo-hazusu-kara-2"
+      },
+      "hasSplitAudio": false,
+      "deliveryType": "HLS_SINGLE"
+    }
+  ],
   "playerControls": {
     "audioOptions": [],
     "servers": [],
@@ -12,13 +25,18 @@
   },
   "streamRequirements": {
     "supportsMultipleStreams": false,
-    "requiresCookies": false,
-    "cookieNames": [],
-    "requiresReferer": false,
-    "referer": "",
-    "origin": "",
-    "requiresAuthHeader": false,
-    "authHeaders": [],
+    "requiresCookies": true,
+    "cookieNames": [
+      "in_d4"
+    ],
+    "requiresReferer": true,
+    "referer": "https://hanime.tv/videos/hentai/kyou-wa-yubiwa-wo-hazusu-kara-2",
+    "origin": "https://hanime.tv",
+    "requiresAuthHeader": true,
+    "authHeaders": [
+      "x-csrf-token",
+      "x-signature"
+    ],
     "hasExpiringUrlTokens": false,
     "storageAuthKeys": []
   }

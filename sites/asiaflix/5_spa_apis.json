@@ -2,6 +2,18 @@
   "capturedApis": [
     {
       "method": "GET",
+      "url": "https://sleepoverlimitprofound.com/ntv.json?key=565d7d17476706a918cd0ed198c8aa62&vstc=4&uuid=01a25e32-297d-7fcf-9ecc-dd1d0c4196fd&custom=%7B%22d37e3bc4%22%3A%22a%22%7D&rb=e",
+      "requestBody": null,
+      "topLevelKeys": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "samplePreview": "[{\"title\":\"Click & play in your browser\",\"imageUrl\":\"https://cdn.storageimagedisplay.com/cti/f0/6b/71/f06b710308f08600b420ee903cb3e5c6/1795789193.png\",\"impr\":\"/impr.gif?sid=H4sIAAAAAAAC_1xSvY8ctRv2nO5-v4ICCSKQqEaIgkjs3ox3vpZQIT50BSEigQhReWzPxtnZ8dzYs3vZKkdQJCquoKCcffY-EIEICnq0RwUSgpFAuiJXQMV_gXaz4iIs-X1f-7UeP89j35_V56SLmp1de0dPVZ6z7bDruS_fVIXQE-NeveH6Xte74t5URRRccfeWoRq_6veCrnfZfVvyod6mnu95vue7b6lKZnpve9WFKh8GtOt7QZdSv-tTir3qvzumdmCYAzE-J89Aifbpv7KPoPgCxejbN6QZWl2-8uaozpnVFcbi5P1iWOhJgdFFmVUOsuJkfRratIR8sQFdnKxVQI8PlyqQqpZsPPcIaXGypop0fPSYbZpDFkjFU5iMF5D5AootwPU9KDEAF9i5imJ0tFMIxR632LLVkq1yF2r"
+    },
+    {
+      "method": "GET",
       "url": "https://api.asiaflix.net/v1/tracking/recommendations",
       "requestBody": null,
       "topLevelKeys": [
@@ -12,26 +24,14 @@
     },
     {
       "method": "POST",
-      "url": "https://rushloiters.qpon/_v3gUNML4Xbl2s1QhKjJ*hWHmcGQwMVNSMGyIbcmJUUA4zPXZ4aR6pDlDm0PNpTjevyFuG4oC*1xjkJI*OOaqUZ3Q6GOupI7PG05hJiXXbFajti0wR*lhhVLmIwFiJw2hGmyQGFNez33Dv448bi5RsN9m6zOCWMCLoq4pLItmmDhn6HNxNe7ax541WiLJX17ggyNf5wlcfbulTyQtv7PGgJmFKnGLoH?ck9=eyJzIjoiMTUzNng4NjQiLCJiIjoiMTM2Nng5MDAiLCJyIjoiIiwicSI6Imh0dHBzOi8vYXNpYWZsaXguaW4vc2hvd3M%2FY291bnRyeT1Tb3V0aCUyMEtvcmVhIiwiaCI6OTEwNywidCI6LTMzMCwieiI6MzAzOCwiayI6MCwidSI6IiIsImYiOmZhbHNlLCJ3aCI6Im5vdCBpbiBpZnJhbWUiLCJpaCI6IjEzODB4OTkyIiwiZSI6IjRhYjhod2ljenMwb3U3ciIsIm8iOnRydWUsIm0iOjE3OTY3NDU3ODI2NzEsInciOiIlN0IlMjJ0aXRsZSUyMiUzQSUyMkFzaWFmbGl4JTIwLSUyMERyYW1hcyUyQyUyMG1vdmllcyUyMGFuZCUyMHNob3dzJTIwJTdDJTIwS2RyYW1hJTJDJTIwQ2RyYSUyMiUyQyUyMmtleXdvcmRzJTIyJTNBJTVCJTIyQXNpYWZsaXglMjIlMkMlMjJ3YXRjaCUyMGFzaWFuJTIwZHJhbWElMjBvbmxpbmUlMjIlMkMlMjJmcmVlJTIwa2RyYW1hJTIyJTVEJTJDJTIydG9wd29yZHMlMjIlM0ElNUIlMjJvdXIlM0E3JTIyJTJDJTIydGhlJTNBNSUyMiUyQyUyMnZpZGVvJTNBNCUyMiU1RCU3RCIsInRzIjo1LCJwciI6MSwiaGMiOjgsImJsIjotMSwiYmMiOjMsInZ2IjoiR29vZ2xlIEluYy4gKE5WSURJQSkiLCJ2ciI6IkFOR0xFIChOVklESUEsIE5WSURJQSBHZUZvcmNlIEdUWCA5ODAgRGlyZWN0M0QxMSB2c181XzAgcHNfNV8wKSwgb3Igc2ltaWxhciIsImFjIjozLCJjdCI6InVua25vd24iLCJjZXQiOiJ1bmtub3duIiwiY2RsbSI6LTEsImNkbCI6LTEsImNydHQiOi0xLCJ0bXMiOjEsImNlIjp0cnVlLCJjZCI6MjQsIm9yIjoibGFuZHNjYXBlLXByaW1hcnkiLCJkdCI6ZmFsc2UsImNtIjp7ImZjIjo1NiwiaGwiOjE4LCJtZGMiOjAsIm1pIjoiIiwicG1pIjoiIiwicHQiOiJub25lIiwic2QiOjAsInN2YyI6NSwic3h5IjoiMywzIn19",
+      "url": "https://rushloiters.qpon/NKIpFhwPUvrqoaA9i3yN9MAurZmxbyiUjpk9LsHoTQdpTLrGXBwb5b3H6yyNcKCBh6AGhsOgwrLIIO7BAzG3A6_r2qxd0iafVqq7bZcB3XllsIq5Y58SyZI4l0wYzV2iHkR*3a_v2aKtZYSx1XI1lDvF7n9Grb1fdzbWVQkJ_50F*D2hH4_jPB5W6drLF9p9T18SmTuRr2HPVEbBUPFMCQA3uB4vC5w?ck9=eyJzIjoiMTUzNng4NjQiLCJiIjoiMTM2Nng5MDAiLCJyIjoiIiwicSI6Imh0dHBzOi8vYXNpYWZsaXguaW4vc2hvd3M%2FY291bnRyeT1Tb3V0aCUyMEtvcmVhIiwiaCI6NTkwMSwidCI6LTMzMCwieiI6OTQ1LCJrIjowLCJ1IjoiIiwiZiI6ZmFsc2UsIndoIjoibm90IGluIGlmcmFtZSIsImloIjoiMTM4MHg5OTIiLCJlIjoiZHJ5M2Fmc2t4bzZoNWl1IiwibyI6dHJ1ZSwibSI6MTc5Njg3NjY5MDM4OSwidyI6IiU3QiUyMnRpdGxlJTIyJTNBJTIyQXNpYWZsaXglMjAtJTIwRHJhbWFzJTJDJTIwbW92aWVzJTIwYW5kJTIwc2hvd3MlMjAlN0MlMjBLZHJhbWElMkMlMjBDZHJhJTIyJTJDJTIya2V5d29yZHMlMjIlM0ElNUIlMjJBc2lhZmxpeCUyMiUyQyUyMndhdGNoJTIwYXNpYW4lMjBkcmFtYSUyMG9ubGluZSUyMiUyQyUyMmZyZWUlMjBrZHJhbWElMjIlNUQlMkMlMjJ0b3B3b3JkcyUyMiUzQSU1QiUyMm91ciUzQTclMjIlMkMlMjJ0aGUlM0E1JTIyJTJDJTIyYXBwJTNBNCUyMiU1RCU3RCIsInRzIjo1LCJwciI6MSwiaGMiOjgsImJsIjotMSwiYmMiOjMsInZ2IjoiR29vZ2xlIEluYy4gKE5WSURJQSkiLCJ2ciI6IkFOR0xFIChOVklESUEsIE5WSURJQSBHZUZvcmNlIEdUWCA5ODAgRGlyZWN0M0QxMSB2c181XzAgcHNfNV8wKSwgb3Igc2ltaWxhciIsImFjIjozLCJjdCI6InVua25vd24iLCJjZXQiOiJ1bmtub3duIiwiY2RsbSI6LTEsImNkbCI6LTEsImNydHQiOi0xLCJ0bXMiOjEsImNlIjp0cnVlLCJjZCI6MjQsIm9yIjoibGFuZHNjYXBlLXByaW1hcnkiLCJkdCI6ZmFsc2UsImNtIjp7ImZjIjo1NiwiaGwiOjE1LCJtZGMiOjAsIm1pIjoiIiwicG1pIjoiIiwicHQiOiJub25lIiwic2QiOjAsInN2YyI6NSwic3h5IjoiMywzIn19",
       "requestBody": "{\"t\":0,\"td\":0,\"r\":0,\"e\":{},\"i\":{},\"oE\":{},\"oI\":{}}",
       "topLevelKeys": [
         "t",
         "u",
         "b"
       ],
-      "samplePreview": "{\"t\":7200,\"u\":\"https://nevoyclines.rest/XS6plGSJx*2tKike3pAvo0pE3jEkzJmi5LodQ5vcrgASizZkaILqoppIH*JHjKf_G_PuzvPObCd1WY*ZNGiJGF2n0ZFeMmz9RF3hziYnisObSaC1STcKTF2NZAo*ypxuSxem5k3J5e6gz6XO9uSSlfd6_nbpGt_9CJkRvJpWHdv3Lu_GPTRinDUaKUX5xP0gKggz6Yt7TrzRs5qKgJUHXyTsU3Q0RoM__2GFiQRmQHPkqXL1EvQL59nYNSjs_gyjN4exkpptTXQF9v3I3BFJ1gQx1qnaF876OTM3jahpYTyCoKliTMs5SlcnQQopWbS*u7Kgom4IRWqU4XgdoA9LHncuSE91k0_l2n*nCHSf43IFn87fUl2EkDCtT2j2M8t5uLoRO1bfyGWXRQ4qgQInb4dviyQN4Ap8oRvQclgRHXj78olbHvrMA9IH7eCiGcuUwMMSp1wTQLUau1LEllCZhR3eGzNaXOhFrr23JsH5T925cAFEbVIg_jkNua_BdVZpa4hpOImIUkk5w*h1Xkx1BwGUMcbnEN0HhybC4s8ZLzubTLvb"
-    },
-    {
-      "method": "GET",
-      "url": "https://sleepoverlimitprofound.com/ntv.json?key=565d7d17476706a918cd0ed198c8aa62&vstc=4&uuid=01a25664-aba0-742d-9ef9-ddc43e1b85e0&custom=%7B%22d37e3bc4%22%3A%22a%22%7D&rb=e",
-      "requestBody": null,
-      "topLevelKeys": [
-        "0",
-        "1",
-        "2",
-        "3"
-      ],
-      "samplePreview": "[{\"title\":\"Ready to play with me? Do it now!\",\"imageUrl\":\"https://cdn.storageimagedisplay.com/cti/a8/d0/ae/a8d0aed6452ee9315008d94517beccfe/1796221278.png\",\"impr\":\"/impr.gif?sid=H4sIAAAAAAAC_1xSzYscRRytHna9eBA0qMdGPKg4s9Uf0x_Gk6hhD8ZookE81VdPaqenu7ere2Yzp6wRwZN78OCx581uVogGBf8Amc1JQbAPwgjZi3-C4FlmMrjBOvw-6le8eu_x-2JWn5Meara89l4-1WnKdvo9ar9yU2cynxj76g3boT162b6ps8C_bB-sQjl-w_H8Hn3VvqLEMN9xqUOpQx37XV2qJD_YWU-hiwe-23Oo33PdoOf4EQ7K_9-Y2oJhFuT4nDwLLdtn_ko-hRYLZKMf3lZmWOXF6--M6pRVeYmxPP0oG2b5JMPookxKC0l2unmN3LSEfNNBnp1uVCAfH69UgOuWdJ5_BJ6dbqiCj08es-UpVAYun8ZkvIBKF9BsAZHfhZYDCIndq8hGJ7uZ1OzxiK1GLdku9q"
+      "samplePreview": "{\"t\":1200,\"u\":\"https://nevoyclines.rest/5GX_llPAAPXEPcnstQImXVa9C9Q3*JgoNVNzrQojwLt6yr41ENAQ5W5daGscnieluG4wvY5EM39kNE04yaICbMzkkrBNzgt0qbmzgJvYKvdlXC6cxskUb_iS2cg9749NhxMFESdfpOoO*4hKXmc_awJLrXccYDldT_7u1KMKVmzbgHYV8d02qx9ze*0DAybEias72E7dUfTvi0dU_nAVC2VeqJtgBQoHAL71Kj6MDOWi1h6wrmyvcLNBn7hMesQSWDLO07JXh5RQbv9O94iAAN86CfygAHIxkROnLRD1Q9VhwDHPUU_IX2kubW0DdslQc7xeVDJumbtNVmVpn4yI5KvYJLV5*Od78vcBxIWd99j9tEewEAzlqqzK9YLQVFbvm5osEUhJr2RG7pYiwutdCMRiRaPVo8nrcx*g7CIR5RVI_xTZD7eCcbJ5QZk9Xw*iQN_WvLUmSilMSdT4jhx6CFQuRd6_1urNoq5xoQSh2m9l9qz_g8jVJpv7Q5pXBhSq1pi9OMSBDpfqpzT1itrUKrdmWHfBTkZhT8dULLKPYm8AfIuk"
     },
     {
       "method": "GET",
@@ -45,12 +45,24 @@
         "totalPages",
         "body"
       ],
-      "samplePreview": "{\"currentPage\":2,\"nextPage\":3,\"hasNext\":true,\"hasPrevious\":true,\"totalPages\":371,\"body\":[{\"_id\":\"6afe785512b2187d8b8eb021\",\"name\":\"Sound Track\",\"normalizedName\":\"sound-track\",\"slug\":\"sound-track\",\"image\":\"https://dramizo.com/wp-content/uploads/2026/11/sound-track-2026.jpg\",\"coverImage\":null,\"country\":\"South Korea\",\"status\":\"Completed\",\"releaseYear\":\"2026\"},{\"_id\":\"6afd977e9c3a3cb36fdc117e\",\"name\":\"World Dice Tour Season 4\",\"normalizedName\":\"world-dice-tour-season-4\",\"slug\":\"world-dice-tour-season-4\",\"image\":\"https://dramizo.com/wp-content/uploads/2026/11/world-dice-tour-season-4-2026.jpg\",\"cov"
+      "samplePreview": "{\"currentPage\":2,\"nextPage\":3,\"hasNext\":true,\"hasPrevious\":true,\"totalPages\":372,\"body\":[{\"_id\":\"6afe785512b2187d8b8eb021\",\"name\":\"Sound Track\",\"normalizedName\":\"sound-track\",\"slug\":\"sound-track\",\"image\":\"https://dramizo.com/wp-content/uploads/2026/11/sound-track-2026.jpg\",\"coverImage\":null,\"country\":\"South Korea\",\"status\":\"Completed\",\"releaseYear\":\"2026\"},{\"_id\":\"6afd977e9c3a3cb36fdc117e\",\"name\":\"World Dice Tour Season 4\",\"normalizedName\":\"world-dice-tour-season-4\",\"slug\":\"world-dice-tour-season-4\",\"image\":\"https://dramizo.com/wp-content/uploads/2026/11/world-dice-tour-season-4-2026.jpg\",\"cov"
+    },
+    {
+      "method": "GET",
+      "url": "https://fizzyacerbitymellow.com/ntv.json?key=565d7d17476706a918cd0ed198c8aa62&vstc=4&uuid=01a25e32-297d-7fcf-9ecc-dd1d0c4196fd&custom=%7B%22d37e3bc4%22%3A%22a%22%7D&rb=e",
+      "requestBody": null,
+      "topLevelKeys": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "samplePreview": "[{\"title\":\"This game is better than GTA6!\",\"imageUrl\":\"https://cdn.storageimagedisplay.com/cti/96/16/8a/96168a9d47152b5a0bf0220579860a91/1795789243.png\",\"impr\":\"/impr.gif?sid=H4sIAAAAAAAC_1xSz4scxR-tXna_X8SDoEHBUyMeDDiz3T39Y8Z4En-wB2M00SCe6ldPaqenq7eremYzp6wRwZN78OBF6HmzmxWiMR68y2xOCqJ9EOaQPehF_wuZyeAGG_rzeVWvqHrv8fl0Wp2RNiq6uPK2nqgso9tR23Nfuq5yocfGvXzN9b22d8m9rvI4vOTuL0s5esXvhG3vovuW5AO9HXi-5_me776pSpnq_e0VC1XcC4O274XtIPDbfhBgv_zvjqkcGOpAjM7I01CieerP9CMoPkc-vP-6NAOri5ffGFYZtbrESJy8nw9yPc4xPIdp6SDNT9anoU1DyJcb0PnJ2gX06GjpAkw1ZOPZh2D5yVoq2Oj4kVqWQeZg4kmMR3PIbA5F5-D6NpTogwvsXEY-PN7JhaKPKLqkGrJV7"
     },
     {
       "method": "POST",
       "url": "https://api.asiaflix.net/v1/tracking/track",
-      "requestBody": "{\"sessionId\":\"97d98fd1-6900-4488-9e80-3ff72864f9e3\",\"dramaId\":\"6b17052ebd2d4b539dfdae47\",\"event\":\"DRAMA_VIEW\"}",
+      "requestBody": "{\"sessionId\":\"68a409c6-ceff-4b7c-abbe-4848ff2b876a\",\"dramaId\":\"6b17052ebd2d4b539dfdae47\",\"event\":\"DRAMA_VIEW\"}",
       "topLevelKeys": [
         "ok"
       ],

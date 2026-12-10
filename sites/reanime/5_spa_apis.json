@@ -11,18 +11,26 @@
     },
     {
       "method": "GET",
-      "url": "https://reanime.cz/api/v1/anime/comments/attack-on-titan-p9y2p9/1?page=1&sort=new",
+      "url": "https://reanime.cz/api/v1/anime/attack-on-titan-p9y2p9/rating",
       "requestBody": null,
       "topLevelKeys": [
-        "comments",
-        "has_more",
-        "sort",
-        "success",
-        "targetCommentId",
-        "total_comments",
-        "total_root_comments"
+        "animeId",
+        "average",
+        "count",
+        "userScore"
       ],
-      "samplePreview": "{\"comments\":[{\"id\":\"6b18064e605232173d23\",\"author\":\"t3ras0ul\",\"author_display_name\":\"Lebah S70\",\"authorId\":\"6af5d6809f254b80d0bb\",\"authorPfp\":\"\",\"author_level\":31,\"author_role\":\"User\",\"time\":\"Recently\",\"created_at\":\"2026-12-08T13:29:50Z\",\"content\":\"rewatching it for 100x. To You, 2,000 Years From Now and From You, 2,000 Years Ago\",\"parentCommentId\":\"\",\"reply_count\":0,\"replies\":[],\"likes\":0,\"dislikes\":0,\"isLiked\":false,\"isUnliked\":false,\"highlight\":false,\"edited\":false},{\"id\":\"6b17f5dce672546a7854\",\"author\":\"OmBhau23\",\"author_display_name\":\"Om Patil\",\"authorId\":\"6b04534cc661170dda00\",\"authorPfp"
+      "samplePreview": "{\"animeId\":\"p9y2p9\",\"average\":9.7,\"count\":1864,\"userScore\":0}"
+    },
+    {
+      "method": "GET",
+      "url": "https://reanime.cz/api/thumbnails/16498?mal=16498",
+      "requestBody": null,
+      "topLevelKeys": [
+        "success",
+        "thumbnails",
+        "episode_count"
+      ],
+      "samplePreview": "{\"success\":true,\"thumbnails\":{\"1\":\"https://fetch8.flixcloud.cc/thumbnail/46964815-8f2e-4ead-893f-aa0a77996921\",\"2\":\"https://fetch8.flixcloud.cc/thumbnail/8ad9ab8e-2c70-48bf-adb9-f6d5b4c36ca7\",\"3\":\"https://fetch8.flixcloud.cc/thumbnail/b4a53137-2e2f-4ed6-a509-a90bc56c346c\",\"4\":\"https://fetch8.flixcloud.cc/thumbnail/e286b546-b576-44a4-ba96-0bb335ce067f\",\"5\":\"https://fetch8.flixcloud.cc/thumbnail/8d2e6bb2-50df-4322-b890-b305e5c1f09b\",\"6\":\"https://fetch8.flixcloud.cc/thumbnail/fd4d7f54-4225-4700-b7f1-e1ceda9430ee\",\"7\":\"https://fetch8.flixcloud.cc/thumbnail/99252301-3351-4ada-a555-059a7e406b81\",\"8\""
     },
     {
       "method": "GET",
@@ -36,26 +44,18 @@
     },
     {
       "method": "GET",
-      "url": "https://reanime.cz/api/v1/anime/attack-on-titan-p9y2p9/rating",
+      "url": "https://reanime.cz/api/v1/anime/comments/attack-on-titan-p9y2p9/1?page=1&sort=new",
       "requestBody": null,
       "topLevelKeys": [
-        "animeId",
-        "average",
-        "count",
-        "userScore"
-      ],
-      "samplePreview": "{\"animeId\":\"p9y2p9\",\"average\":9.7,\"count\":1835,\"userScore\":0}"
-    },
-    {
-      "method": "GET",
-      "url": "https://reanime.cz/api/thumbnails/16498?mal=16498",
-      "requestBody": null,
-      "topLevelKeys": [
+        "comments",
+        "has_more",
+        "sort",
         "success",
-        "thumbnails",
-        "episode_count"
+        "targetCommentId",
+        "total_comments",
+        "total_root_comments"
       ],
-      "samplePreview": "{\"success\":true,\"thumbnails\":{\"1\":\"https://fetch8.flixcloud.cc/thumbnail/46964815-8f2e-4ead-893f-aa0a77996921\",\"2\":\"https://fetch8.flixcloud.cc/thumbnail/8ad9ab8e-2c70-48bf-adb9-f6d5b4c36ca7\",\"3\":\"https://fetch8.flixcloud.cc/thumbnail/b4a53137-2e2f-4ed6-a509-a90bc56c346c\",\"4\":\"https://fetch8.flixcloud.cc/thumbnail/e286b546-b576-44a4-ba96-0bb335ce067f\",\"5\":\"https://fetch8.flixcloud.cc/thumbnail/8d2e6bb2-50df-4322-b890-b305e5c1f09b\",\"6\":\"https://fetch8.flixcloud.cc/thumbnail/fd4d7f54-4225-4700-b7f1-e1ceda9430ee\",\"7\":\"https://fetch8.flixcloud.cc/thumbnail/99252301-3351-4ada-a555-059a7e406b81\",\"8\""
+      "samplePreview": "{\"comments\":[{\"id\":\"6b1a015a75e2f0753d80\",\"author\":\"irs\",\"author_display_name\":\"IRS | 002\",\"authorId\":\"6ad094e90f0d0c56b61d\",\"authorPfp\":\"https://static.anicdn.cc/uploads/irs.gif?t=1794891754716\",\"authorFrame\":\"sakura_ink\",\"authorPlate\":\"sakura\",\"author_level\":79,\"author_role\":\"User\",\"time\":\"Recently\",\"created_at\":\"2026-12-10T01:33:14Z\",\"content\":\"SAYING FODDER GIVING ME FLASHBACKS\",\"parentCommentId\":\"\",\"reply_count\":0,\"replies\":[],\"likes\":0,\"dislikes\":0,\"isLiked\":false,\"isUnliked\":false,\"highlight\":false,\"edited\":false},{\"id\":\"6b1961d80853fb3a1cfc\",\"author\":\"ghhjjsks\",\"authorId\":\"6b170aec93eb"
     },
     {
       "method": "GET",
