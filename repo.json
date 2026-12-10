@@ -65,15 +65,15 @@
       }
     },
     {
-      "id": "reanime",
-      "name": "ReAnime",
+      "id": "z",
+      "name": "z",
       "baseUrl": "https://spankbang.party",
       "mirrors": [
         "https://spankbang.com"
       ],
       "category": "live",
       "language": "en",
-      "version": 7,
+      "version": 78,
       "enabled": true,
       "iconUrl": "https://spankbang.party/favicon.ico",
       "files": {
